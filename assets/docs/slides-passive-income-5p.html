@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>สไลด์สอนผู้นำ · Passive Income ฉบับภาษามนุษย์ 100% (5 หน้า)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF3F0;
+      --paper: #FFFFFF;
+      --ink: #17342E;
+      --ink-dark: #1E293B;
+      --muted: #526661;
+      --sage: #265E52;
+      --sage-dark: #1A463C;
+      --sage-soft: #E9F2EE;
+      --sage-border: #C5DCD4;
+      --champ: #9C7C46;
+      --champ-soft: #F8F3E8;
+      --champ-border: #E2D5BE;
+      --danger: #9B3636;
+      --danger-soft: #FDF2F2;
+      --danger-border: #EACACA;
+      --border: #DCE5E1;
+      --shadow: 0 18px 48px rgba(23, 52, 46, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-dark);
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sage);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: var(--sage-soft); border-color: var(--sage-border); }
+    .btn.primary {
+      background: var(--sage);
+      color: #FFF;
+      border-color: var(--sage);
+    }
+    .btn.primary:hover { background: var(--sage-dark); }
+    .btn.active {
+      background: var(--champ-soft);
+      border-color: var(--champ);
+      color: var(--champ);
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-width: 62px;
+      text-align: center;
+    }
+
+    /* Dots nav */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px 4px;
+    }
+    .dot {
+      height: 8px;
+      width: 28px;
+      border-radius: 999px;
+      background: #CBD9D3;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+    .dot.active {
+      width: 54px;
+      background: var(--sage);
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 12px auto 28px;
+      padding: 0 20px;
+    }
+
+    .slide {
+      display: none;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 620px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: fadeIn 0.24s ease;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--sage) 0%, #3E7D6E 60%, var(--champ) 100%);
+    }
+
+    .slide-body {
+      padding: 34px 44px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--champ);
+      background: var(--champ-soft);
+      border: 1px solid var(--champ-border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+
+    .slide h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 35px);
+      line-height: 1.25;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: clamp(15px, 1.5vw, 17.5px);
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 900px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: #FAFCFB;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .card.sage {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+    .card.champ {
+      background: var(--champ-soft);
+      border-color: var(--champ-border);
+    }
+    .card.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .card-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .card.danger .card-label { background: #F8DFDF; color: var(--danger); }
+    .card.sage .card-label { background: #D3E8DF; color: var(--sage-dark); }
+    .card.champ .card-label { background: #EFE3CE; color: #795C2C; }
+    .card .card-label.neutral { background: #E6ECE9; color: var(--ink); }
+
+    .card h3 {
+      margin: 4px 0 8px;
+      font-size: 18px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .card p, .card li {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-dark);
+      margin: 0;
+    }
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Callout Banner */
+    .callout {
+      margin-top: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .callout strong { color: #E8D5B0; }
+    .callout p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .callout-soft {
+      margin-top: 18px;
+      background: var(--champ-soft);
+      border: 1.5px solid var(--champ-border);
+      border-left: 5px solid var(--champ);
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .pillar {
+      background: var(--sage);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+    }
+    .pillar .big { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+    .pillar .small { font-size: 13px; opacity: 0.9; }
+
+    /* Spectrum Rows */
+    .spectrum {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 220px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FAFCFB;
+    }
+    .spec-row.highlight {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      border-width: 1.5px;
+    }
+    .spec-row.fake {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+    .spec-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .spec-row.fake .spec-badge { color: var(--danger); }
+    .spec-desc { font-size: 14px; line-height: 1.5; }
+    .spec-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: right;
+    }
+    .spec-row.highlight .spec-price { color: var(--sage-dark); }
+    .spec-row.fake .spec-price { color: var(--danger); }
+
+    /* Quotes (4 Golden Sentences) */
+    .quote-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-right: 8px;
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      border-top: 1px solid var(--border);
+      padding: 12px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      background: #FAFDFB;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-panel {
+      display: none;
+      margin-top: 14px;
+      background: #FFFDF8;
+      border: 1px solid var(--champ-border);
+      border-left: 5px solid var(--champ);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: 0 6px 20px rgba(23, 52, 46, 0.05);
+    }
+    .notes-panel.show { display: block; }
+    .notes-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--champ);
+      margin-bottom: 6px;
+    }
+    .notes-body {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .slide-body { padding: 24px 20px 20px; }
+      .slide-footer { padding: 10px 20px; }
+      .grid-2, .grid-3, .grid-4, .pillars { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 1fr; gap: 6px; }
+      .spec-price { text-align: left; }
+      .slide { min-height: auto; }
+    }
+
+    /* Print / Save PDF — 1 slide per landscape page */
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      body { background: #FFF; }
+      .topbar, .dots, .notes-panel { display: none !important; }
+      .stage { max-width: 100%; margin: 0; padding: 0; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: 1px solid #CBD5D0;
+        border-radius: 14px;
+        min-height: 186mm;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 0;
+      }
+      .slide:last-of-type { page-break-after: auto; break-after: auto; }
+      .slide-body { padding: 24px 34px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">PI</div>
+        <div>
+          <div class="brand-title">สไลด์สอนผู้นำ · Passive Income ฉบับภาษามนุษย์ 100%</div>
+          <div class="brand-sub">Pepsi Passing Skill Style · Clean Guardrails 100% · โดย พี่ดาว</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)">← ก่อนหน้า</button>
+        <span class="counter" id="counter">1 / 5</span>
+        <button class="btn primary" id="nextBtn" onclick="changeSlide(1)">ถัดไป →</button>
+        <button class="btn" id="notesBtn" onclick="toggleNotes()">🎙️ โพยคำพูด</button>
+        <button class="btn" onclick="window.print()">🖨️ พิมพ์ / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="dots" aria-label="เลือกหน้าสไลด์">
+    <button class="dot active" onclick="goToSlide(0)" title="หน้า 1"></button>
+    <button class="dot" onclick="goToSlide(1)" title="หน้า 2"></button>
+    <button class="dot" onclick="goToSlide(2)" title="หน้า 3"></button>
+    <button class="dot" onclick="goToSlide(3)" title="หน้า 4"></button>
+    <button class="dot" onclick="goToSlide(4)" title="หน้า 5"></button>
+  </nav>
+
+  <main class="stage">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-note="เปิดด้วยความจริงใจทันทีค่ะ: บอกทีมว่าคนที่พูดว่า 'Passive Income ไม่มีอยู่จริง' เขาพูดถูกครึ่งเดียว — ถ้าหมายถึงนอนอยู่เฉยๆ ไม่ดูแลอะไรเลยแล้วเงินเข้าตลอดชีวิต อันนั้นไม่มีจริงแน่นอน แต่ในโลกการเงินและกฎหมายระดับโลก (IRS, Piketty, Morgan Housel, Pat Flynn) รายได้จากสินทรัพย์มีอยู่จริง เพียงแต่มันคือ 'การลงแรงหรือลงทุนสร้างไว้ล่วงหน้า' แล้วค่อยเก็บเกี่ยวและดูแลมันต่อค่ะ">
+      <div class="slide-accent"></div>
+      <div class="slide-body">
+        <span class="eyebrow">SLIDE 1 / 5 · COMPLETE LOOK (ภาพหน้ากล่อง)</span>
+        <h1>เคลียร์ให้ชัด: “Passive Income ไม่มีอยู่จริง” จริงไหม?</h1>
+        <p class="lead">ก่อนออกไปคุยกับใคร ผู้นำต้อง <strong>อ่านหนังสือหน้าเดียวกัน (Same Page)</strong> แยก “นิทานขายฝัน” ออกจาก “ความจริงทางธุรกิจระดับโลก” ให้ขาด</p>
+
+        <div class="grid-2">
+          <div class="card danger">
+            <span class="card-label">❌ สิ่งที่ “ไม่มีอยู่จริง” (มายาคติขายฝัน)</span>
+            <h3>นอนเฉย ๆ ไม่ต้องทำอะไร เงินไหลเข้าตลอดชีวิต</h3>
+            <ul>
+              <li>อ้างว่าทำแป๊บเดียวแล้วหยุดได้เลย 0% แรง</li>
+              <li>การันตีผลตอบแทนถาวรแบบไร้ความเสี่ยง</li>
+              <li>ขายแต่คำศัพท์สวยหรู แต่ข้างหลังไม่มีสินทรัพย์จริง</li>
+            </ul>
+          </div>
+          <div class="card sage">
+            <span class="card-label">✅ สิ่งที่ “มีอยู่จริง” (หลักการเงินระดับโลก)</span>
+            <h3>รายได้ที่แยกออกจาก “ชั่วโมงทำงานรายวัน”</h3>
+            <ul>
+              <li><strong>IRS Pub. 925 &amp; เศรษฐศาสตร์ (Piketty):</strong> แยกรายได้จากแรงงาน (Labor) กับรายได้จากสินทรัพย์ (Capital Income) ชัดเจน</li>
+              <li><strong>Morgan Housel &amp; Pat Flynn:</strong> คือ <em>Lagged Reward</em> — ออกแรงสร้างหนักล่วงหน้า แล้วเปลี่ยนเป็นโหมดดูแลรักษา (Maintenance)</li>
+              <li>ไม่มีสินทรัพย์ใดการันตี 100% ตลอดกาล — ต้องดูแลคุณภาพเสมอ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p>💡 <strong>นิยามภาษามนุษย์ 100%:</strong> Passive Income ไม่ใช่เรื่อง “ไม่ทำอะไรเลย” แต่มันคือ <strong>“เหนื่อยให้ถูกที่ — เหนื่อยเพื่อสร้างสินทรัพย์ที่ดูแลต่อได้ ไม่ใช่เหนื่อยแล้วจบเป็นเดือน ๆ ไป”</strong></p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Dao AI 2 · Leader Education Deck</span>
+        <span>หน้า 1 / 5 · ภาพหน้ากล่อง Passive Income</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-note="ท่อนนี้ใส่หัวใจสไตล์เป๊ปซี่คือคำว่า 'เพื่อ' ค่ะ — อย่าสอนแค่วิธีทำ (A) แต่ให้ผู้นำเห็นเหตุผล (R) ว่างานเลี้ยงชีวิตจำเป็น เราไม่อนุญาตให้ตัวเองไม่มีรายได้ แต่ถ้าไม่แบ่งแรงมาทำ 'งานสร้างชีวิต' เลย วันอายุ 60–70 จะเจอจุดรอยต่อที่รายได้หายไป เป้าหมายของเราคือได้ครบทุกแท่งทั้ง เงิน เวลา และสุขภาพค่ะ">
+      <div class="slide-accent"></div>
+      <div class="slide-body">
+        <span class="eyebrow">SLIDE 2 / 5 · อัปเกรด “เพื่อ” (THE WHY)</span>
+        <h1>ทำไมผู้นำต้องสร้าง Passive? “งานเลี้ยงชีวิต” vs “งานสร้างชีวิต”</h1>
+        <p class="lead">ประโยชน์ของ Passive Income ไม่ใช่เรื่องอวดรวย แต่คือ <strong>อิสรภาพในการเลือกชีวิต</strong> และปิดรอยต่อในวันที่เราอยากพัก</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-label neutral">กองที่ 1 · งานเลี้ยงชีวิต (Active)</span>
+            <h3>ทำเดือนไหน ได้เดือนนั้น</h3>
+            <ul>
+              <li>งานประจำ หน้าร้าน หรือการขายที่ต้องใช้แรงตัวเองแลกทีละชั่วโมง</li>
+              <li><strong>จำเป็นต้องมี</strong> เพื่อดูแลค่าใช้จ่ายปัจจุบัน (ไม่อนุญาตให้ตัวเองไม่มีรายได้)</li>
+              <li>แต่ถ้าทำกองนี้กองเดียว วันหยุดแรง = รายได้หยุดทันที</li>
+            </ul>
+          </div>
+          <div class="card champ">
+            <span class="card-label">กองที่ 2 · งานสร้างชีวิต (Active for Passive)</span>
+            <h3>แบ่งแรงวันนี้ เพื่อสร้างระบบรองรับอนาคต</h3>
+            <ul>
+              <li>สร้างสินทรัพย์และฐานผู้บริโภคจริงที่เติบโตได้ต่อเนื่อง</li>
+              <li><strong>ปิดรอยต่อหลังเกษียณ (อายุ 60–70 ปี)</strong> โดยไม่ต้องลดคุณภาพชีวิต</li>
+              <li>เปลี่ยนจาก “ต้องทำงานเพื่อเงิน” เป็น “เลือกทำงานที่มีคุณค่า”</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="big">💰 เงิน</div>
+            <div class="small">กระแสเงินสดระยะยาว ไม่สะดุด</div>
+          </div>
+          <div class="pillar">
+            <div class="big">⏳ เวลา</div>
+            <div class="small">เลือกใช้ชีวิตกับคนที่รักได้จริง</div>
+          </div>
+          <div class="pillar">
+            <div class="big">💚 สุขภาพ</div>
+            <div class="small">ไม่ต้องเอาสุขภาพไปแลกเงินจนพัง</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Active for Passive → Passive for Freedom</span>
+        <span>หน้า 2 / 5 · ประโยชน์ของการมี Passive Income</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-note="ท่อนนี้ทำให้ผู้นำเข้าใจ 'ธรรมชาติของสินทรัพย์' อย่างผู้ใหญ่ทางธุรกิจค่ะ — ชี้ให้เห็นว่าทุกทางมีราคาที่ต้องจ่ายล่วงหน้า และชี้ชัดเลยว่าทำไมคนข้างนอกถึงเข็ดกับวงการเครือข่าย (เพราะเจอ Passive ปลอมที่พึ่งแต่การระดมคนใหม่) แล้วฝากคำถามพิสูจน์ 1 ข้อที่แยกของจริงกับของปลอมขาดในวินาทีเดียวค่ะ">
+      <div class="slide-accent"></div>
+      <div class="slide-body">
+        <span class="eyebrow">SLIDE 3 / 5 · COMPARE WITH (ธรรมชาติของสินทรัพย์)</span>
+        <h1>หัวใจอยู่ที่ “คุณภาพสินทรัพย์” — สเปกตรัม Passive 4 ระดับ</h1>
+        <p class="lead">ความต่อเนื่องของรายได้ขึ้นอยู่กับ <strong>คุณภาพสินทรัพย์ · จังหวะ · แนวโน้ม · และการดูแลรักษา</strong> ไม่มีอะไรการันตีถาวร 100%</p>
+
+        <div class="spectrum">
+          <div class="spec-row">
+            <div class="spec-badge">1. สาย “เงินต้น” ทำงาน</div>
+            <div class="spec-desc">พันธบัตร · กองทุนดัชนี · หุ้นปันผล · REITs (ไม่ต้องบริหารรายวัน แต่รับความผันผวนตลาด)</div>
+            <div class="spec-price">ราคาที่จ่าย: เงินต้นก้อนใหญ่</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-badge">2. สาย “อสังหาฯ / ลิขสิทธิ์”</div>
+            <div class="spec-desc">คอนโดปล่อยเช่า · ที่ดิน · ซอฟต์แวร์/หนังสือ (มีค่าซ่อมบำรุง ความเสี่ยงผู้เช่า/เวนคืน/ล้าสมัย)</div>
+            <div class="spec-price">ราคาที่จ่าย: ทุนสูง + แรงดูแล</div>
+          </div>
+          <div class="spec-row highlight">
+            <div class="spec-badge">3. สาย “ฐานผู้ใช้ซื้อซ้ำจริง”</div>
+            <div class="spec-desc"><strong>Residual Income</strong> — รายได้ต่อเนื่องจากลูกค้าที่ซื้อซ้ำเองเพราะสินค้าแก้ปัญหาชีวิตได้จริง (Fixed Cost ต่ำ · ความเครียดต่ำ)</div>
+            <div class="spec-price">ราคาที่จ่าย: แรงสร้างฐาน &amp; ความใส่ใจ</div>
+          </div>
+          <div class="spec-row fake">
+            <div class="spec-badge">❌ 0. “Passive ปลอม”</div>
+            <div class="spec-desc">ไม่มีผู้บริโภคจริง มีแต่การชวนคนใหม่มาเปิดบิล/ระดมทุน — พอคนใหม่หยุด ระบบพังเป็นศูนย์ทันที</div>
+            <div class="spec-price">สาเหตุที่คนเข็ดและไม่เชื่อ</div>
+          </div>
+        </div>
+
+        <div class="callout-soft">
+          🔑 <strong>คำถามพิสูจน์ 1 ข้อ (แยกของจริง vs ของปลอมทันที):</strong><br />
+          “ถ้าวันนี้ไม่มีคนสมัครใหม่เลย... <strong>ยังมีลูกค้าที่เต็มใจควักเงินซื้อสินค้านี้ซ้ำเองเพราะชีวิตเขาดีขึ้นจริงไหม?</strong>”
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>ต้องเข้าใจธรรมชาติของสินทรัพย์ ไม่ใช่ขายเพียงคำศัพท์</span>
+        <span>หน้า 3 / 5 · คุณภาพสินทรัพย์ 4 ระดับ</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-note="ท่อนนี้เชื่อมเข้า Unicity อย่างสง่างามและปลอดภัยตามหลัก อย. 100% ค่ะ: ชวนคิดเรื่องความจริงของร่างกายมนุษย์ — การดูแลไลฟ์สไตล์ ระบบเผาผลาญ สมดุลน้ำตาล ไขมัน และระบบไหลเวียน เป็นสิ่งที่ต้องดูแลทุกวันตลอดชีวิต ไม่ใช่กินเดือนเดียวจบ ย้ำว่าสินค้าเข้าไป 'แทรก' ตรงพฤติกรรม (ไม่แทนยาหมอ) มี PDR.net ให้ลูกค้าเช็กเองได้ และมี Double-Locked Loyalty ที่ทำให้การซื้อซ้ำเกิดเองตามธรรมชาติค่ะ">
+      <div class="slide-accent"></div>
+      <div class="slide-body">
+        <span class="eyebrow">SLIDE 4 / 5 · DOUBLE-LOCKED LOYALTY</span>
+        <h1>ทำไม Unicity ถึงสร้างฐานการซื้อซ้ำจริงระยะยาวได้?</h1>
+        <p class="lead">เพราะเรากำลังสร้างสินทรัพย์บน <strong>“ความจำเป็นด้านสุขภาพตลอดชีวิต”</strong> ไม่ใช่สินค้ากระแสที่มาแล้วก็ไป</p>
+
+        <div class="grid-3">
+          <div class="card sage">
+            <span class="card-label">1 · ธรรมชาติการดูแลตลอดชีพ</span>
+            <h3>ร่างกายต้องดูแลทุกวัน ไม่ใช่ทำครั้งเดียวจบ</h3>
+            <p>การดูแลไลฟ์สไตล์ ระบบเผาผลาญ สมดุลน้ำตาล–ไขมัน และระบบไหลเวียนในชีวิตประจำวัน เป็นเรื่องต่อเนื่องระยะยาว — ดีกว่าปล่อยสะสมจนต้องมีค่าใช้จ่ายรักษาปลายทาง</p>
+          </div>
+          <div class="card">
+            <span class="card-label neutral">2 · “แทรก” + หลักฐานกลาง</span>
+            <h3>ช่วยพฤติกรรมจริง &amp; ตรวจเช็กได้เอง</h3>
+            <p>ผลิตภัณฑ์เข้าไป <strong>“แทรก”</strong> ตรงพฤติกรรมและฮอร์โมนให้ดูแลตัวเองง่ายขึ้น (ไม่ได้รักษาโรคหรือแทนยาแพทย์) พร้อมแหล่งอ้างอิงกลางอย่าง <strong>PDR.net</strong> ให้ค้นเช็กเองได้</p>
+          </div>
+          <div class="card champ">
+            <span class="card-label">3 · Double-Locked Loyalty</span>
+            <h3>ล็อก 2 ชั้น ซื้อซ้ำเองโดยธรรมชาติ</h3>
+            <p><strong>ชั้นที่ 1:</strong> ลูกค้าเห็นผลจริง 3 ระดับ (ความรู้สึก · ร่างกาย · ค่าสุขภาพ)<br /><strong>ชั้นที่ 2:</strong> ระบบผลประโยชน์ช่วยเปลี่ยนรายจ่ายให้เป็น <em>“กินเป็นรายรับ”</em></p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p>🌿 <strong>หัวใจความยั่งยืน:</strong> เมื่อสินค้ามีคุณค่าจริงต่อชีวิตประจำวัน ฐานผู้บริโภคจึงซื้อซ้ำเองอย่างต่อเนื่อง — นี่คือ <strong>“Passive / Residual Income ที่ไม่มีความเครียด”</strong> เพราะไม่ต้องแบก Fixed Cost และไม่ต้องบังคับใครเปิดบิล</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Clean Guardrails: แทรกตรงพฤติกรรมและไลฟ์สไตล์ · ไม่เคลมรักษาโรค · ไม่แทนยาแพทย์</span>
+        <span>หน้า 4 / 5 · ศักยภาพการซื้อซ้ำของ Unicity</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-note="หน้าสุดท้ายให้ผู้นำเอาไปใช้ได้ทันทีค่ะ ('ง่าย สั้น ได้ผล ลอกเลียนแบบได้') — ย้ำสูตร 4 ประโยคทองติดปาก และวิธีรับมือเวลาเจอคนมีแผลเก่าที่บอกว่า Passive ไม่มีอยู่จริง: เห็นด้วยก่อนเพื่อปลดการ์ด แล้วค่อยแยกของจริง/ของปลอม โดยไม่เถียงและไม่ยัดเยียด ปิดด้วยปณิธาน Do business by saving lives ค่ะ">
+      <div class="slide-accent"></div>
+      <div class="slide-body">
+        <span class="eyebrow">SLIDE 5 / 5 · TALKING POINTS &amp; ACTION</span>
+        <h1>4 ประโยคทองติดปาก &amp; ก้าวต่อไปของผู้นำ</h1>
+        <p class="lead"><strong>ง่าย · สั้น · ได้ผล · ลอกเลียนแบบได้</strong> — สูตรสื่อสารแบบผู้ใหญ่ทางธุรกิจที่สร้างความไว้ใจได้ทันที</p>
+
+        <div class="grid-4">
+          <div class="card">
+            <h3><span class="quote-num">1</span>ปลดการ์ด (ไม่เถียง)</h3>
+            <p>“Passive แบบนอนเฉย ๆ ไม่ดูแลอะไรเลย ไม่มีอยู่จริงค่ะ — ของจริงคือการเหนื่อยสร้าง <strong>‘สินทรัพย์’</strong> ก่อน แล้วค่อยเก็บเกี่ยวและดูแลมันต่อ”</p>
+          </div>
+          <div class="card">
+            <h3><span class="quote-num">2</span>ชี้เหตุผล (ใส่คำว่า “เพื่อ”)</h3>
+            <p>“เราทำงานเลี้ยงชีวิตทุกวัน แต่ต้องแบ่งแรงมาทำ <strong>‘งานสร้างชีวิต’</strong> เพื่อวันข้างหน้าจะได้ครบทั้งเงิน เวลา และสุขภาพ”</p>
+          </div>
+          <div class="card">
+            <h3><span class="quote-num">3</span>แยกของจริง vs ของปลอม</h3>
+            <p>“วัดกันคำเดียวเลยค่ะ — ถ้าไม่มีคนสมัครใหม่เลย <strong>ยังมีคนเต็มใจซื้อสินค้าใช้ซ้ำเองเพราะชีวิตเขาดีขึ้นจริงไหม?</strong>”</p>
+          </div>
+          <div class="card sage">
+            <h3><span class="quote-num">4</span>เชื่อมจุดแข็ง Unicity</h3>
+            <p>“การดูแลไลฟ์สไตล์และระบบเผาผลาญเป็นเรื่องตลอดชีวิต พอสินค้าเข้าไป <strong>‘แทรก’</strong> ช่วยจริง มี <strong>PDR.net</strong> อ้างอิง การซื้อซ้ำจึงเกิดเองตามธรรมชาติ”</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p>🏆 <strong>จังหวะรับมือคนที่มีแผลเก่า:</strong> <strong>① เห็นด้วยก่อน</strong> (ตัดภาพขายฝัน) → <strong>② แยกของจริง/ของปลอม</strong> → <strong>③ ไม่ยัดเยียด ให้ดูที่ผลลัพธ์จริง</strong><br />
+          <em>Do business by saving lives — ช่วยคนให้สุขภาพดี (คุณค่า) + สร้างฐานการซื้อซ้ำจริง (มูลค่า)</em></p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Active for Passive · 10 คน 3 เจน · สุขภาพดีและมั่นคงไปด้วยกัน</span>
+        <span>หน้า 5 / 5 · 4 ประโยคทองติดปากผู้นำ</span>
+      </div>
+    </section>
+
+    <!-- Speaker Notes Panel -->
+    <aside class="notes-panel" id="notesPanel" aria-live="polite">
+      <div class="notes-title">🎙️ โพยคำพูดประกอบสไลด์ (Speaker Notes — กด N เพื่อเปิด/ปิด)</div>
+      <p class="notes-body" id="notesBody"></p>
+    </aside>
+
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesBody = document.getElementById('notesBody');
+    const notesBtn = document.getElementById('notesBtn');
+
+    let current = 0;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      notesBody.textContent = slides[current].dataset.note || '';
+    }
+
+    function changeSlide(delta) {
+      const next = current + delta;
+      if (next >= 0 && next < slides.length) {
+        current = next;
+        render();
+      }
+    }
+
+    function goToSlide(index) {
+      current = index;
+      render();
+    }
+
+    function toggleNotes() {
+      const open = notesPanel.classList.toggle('show');
+      notesBtn.classList.toggle('active', open);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key >= '1' && e.key <= '5') {
+        goToSlide(Number(e.key) - 1);
+      }
+    });
+
+    // Touch swipe for iPad / mobile
+    let startX = 0;
+    document.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 55) {
+        changeSlide(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

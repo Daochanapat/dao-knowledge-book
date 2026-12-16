@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="คลังความรู้" />
+  <meta name="theme-color" content="#265E52" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23265E52'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='sans-serif' font-size='88' font-weight='700' fill='%23F8F3E8'%3E%E0%B8%94%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23265E52'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='sans-serif' font-size='88' font-weight='700' fill='%23F8F3E8'%3E%E0%B8%94%3C/text%3E%3C/svg%3E" />
+  <title>หนังสือคลังความรู้พี่ดาว · Living Leader Book &amp; Copy-Ready Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7F5;
+      --paper: #FFFFFF;
+      --ink: #17342E;
+      --ink-dark: #1E293B;
+      --muted: #556863;
+      --sage: #265E52;
+      --sage-dark: #1B463D;
+      --sage-soft: #E9F2EE;
+      --sage-border: #C4DCD3;
+      --champ: #9C7C46;
+      --champ-soft: #F8F3E8;
+      --champ-border: #E2D5BE;
+      --orange: #C75D18;
+      --orange-soft: #FDF4EC;
+      --orange-border: #EFD7C2;
+      --border: #DCE5E1;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(23, 52, 46, 0.06);
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.fs-sm { font-size: 14.5px; }
+    html.fs-lg { font-size: 18px; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-dark);
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', sans-serif;
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-accent {
+      height: 4px;
+      background: linear-gradient(90deg, var(--sage) 0%, #3F8070 55%, var(--champ) 100%);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--sage);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: var(--sage-soft); border-color: var(--sage-border); }
+    .btn.primary { background: var(--sage); color: #FFF; border-color: var(--sage); }
+    .btn.primary:hover { background: var(--sage-dark); }
+    .btn.gold { background: var(--champ-soft); color: #785A28; border-color: var(--champ-border); }
+    .btn.gold:hover { background: #F1E6D2; }
+    .btn.sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Search & Tabs row */
+    .search-nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 6px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 42px 10px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #FAFDFB;
+      color: var(--ink-dark);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--sage);
+      background: #FFF;
+      box-shadow: 0 0 0 3px rgba(38, 94, 82, 0.10);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: #E5ECE8;
+      color: var(--ink);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--sage-border); color: var(--ink); }
+    .tab.active {
+      background: var(--sage);
+      color: #FFF;
+      border-color: var(--sage);
+    }
+    .tab .count {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .tab.active .count { background: rgba(255, 255, 255, 0.22); }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Hero Cover Banner */
+    .hero {
+      background: linear-gradient(135deg, #17342E 0%, #265E52 65%, #316E60 100%);
+      color: #FFF;
+      border-radius: 20px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.28;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 780px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .stat-card:hover { background: rgba(255, 255, 255, 0.20); transform: translateY(-2px); }
+    .stat-num { font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+    .stat-label { font-size: 0.76rem; opacity: 0.9; margin-top: 3px; }
+
+    /* Guardrail Bar */
+    .guardrail-bar {
+      background: var(--champ-soft);
+      border: 1px solid var(--champ-border);
+      border-left: 4px solid var(--champ);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Titles */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0 14px;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--ink);
+    }
+    .section-head p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Sub-filters */
+    .filter-pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border-color: var(--sage);
+    }
+
+    /* Cards Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+    }
+    .badge.gold { background: var(--champ-soft); color: #785A28; border-color: var(--champ-border); }
+    .badge.orange { background: var(--orange-soft); color: var(--orange); border-color: var(--orange-border); }
+    .meta-date { font-size: 0.74rem; color: var(--muted); }
+
+    .card h4 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .card .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.72rem;
+      background: #F1F5F3;
+      color: var(--muted);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    /* Copyable Text Box */
+    .copy-box {
+      background: #FAFDFB;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .copy-box.customer { background: #F5FBF8; border-color: var(--sage-border); }
+    .copy-box.science { background: #FCFBF8; border-color: var(--champ-border); }
+    .copy-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .copy-box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .copy-box pre {
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.87rem;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink-dark);
+    }
+
+    .safety-strip {
+      background: #FFF9F0;
+      border: 1px solid #EED9BC;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      color: #784B14;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Gallery & Facebook Post Image */
+    .thumb-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #EEF3F0;
+      cursor: zoom-in;
+      position: relative;
+      aspect-ratio: 16 / 10;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+    .thumb-wrap.portrait {
+      aspect-ratio: 4 / 5;
+      max-height: 440px;
+      margin: 0 auto;
+      width: 100%;
+      background: #F4EFE6;
+    }
+    .thumb-wrap.portrait img {
+      object-fit: contain;
+    }
+    .thumb-wrap:hover img { transform: scale(1.03); }
+    .zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(23, 52, 46, 0.82);
+      color: #FFF;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Collapsible details */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FCFDFC;
+      padding: 10px 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary { margin-bottom: 10px; }
+
+    /* Doc list */
+    .doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Add-new helper box */
+    .add-box {
+      margin-top: 22px;
+      background: var(--sage-soft);
+      border: 1.5px dashed var(--sage);
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: #FFF;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 28, 25, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      background: #FFF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #111;
+    }
+    .lightbox-bar {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 20px 18px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-accent"></div>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="mark">📚</div>
+        <div>
+          <h1 id="bookTitle">หนังสือคลังความรู้พี่ดาว</h1>
+          <p id="bookSub">Living Knowledge Book &amp; Copy-Ready Database</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn sm" onclick="setFont('sm')" title="ตัวอักษรเล็กลง">A-</button>
+        <button class="btn sm" onclick="setFont('md')" title="ตัวอักษรปกติ">A</button>
+        <button class="btn sm" onclick="setFont('lg')" title="ตัวอักษรใหญ่ขึ้น">A+</button>
+        <button class="btn sm" onclick="forceRefresh()" title="ดึงข้อมูลอัปเดตล่าสุด">🔄 อัปเดต</button>
+        <button class="btn sm gold" onclick="exportMarkdown()">📦 Export .md</button>
+        <button class="btn sm primary" onclick="exportJSON()">⬇️ .json</button>
+      </div>
+    </div>
+
+    <div class="search-nav-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="ค้นหาได้ทั้งเล่ม... เช่น Bios Life S, Unimate, Passive Income, ยาประจำตัว, PDR, Facebook, โบรชัวร์" oninput="handleSearch(this.value)" />
+        <button id="searchClear" class="search-clear" onclick="clearSearch()" title="ล้างคำค้น">×</button>
+      </div>
+      <nav class="tabs" id="tabBar"></nav>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <strong id="lbTitle" style="font-size:0.9rem;color:var(--ink);"></strong>
+        <div style="display:flex;gap:8px;">
+          <a id="lbDownload" class="btn sm primary" href="" download>⬇️ ดาวน์โหลดรูปนี้</a>
+          <button class="btn sm" onclick="closeLightbox()">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
+
+  <script src="knowledge-data.js?v=20261216-1"></script>
+  <script>
+    function forceRefresh() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    }
+    const D = window.DAO_BOOK_DATA;
+    let state = {
+      tab: 'home',
+      query: '',
+      productFilter: 'all',
+      healthFilter: 'all',
+      fbFilter: 'all'
+    };
+
+    const TABS = [
+      { id: 'home', label: '📖 สารบัญรวม' },
+      { id: 'products', label: '💊 ผลิตภัณฑ์ (แยกตามชื่อ)', count: () => D.products.length },
+      { id: 'health', label: '💚 กลุ่มดูแลสุขภาพ & ส่งลูกค้า', count: () => D.healthGuides.length },
+      { id: 'brochures', label: '🖼️ โบรชัวร์ & เอกสาร', count: () => D.brochures.length + D.documents.length },
+      { id: 'facebook', label: '📣 คลังโพสต์ Facebook', count: () => D.fbPosts.length },
+      { id: 'business', label: '💼 ความรู้ธุรกิจ & ผู้นำ', count: () => D.businessChapters.length }
+    ];
+
+    function setFont(sz) {
+      document.documentElement.classList.remove('fs-sm', 'fs-lg');
+      if (sz === 'sm') document.documentElement.classList.add('fs-sm');
+      if (sz === 'lg') document.documentElement.classList.add('fs-lg');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label = 'คัดลอกเรียบร้อยแล้ว — พร้อมวางส่งต่อหรือเก็บลง Database!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ ' + label);
+      } catch (e) {
+        showToast('⚠️ กรุณาเลือกข้อความเพื่อคัดลอกด้วยตนเอง');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Store copy payloads safely in a map to avoid HTML escaping bugs
+    const COPY_STORE = {};
+    function regCopy(key, val) {
+      COPY_STORE[key] = val;
+      return key;
+    }
+    function doCopy(key, label) {
+      copyText(COPY_STORE[key] || '', label);
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function matchQuery(obj) {
+      if (!state.query.trim()) return true;
+      const q = state.query.trim().toLowerCase();
+      return JSON.stringify(obj).toLowerCase().includes(q);
+    }
+
+    function handleSearch(val) {
+      state.query = val;
+      document.getElementById('searchClear').classList.toggle('show', val.trim().length > 0);
+      render();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      handleSearch('');
+    }
+
+    function switchTab(id) {
+      state.tab = id;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDownload').href = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    function renderTabs() {
+      const bar = document.getElementById('tabBar');
+      bar.innerHTML = TABS.map(t => {
+        const cnt = t.count ? `<span class="count">${t.count()}</span>` : '';
+        return `<button class="tab ${state.tab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label} ${cnt}</button>`;
+      }).join('');
+    }
+
+    function renderProductCard(p) {
+      const kCust = regCopy(p.id + '_cust', p.customerCopy);
+      const kSci = regCopy(p.id + '_sci', `${p.name} (${p.badge})\n\n${p.deepScience}\n\nวิธีทาน: ${p.howToUse}\nความปลอดภัย: ${p.safetyNote}`);
+      const kAll = regCopy(p.id + '_md', `# ${p.name}\n- หมวดสุขภาพ: ${p.healthGroups.join(', ')}\n- อ้างอิง: ${p.badge}\n\n## ข้อความพร้อมส่งลูกค้า\n${p.customerCopy}\n\n## ข้อมูลเชิงลึก & งานวิจัย\n${p.deepScience}\n\n## วิธีทาน\n${p.howToUse}\n\n## ข้อควรระวัง\n${p.safetyNote}`);
+      const badgeCls = p.color === 'orange' ? 'orange' : p.color === 'gold' ? 'gold' : '';
+      return `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge ${badgeCls}">${esc(p.badge)}</span>
+            <span class="meta-date">อัปเดต ${esc(p.updatedAt)}</span>
+          </div>
+          <h4>${esc(p.name)}</h4>
+          <div class="sub">${esc(p.enName)}</div>
+          <p style="margin:0;font-size:0.9rem;">${esc(p.summary)}</p>
+          <div class="tags">
+            ${p.healthGroups.map(g => `<span class="tag">💚 ${esc(g)}</span>`).join('')}
+          </div>
+
+          <div class="copy-box customer">
+            <div class="copy-box-head">
+              <span class="copy-box-label">💬 ข้อความพร้อมส่งลูกค้า (สะอาด 100% ตาม อย.)</span>
+              <button class="btn sm primary" onclick="doCopy('${kCust}', 'คัดลอกข้อความส่งลูกค้า (${esc(p.name)}) แล้ว!')">📋 Copy ส่งลูกค้า</button>
+            </div>
+            <pre>${esc(p.customerCopy)}</pre>
+          </div>
+
+          <details>
+            <summary>🔬 ดูข้อมูลเชิงลึก &amp; งานวิจัยอ้างอิง (Level 2 สำหรับผู้นำ/แพทย์) <span>▾</span></summary>
+            <div class="copy-box science">
+              <div class="copy-box-head">
+                <span class="copy-box-label">หลักฐานวิทยาศาสตร์ &amp; PDR</span>
+                <button class="btn sm gold" onclick="doCopy('${kSci}', 'คัดลอกข้อมูลเชิงลึก (${esc(p.name)}) แล้ว!')">📋 Copy เชิงลึก</button>
+              </div>
+              <pre>${esc(p.deepScience)}</pre>
+            </div>
+          </details>
+
+          <div class="safety-strip">🛡️ <strong>ความปลอดภัย:</strong> ${esc(p.safetyNote)}</div>
+
+          <div class="card-actions">
+            <button class="btn sm" onclick="doCopy('${kAll}', 'คัดลอกข้อมูลทั้งการ์ด (.md) ไปลง Database แล้ว!')">📋 Copy ทั้งหมดลง Database</button>
+            ${(p.assets || []).map(a => `<a class="btn sm" href="${esc(a.href)}" target="_blank">📄 ${esc(a.label)}</a>`).join('')}
+          </div>
+        </article>`;
+    }
+
+    function renderHealthCard(h) {
+      const k1 = regCopy(h.id + '_l1', h.level1Customer);
+      const k2 = regCopy(h.id + '_l2', `${h.question}\n\n${h.level2Science}`);
+      const kBoth = regCopy(h.id + '_all', `# ${h.question}\nหมวด: ${h.group}\n\n## Level 1 (ส่งลูกค้า)\n${h.level1Customer}\n\n## Level 2 (เชิงลึก/งานวิจัย)\n${h.level2Science}`);
+      return `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">💚 ${esc(h.group)}</span>
+            <span class="meta-date">อัปเดต ${esc(h.updatedAt)}</span>
+          </div>
+          <h4>${esc(h.question)}</h4>
+          <div class="copy-box customer">
+            <div class="copy-box-head">
+              <span class="copy-box-label">💬 Level 1 · ตอบส่งลูกค้าใน LINE</span>
+              <button class="btn sm primary" onclick="doCopy('${k1}', 'คัดลอกคำตอบ Level 1 ส่งลูกค้าแล้ว!')">📋 Copy ส่งลูกค้า</button>
+            </div>
+            <pre>${esc(h.level1Customer)}</pre>
+          </div>
+          <details>
+            <summary>🔬 Level 2 · กลไกวิทยาศาสตร์ &amp; งานวิจัย PubMed <span>▾</span></summary>
+            <div class="copy-box science">
+              <div class="copy-box-head">
+                <span class="copy-box-label">หลักฐานสำหรับแพทย์/ผู้นำ</span>
+                <button class="btn sm gold" onclick="doCopy('${k2}', 'คัดลอกคำตอบ Level 2 เชิงลึกแล้ว!')">📋 Copy Level 2</button>
+              </div>
+              <pre>${esc(h.level2Science)}</pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <button class="btn sm" onclick="doCopy('${kBoth}', 'คัดลอกการ์ดคำถามนี้ไปลง Database แล้ว!')">📋 Copy ทั้งการ์ดลง Database</button>
+          </div>
+        </article>`;
+    }
+
+    function renderBrochureCard(b) {
+      const kCap = regCopy(b.id + '_cap', `${b.title}\n${b.caption}`);
+      return `
+        <article class="card">
+          <div class="thumb-wrap" onclick="openLightbox('${esc(b.image)}', '${esc(b.title)}')">
+            <img src="${esc(b.image)}" alt="${esc(b.title)}" loading="lazy" />
+            <span class="zoom-hint">🔍 กดดูภาพใหญ่</span>
+          </div>
+          <div class="card-top">
+            <span class="badge gold">${esc(b.category)}</span>
+          </div>
+          <h4 style="font-size:0.96rem;">${esc(b.title)}</h4>
+          <p style="margin:0;font-size:0.84rem;color:var(--muted);">${esc(b.caption)}</p>
+          <div class="card-actions">
+            <a class="btn sm primary" href="${esc(b.image)}" download>⬇️ โหลดรูปไปใช้</a>
+            <button class="btn sm" onclick="doCopy('${kCap}', 'คัดลอกคำอธิบายภาพแล้ว!')">📋 Copy คำอธิบาย</button>
+          </div>
+        </article>`;
+    }
+
+    function renderFBCard(f) {
+      const kPost = regCopy(f.id + '_fb', f.content);
+      const kComment = f.firstComment ? regCopy(f.id + '_cmt', f.firstComment) : null;
+      const kVideo = f.videoScript ? regCopy(f.id + '_vid', f.videoScript) : null;
+      const kSrc = f.sources ? regCopy(f.id + '_src', f.sources) : null;
+      const fullPayload = [
+        `# ${f.title}`,
+        `ซีรีส์: ${f.series || f.category} | วันที่: ${f.postedDate}`,
+        `รูปปก: ${f.image}`,
+        ``,
+        `## ข้อความโพสต์ Facebook`,
+        f.content,
+        f.firstComment ? `\n## คอมเมนต์เปิดฟลอร์\n${f.firstComment}` : '',
+        f.videoScript ? `\n## บทพูดคลิปสั้น 45 วิ (Reels / TikTok)\n${f.videoScript}` : '',
+        f.sources ? `\n## แหล่งอ้างอิง PubMed\n${f.sources}` : ''
+      ].filter(Boolean).join('\n');
+      const kAll = regCopy(f.id + '_all', fullPayload);
+      const isPortrait = f.image && f.image.includes('fb-10days/');
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              ${f.dayLabel ? `<span class="badge gold">${esc(f.dayLabel)}</span>` : ''}
+              <span class="badge">${esc(f.category)}</span>
+            </div>
+            <span class="meta-date">${esc(f.postedDate)}</span>
+          </div>
+          <h4>${esc(f.title)}</h4>
+          <div class="thumb-wrap ${isPortrait ? 'portrait' : ''}" onclick="openLightbox('${esc(f.image)}', '${esc(f.title)}')">
+            <img src="${esc(f.image)}" alt="${esc(f.title)}" loading="lazy" />
+            <span class="zoom-hint">🔍 กดดูรูปเต็ม 4:5</span>
+          </div>
+          ${f.imageNote ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:-4px;">💡 ${esc(f.imageNote)}</div>` : ''}
+          <div class="copy-box customer">
+            <div class="copy-box-head">
+              <span class="copy-box-label">📣 แคปชัน Facebook (ก๊อปวางได้ทันที)</span>
+              <button class="btn sm primary" onclick="doCopy('${kPost}', 'คัดลอกแคปชัน Facebook แล้ว!')">📋 Copy แคปชัน FB</button>
+            </div>
+            <pre>${esc(f.content)}</pre>
+          </div>
+          ${kComment ? `
+            <details>
+              <summary>💬 คอมเมนต์เปิดฟลอร์ใต้โพสต์ (นาทีที่ 1–5) <span>▾</span></summary>
+              <div class="copy-box">
+                <div class="copy-box-head">
+                  <span class="copy-box-label">ข้อความคอมเมนต์แรก</span>
+                  <button class="btn sm primary" onclick="doCopy('${kComment}', 'คัดลอกคอมเมนต์เปิดฟลอร์แล้ว!')">📋 Copy คอมเมนต์</button>
+                </div>
+                <pre>${esc(f.firstComment)}</pre>
+              </div>
+            </details>` : ''}
+          ${kVideo ? `
+            <details>
+              <summary>🎬 บทพูดคลิปสั้น 45 วิ (Reels / TikTok เทคเดียวจบ) <span>▾</span></summary>
+              <div class="copy-box science">
+                <div class="copy-box-head">
+                  <span class="copy-box-label">สคริปต์พูดหน้ากล้อง</span>
+                  <button class="btn sm gold" onclick="doCopy('${kVideo}', 'คัดลอกบทพูดคลิปสั้นแล้ว!')">📋 Copy บทพูดคลิป</button>
+                </div>
+                <pre>${esc(f.videoScript)}</pre>
+              </div>
+            </details>` : ''}
+          ${kSrc ? `
+            <details>
+              <summary>🔬 ทะเบียนแหล่งอ้างอิง PubMed (Right Source) <span>▾</span></summary>
+              <div class="copy-box science">
+                <div class="copy-box-head">
+                  <span class="copy-box-label">งานวิจัยอ้างอิงจริง</span>
+                  <button class="btn sm gold" onclick="doCopy('${kSrc}', 'คัดลอกแหล่งอ้างอิง PubMed แล้ว!')">📋 Copy อ้างอิง</button>
+                </div>
+                <pre>${esc(f.sources)}</pre>
+              </div>
+            </details>` : ''}
+          <div class="card-actions">
+            <a class="btn sm gold" href="${esc(f.image)}" download>⬇️ โหลดรูปปก</a>
+            <button class="btn sm" onclick="doCopy('${kAll}', 'คัดลอกโพสต์ชุดเต็มลง Database แล้ว!')">📋 Copy ทั้งชุด (.md)</button>
+          </div>
+          <div class="tags">${f.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
+        </article>`;
+    }
+
+    function renderBizCard(b) {
+      const kLine = regCopy(b.id + '_line', b.lineOneMin);
+      const kFull = regCopy(b.id + '_full', `# ${b.title}\n(${b.chapter} · อัปเดต ${b.updatedAt})\n\n## แก่นสำคัญ\n${b.coreTakeaway}\n\n## เวอร์ชันส่ง LINE 1 นาที\n${b.lineOneMin}\n\n## เนื้อหาฉบับเต็ม\n${b.fullText}`);
+      return `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge gold">${esc(b.chapter)}</span>
+            <span class="meta-date">อัปเดต ${esc(b.updatedAt)}</span>
+          </div>
+          <h4>${esc(b.title)}</h4>
+          <p style="margin:0;font-size:0.9rem;background:var(--sage-soft);padding:10px 14px;border-radius:10px;color:var(--ink);">
+            💡 <strong>แก่นสำคัญ:</strong> ${esc(b.coreTakeaway)}
+          </p>
+          <div class="copy-box customer">
+            <div class="copy-box-head">
+              <span class="copy-box-label">📱 เวอร์ชันสั้น ส่ง LINE 1 นาที</span>
+              <button class="btn sm primary" onclick="doCopy('${kLine}', 'คัดลอกเวอร์ชัน LINE 1 นาทีแล้ว!')">📋 Copy ส่ง LINE</button>
+            </div>
+            <pre>${esc(b.lineOneMin)}</pre>
+          </div>
+          <details>
+            <summary>📖 เปิดอ่านและ Copy เนื้อหาฉบับเต็ม (Database-Ready) <span>▾</span></summary>
+            <div class="copy-box">
+              <div class="copy-box-head">
+                <span class="copy-box-label">บทเรียนฉบับเต็ม + อ้างอิง + สคริปต์</span>
+                <button class="btn sm gold" onclick="doCopy('${kFull}', 'คัดลอกบทเรียนฉบับเต็มไปลง Database แล้ว!')">📋 Copy ฉบับเต็ม</button>
+              </div>
+              <pre>${esc(b.fullText)}</pre>
+            </div>
+          </details>
+          <div class="card-actions">
+            <button class="btn sm" onclick="doCopy('${kFull}', 'คัดลอกบทนี้ทั้งหมดลง Database แล้ว!')">📋 Copy ทั้งบท (.md)</button>
+            ${(b.links || []).map(l => `<a class="btn sm" href="${esc(l.href)}" target="_blank">🖥️ ${esc(l.label)}</a>`).join('')}
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      document.getElementById('bookTitle').textContent = D.meta.title;
+      document.getElementById('bookSub').textContent = `${D.meta.subtitle} · อัปเดต ${D.meta.updatedAt}`;
+      renderTabs();
+
+      const app = document.getElementById('app');
+      const isSearching = state.query.trim().length > 0;
+
+      // Global Search Mode
+      if (isSearching) {
+        const mProd = D.products.filter(matchQuery);
+        const mHealth = D.healthGuides.filter(matchQuery);
+        const mBro = D.brochures.filter(matchQuery);
+        const mFB = D.fbPosts.filter(matchQuery);
+        const mBiz = D.businessChapters.filter(matchQuery);
+        const total = mProd.length + mHealth.length + mBro.length + mFB.length + mBiz.length;
+
+        if (total === 0) {
+          app.innerHTML = `<div class="empty-state"><h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(state.query)}”</h3><p>ลองค้นหาคำสั้นลง เช่น Bios Life S, Unimate, Passive, ยาประจำตัว หรือ Facebook</p><button class="btn primary" onclick="clearSearch()">กลับสู่สารบัญทั้งหมด</button></div>`;
+          return;
+        }
+
+        let html = `<div class="guardrail-bar"><span>🔎 ผลการค้นหา <strong>“${esc(state.query)}”</strong> พบทั้งหมด <strong>${total} รายการ</strong> จากทุกหมวดในหนังสือ</span><button class="btn sm" onclick="clearSearch()">ล้างการค้นหา</button></div>`;
+        if (mProd.length) html += `<div class="section-head"><h3>💊 ผลิตภัณฑ์ (${mProd.length})</h3></div><div class="stack">${mProd.map(renderProductCard).join('')}</div>`;
+        if (mHealth.length) html += `<div class="section-head"><h3>💚 กลุ่มดูแลสุขภาพ &amp; ส่งลูกค้า (${mHealth.length})</h3></div><div class="stack">${mHealth.map(renderHealthCard).join('')}</div>`;
+        if (mBiz.length) html += `<div class="section-head"><h3>💼 ความรู้ธุรกิจ &amp; ผู้นำ (${mBiz.length})</h3></div><div class="stack">${mBiz.map(renderBizCard).join('')}</div>`;
+        if (mFB.length) html += `<div class="section-head"><h3>📣 คลังโพสต์ Facebook (${mFB.length})</h3></div><div class="grid-2">${mFB.map(renderFBCard).join('')}</div>`;
+        if (mBro.length) html += `<div class="section-head"><h3>🖼️ โบรชัวร์ &amp; รูปภาพ (${mBro.length})</h3></div><div class="grid-3">${mBro.map(renderBrochureCard).join('')}</div>`;
+        app.innerHTML = html;
+        return;
+      }
+
+      // Tab Views
+      if (state.tab === 'home') {
+        app.innerHTML = `
+          <section class="hero">
+            <span class="hero-eyebrow">📚 ${esc(D.meta.version)} · อัปเดตล่าสุด ${esc(D.meta.updatedAt)}</span>
+            <h2>${esc(D.meta.title)}</h2>
+            <p>รวมคลังผลิตภัณฑ์แยกตามชื่อ · กลุ่มดูแลสุขภาพพร้อมส่งลูกค้า · โบรชัวร์/รูปภาพ · แคตตาล็อกโพสต์ Facebook · และบทเรียนธุรกิจสำหรับผู้นำ — กด Copy 1 คลิก หรือ Export ไปทำ Database ของทีมได้ทันที</p>
+            <div class="hero-stats">
+              <div class="stat-card" onclick="switchTab('products')"><div class="stat-num">${D.products.length}</div><div class="stat-label">💊 ผลิตภัณฑ์</div></div>
+              <div class="stat-card" onclick="switchTab('health')"><div class="stat-num">${D.healthGuides.length}</div><div class="stat-label">💚 การ์ดดูแลสุขภาพ</div></div>
+              <div class="stat-card" onclick="switchTab('brochures')"><div class="stat-num">${D.brochures.length + D.documents.length}</div><div class="stat-label">🖼️ โบรชัวร์ &amp; เอกสาร</div></div>
+              <div class="stat-card" onclick="switchTab('facebook')"><div class="stat-num">${D.fbPosts.length}</div><div class="stat-label">📣 โพสต์ Facebook</div></div>
+              <div class="stat-card" onclick="switchTab('business')"><div class="stat-num">${D.businessChapters.length}</div><div class="stat-label">💼 บทความรู้ธุรกิจ</div></div>
+            </div>
+          </section>
+
+          <div class="guardrail-bar">
+            <span>🛡️ ${esc(D.meta.guardrailNote)}</span>
+          </div>
+
+          <div class="section-head">
+            <div><h3>⚡ หยิบใช้ด่วน — อัปเดตล่าสุดในเล่ม</h3><p>คลิกปุ่ม Copy ได้ทันที หรือกดเลือกหมวดด้านบนเพื่อเปิดดูรายละเอียดทั้งหมด</p></div>
+          </div>
+          <div class="grid-2">
+            ${renderBizCard(D.businessChapters[0])}
+            ${renderProductCard(D.products[2])}
+          </div>
+
+          <div class="add-box">
+            <strong>✨ วิธีเพิ่มความรู้ใหม่เข้าหนังสือเล่มนี้ (สำหรับพี่ดาว):</strong><br />
+            ทุกครั้งที่มีความรู้ผลิตภัณฑ์ใหม่ · โพสต์ Facebook ใหม่ (พร้อมรูป) · รูปโบรชัวร์ใหม่ · หรือบทเรียนธุรกิจใหม่ แค่บอก <strong>Dolly</strong> ว่า <em>“เพิ่มเรื่องนี้เข้าหนังสือคลังความรู้พี่ดาว หมวด ...”</em> — หนูจะตรวจ Clean Guardrails และอัปเดตเข้าไฟล์ <code>knowledge-data.js</code> ให้ครบทุกปุ่ม Copy &amp; Export โดยไม่ต้องรื้อหน้าเว็บเลยค่ะ
+          </div>`;
+        return;
+      }
+
+      if (state.tab === 'products') {
+        const names = ['all', ...D.products.map(p => p.name)];
+        const items = state.productFilter === 'all' ? D.products : D.products.filter(p => p.name === state.productFilter);
+        app.innerHTML = `
+          <div class="section-head">
+            <div><h3>💊 ความรู้ผลิตภัณฑ์ (แยกตามชื่อผลิตภัณฑ์)</h3><p>แยกข้อความพร้อมส่งลูกค้า (Level 1) และข้อมูลวิทยาศาสตร์/PDR (Level 2) พร้อมปุ่ม Copy ลง Database</p></div>
+          </div>
+          <div class="filter-pills">
+            ${names.map(n => `<button class="pill ${state.productFilter === n ? 'active' : ''}" onclick="state.productFilter='${esc(n)}';render()">${n === 'all' ? 'ทั้งหมด (' + D.products.length + ')' : esc(n)}</button>`).join('')}
+          </div>
+          <div class="stack">${items.map(renderProductCard).join('')}</div>`;
+        return;
+      }
+
+      if (state.tab === 'health') {
+        const groups = ['all', ...new Set(D.healthGuides.map(h => h.group))];
+        const items = state.healthFilter === 'all' ? D.healthGuides : D.healthGuides.filter(h => h.group === state.healthFilter);
+        app.innerHTML = `
+          <div class="section-head">
+            <div><h3>💚 กลุ่มดูแลสุขภาพ &amp; การ์ดส่งลูกค้า</h3><p>เลือกกลุ่มสุขภาพที่ลูกค้าถาม แล้วกด Copy Level 1 ส่ง LINE หรือ Level 2 สำหรับคุยเชิงลึก</p></div>
+          </div>
+          <div class="filter-pills">
+            ${groups.map(g => `<button class="pill ${state.healthFilter === g ? 'active' : ''}" onclick="state.healthFilter='${esc(g)}';render()">${g === 'all' ? 'ทุกกลุ่มสุขภาพ (' + D.healthGuides.length + ')' : esc(g)}</button>`).join('')}
+          </div>
+          <div class="stack">${items.map(renderHealthCard).join('')}</div>`;
+        return;
+      }
+
+      if (state.tab === 'brochures') {
+        app.innerHTML = `
+          <div class="section-head">
+            <div><h3>🖼️ คลังโบรชัวร์และรูปภาพพร้อมใช้</h3><p>กดที่รูปเพื่อขยายเต็มจอ หรือกด “โหลดรูปไปใช้” เพื่อนำไปส่งลูกค้า/โพสต์ต่อได้ทันที</p></div>
+          </div>
+          <div class="grid-3">${D.brochures.map(renderBrochureCard).join('')}</div>
+          <div class="section-head" style="margin-top:28px;">
+            <div><h3>📄 คลังเอกสาร PDF &amp; สไลด์สอนผู้นำ</h3><p>เอกสารต้นฉบับและสไลด์ที่เปิดนำเสนอหรือเซฟเป็น PDF ได้ทันที</p></div>
+          </div>
+          <div class="stack">
+            ${D.documents.map(d => `
+              <div class="doc-item">
+                <div>
+                  <strong style="color:var(--ink);font-size:0.94rem;">${esc(d.title)}</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">${esc(d.type)}</div>
+                </div>
+                <a class="btn sm primary" href="${esc(d.href)}" target="_blank">เปิดดู / ดาวน์โหลด ↗</a>
+              </div>`).join('')}
+          </div>`;
+        return;
+      }
+
+      if (state.tab === 'facebook') {
+        const seriesList = ['all', ...new Set(D.fbPosts.map(f => f.series || f.category))];
+        const items = state.fbFilter === 'all' ? D.fbPosts : D.fbPosts.filter(f => (f.series || f.category) === state.fbFilter);
+        app.innerHTML = `
+          <div class="section-head">
+            <div><h3>📣 แคตตาล็อกโพสต์ Facebook (ข้อความ + รูปปก 4:5 + คลิป 45 วิ + PMID)</h3><p>รวมซีรีส์ปั้นช่อง 10 วัน The Root of Health ครบทุกตอน พร้อมปุ่ม Copy ส่งต่อและ Export ทำ Database</p></div>
+          </div>
+          <div class="filter-pills">
+            ${seriesList.map(s => `<button class="pill ${state.fbFilter === s ? 'active' : ''}" onclick="state.fbFilter='${esc(s)}';render()">${s === 'all' ? 'ทั้งหมด (' + D.fbPosts.length + ')' : esc(s)}</button>`).join('')}
+          </div>
+          <div class="grid-2">${items.map(renderFBCard).join('')}</div>
+          <div class="add-box">
+            <strong>📌 วิธีสะสมโพสต์ Facebook เก่า–ใหม่เข้าแคตตาล็อกนี้:</strong> ส่งข้อความโพสต์ + รูปภาพให้ Dolly แล้วบอกว่า <em>“เก็บเข้าคลังโพสต์ Facebook”</em> — หนูจะวางรูปเข้าโฟลเดอร์และเพิ่มการ์ดพร้อมปุ่ม Copy ให้ทันทีค่ะ
+          </div>`;
+        return;
+      }
+
+      if (state.tab === 'business') {
+        app.innerHTML = `
+          <div class="section-head">
+            <div><h3>💼 ความรู้ธุรกิจและบทเรียนผู้นำ</h3><p>ครบทั้งเวอร์ชัน LINE 1 นาที · เนื้อหาฉบับเต็ม Database-Ready · และสไลด์สอนผู้นำ</p></div>
+          </div>
+          <div class="stack">${D.businessChapters.map(renderBizCard).join('')}</div>`;
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      const json = JSON.stringify(D, null, 2);
+      downloadFile('dao-leader-knowledge-database.json', json, 'application/json;charset=utf-8');
+      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json เรียบร้อยแล้ว!');
+    }
+
+    function exportMarkdown() {
+      let md = `# ${D.meta.title}\n> ${D.meta.subtitle} | อัปเดต: ${D.meta.updatedAt}\n> ${D.meta.guardrailNote}\n\n---\n\n`;
+      md += `## 1. ความรู้ผลิตภัณฑ์ (แยกตามชื่อ)\n\n`;
+      D.products.forEach(p => {
+        md += `### ${p.name} (${p.badge})\n- **กลุ่มสุขภาพ:** ${p.healthGroups.join(', ')}\n- **สรุป:** ${p.summary}\n- **วิธีทาน:** ${p.howToUse}\n- **ความปลอดภัย:** ${p.safetyNote}\n\n#### ข้อความพร้อมส่งลูกค้า\n${p.customerCopy}\n\n#### ข้อมูลเชิงลึก & งานวิจัย\n${p.deepScience}\n\n---\n\n`;
+      });
+      md += `## 2. การ์ดกลุ่มดูแลสุขภาพ & ตอบคำถามลูกค้า\n\n`;
+      D.healthGuides.forEach(h => {
+        md += `### [${h.group}] ${h.question}\n#### Level 1 (ส่งลูกค้า)\n${h.level1Customer}\n\n#### Level 2 (เชิงลึก)\n${h.level2Science}\n\n---\n\n`;
+      });
+      md += `## 3. คลังโพสต์ Facebook\n\n`;
+      D.fbPosts.forEach(f => {
+        md += `### ${f.title} (${f.series || f.category})\n- **รูปประกอบ:** ${f.image}\n\n${f.content}\n`;
+        if (f.firstComment) md += `\n#### คอมเมนต์เปิดฟลอร์\n${f.firstComment}\n`;
+        if (f.videoScript) md += `\n#### บทพูดคลิปสั้น 45 วิ\n${f.videoScript}\n`;
+        if (f.sources) md += `\n#### แหล่งอ้างอิง PubMed\n${f.sources}\n`;
+        md += `\n---\n\n`;
+      });
+      md += `## 4. ความรู้ธุรกิจและผู้นำ\n\n`;
+      D.businessChapters.forEach(b => {
+        md += `### ${b.chapter}: ${b.title}\n**แก่นสำคัญ:** ${b.coreTakeaway}\n\n#### เวอร์ชัน LINE 1 นาที\n${b.lineOneMin}\n\n#### ฉบับเต็ม\n${b.fullText}\n\n---\n\n`;
+      });
+      downloadFile('dao-leader-knowledge-book.md', md, 'text/markdown;charset=utf-8');
+      showToast('📦 ดาวน์โหลดฐานข้อมูล Markdown (.md) ทั้งเล่มแล้ว!');
+    }
+
+    render();
+  </script>
+</body>
+</html>

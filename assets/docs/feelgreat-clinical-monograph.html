@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Feel Great Clinical Monograph · Unimate × Bios Life S สำหรับแพทย์เวชศาสตร์ฟื้นฟู</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ivory: #FCFAF6;
+      --page-bg: #F6F4EF;
+      --bls-orange: #D1641B;
+      --bls-deep: #A64B0F;
+      --bls-tint: #FDF5EC;
+      --bls-border: #EFD9C3;
+      --uni-gold: #C49D28;
+      --uni-deep: #967512;
+      --uni-tint: #FCF9EC;
+      --uni-border: #ECE2B8;
+      --ink-navy: #162232;
+      --ink-body: #333D4B;
+      --ink-muted: #6C7480;
+      --hairline: #E6E1D8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 4px 22px rgba(22, 34, 50, 0.045);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--ink-body);
+      font-family: "IBM Plex Sans Thai", "Sukhumvit Set", -apple-system, BlinkMacSystemFont, "Thonburi", sans-serif;
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    /* Dual-Tone Top Accent Bar */
+    .top-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--bls-orange) 0%, #DF8B35 50%, var(--uni-gold) 100%);
+    }
+
+    /* Sticky Header & Quick-Jump Nav */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-row {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-dots {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dot-bls, .dot-uni {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .dot-bls { background: var(--bls-orange); }
+    .dot-uni { background: var(--uni-gold); }
+
+    .brand-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--white);
+      color: var(--ink-navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 34px;
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--ivory);
+      border-color: var(--bls-border);
+    }
+
+    /* Quick-Jump Pill Nav */
+    .nav-pills {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 4px 16px 10px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      padding: 6px 13px;
+      border-radius: 99px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      background: #162232;
+      border-color: #162232;
+      color: #FFFFFF !important;
+      opacity: 1 !important;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 36px 38px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bls-orange);
+      margin-bottom: 8px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 14px;
+      font-family: "Noto Serif Thai", "IBM Plex Sans Thai", serif;
+      font-size: clamp(1.55rem, 3.6vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-navy);
+    }
+
+    .c-bls { color: var(--bls-orange); }
+    .c-uni { color: var(--uni-deep); }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 780px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-meta-strip strong { color: var(--ink-navy); }
+
+    .product-showcase {
+      background: linear-gradient(135deg, #FFFBF6 0%, #FFFDF5 100%);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 20px 14px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .product-showcase img {
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .product-caption {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-body);
+      border-top: 1px solid var(--hairline);
+      padding-top: 12px;
+      text-align: left;
+    }
+
+    .cap-bls { color: var(--bls-deep); font-weight: 700; }
+    .cap-uni { color: var(--uni-deep); font-weight: 700; }
+
+    /* Section Card Wrapper */
+    .sec-card {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      scroll-margin-top: 108px;
+    }
+
+    .sec-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bls-orange);
+      margin-bottom: 6px;
+    }
+
+    .sec-eyebrow.uni-eye { color: var(--uni-deep); }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bls-tint);
+      border: 1px solid var(--bls-border);
+      color: var(--bls-orange);
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sec-num.uni-num {
+      background: var(--uni-tint);
+      border-color: var(--uni-border);
+      color: var(--uni-deep);
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-family: "Noto Serif Thai", "IBM Plex Sans Thai", serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.38;
+    }
+
+    /* Callout Boxes */
+    .lead-box {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-left: 4px solid var(--bls-orange);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .lead-box.uni-lead {
+      border-left-color: var(--uni-gold);
+      background: #FFFDF7;
+    }
+
+    .lead-box strong { color: var(--ink-navy); }
+
+    .insight-box {
+      background: var(--uni-tint);
+      border: 1px solid var(--uni-border);
+      border-left: 4px solid var(--uni-gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: var(--ink-navy);
+    }
+
+    .insight-box.bls-insight {
+      background: var(--bls-tint);
+      border-color: var(--bls-border);
+      border-left-color: var(--bls-orange);
+    }
+
+    /* 5-Step Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step-box {
+      background: var(--uni-tint);
+      border: 1px solid var(--uni-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .step-no {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--uni-deep);
+      letter-spacing: 0.08em;
+    }
+
+    .step-en {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      margin: 2px 0;
+    }
+
+    .step-th {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sub-card {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--bls-orange);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .sub-card.gold-top {
+      border-top-color: var(--uni-gold);
+      background: #FFFDF8;
+    }
+
+    .sub-card.navy-top {
+      border-top-color: var(--ink-navy);
+    }
+
+    .sub-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bls-orange);
+      margin-bottom: 4px;
+    }
+
+    .sub-card.gold-top .sub-tag { color: var(--uni-deep); }
+    .sub-card.navy-top .sub-tag { color: var(--ink-navy); }
+
+    .sub-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      line-height: 1.4;
+    }
+
+    .sub-card p, .sub-card ul {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-body);
+    }
+
+    .sub-card ul {
+      padding-left: 18px;
+    }
+
+    .sub-card li {
+      margin-bottom: 6px;
+    }
+
+    /* PDR Metrics Strip */
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--uni-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 8px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 12px 0 10px;
+      text-align: center;
+    }
+
+    .m-item {
+      background: var(--uni-tint);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .m-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--uni-deep);
+      line-height: 1.2;
+    }
+
+    .m-lbl {
+      font-size: 0.78rem;
+      color: var(--ink-body);
+      margin-top: 4px;
+    }
+
+    .m-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Clickable PubMed Citation Pills */
+    a.pmid {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--bls-deep);
+      background: var(--bls-tint);
+      border: 1px solid var(--bls-border);
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      transition: all 0.18s ease;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    a.pmid:hover {
+      background: var(--bls-orange);
+      color: #FFFFFF;
+      border-color: var(--bls-orange);
+    }
+
+    a.pmid.uni {
+      color: var(--uni-deep);
+      background: var(--uni-tint);
+      border-color: var(--uni-border);
+    }
+
+    a.pmid.uni:hover {
+      background: var(--uni-deep);
+      color: #FFFFFF;
+      border-color: var(--uni-deep);
+    }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Dual-Pathway GLP-1 Responsive Cards (Mobile-Friendly Alternative to Complex SVG) */
+    .glp-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .glp-step {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 1px solid var(--hairline);
+    }
+
+    .glp-step.p1 {
+      background: var(--uni-tint);
+      border-color: var(--uni-border);
+    }
+
+    .glp-step.p2 {
+      background: var(--bls-tint);
+      border-color: var(--bls-border);
+    }
+
+    .glp-step.p3 {
+      background: var(--ink-navy);
+      border-color: var(--ink-navy);
+      color: #F4F6F9;
+    }
+
+    .glp-step h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--ink-navy);
+    }
+
+    .glp-step.p3 h3 { color: #F6DC93; }
+
+    .glp-step ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .glp-step li { margin-bottom: 5px; }
+
+    /* Responsive Comparison Cards (Looks like clean table on desktop, stacked cards on mobile!) */
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .compare-head {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      gap: 0;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      padding: 0 4px;
+    }
+
+    .c-dim {
+      background: var(--ivory);
+      padding: 15px 16px;
+      font-weight: 700;
+      color: var(--ink-navy);
+      border-right: 1px solid var(--hairline);
+      font-size: 0.94rem;
+    }
+
+    .c-other {
+      padding: 15px 16px;
+      border-right: 1px solid var(--hairline);
+      font-size: 0.93rem;
+    }
+
+    .c-ours {
+      padding: 15px 16px;
+      background: #FFFDFA;
+      font-size: 0.93rem;
+    }
+
+    .mobile-col-lbl {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .mobile-col-lbl.lbl-other { color: var(--ink-muted); }
+    .mobile-col-lbl.lbl-ours { color: var(--bls-deep); }
+
+    /* 24-Hr Timeline */
+    .tl-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .tl-badge {
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+
+    .tl-badge.t-uni { background: var(--uni-tint); color: var(--uni-deep); border: 1px solid var(--uni-border); }
+    .tl-badge.t-bls { background: var(--bls-tint); color: var(--bls-deep); border: 1px solid var(--bls-border); }
+    .tl-badge.t-night { background: var(--ink-navy); color: #FFFFFF; }
+
+    .tl-clock { display: block; font-size: 1rem; }
+    .tl-sub { font-size: 0.78rem; font-weight: 500; opacity: 0.9; }
+
+    .tl-text h3 {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+      color: var(--ink-navy);
+    }
+
+    .tl-text p { margin: 0; font-size: 0.94rem; }
+
+    /* References */
+    .ref-group-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      background: var(--ivory);
+      border-left: 4px solid var(--bls-orange);
+      padding: 8px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0 12px;
+    }
+
+    .ref-group-title.gold-ref { border-left-color: var(--uni-gold); }
+
+    ol.ref-list {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 0.92rem;
+      line-height: 1.62;
+    }
+
+    ol.ref-list li { margin-bottom: 10px; }
+
+    .ref-title { font-weight: 700; color: var(--ink-navy); }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: 16px;
+      margin-top: 20px;
+    }
+
+    .sig-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(90deg, var(--bls-tint) 0%, var(--uni-tint) 100%);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-top: 18px;
+    }
+
+    .sig-name { font-size: 1.12rem; font-weight: 700; color: var(--ink-navy); }
+    .sig-role { font-size: 0.9rem; font-weight: 600; color: var(--bls-deep); }
+    .sig-right { font-size: 0.88rem; color: var(--ink-body); text-align: right; }
+
+    .sig-right a { color: var(--ink-navy); font-weight: 700; }
+
+    footer.site-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 14px;
+    }
+
+    /* Mobile Breakpoints (iPhone & Android Perfect Fit) */
+    @media (max-width: 820px) {
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-grid { grid-template-columns: repeat(3, 1fr); }
+      .grid-3, .glp-flow { grid-template-columns: 1fr; }
+      .compare-head { display: none; }
+      .compare-row {
+        grid-template-columns: 1fr;
+      }
+      .c-dim {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        padding: 12px 15px;
+      }
+      .c-other {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        padding: 12px 15px;
+      }
+      .c-ours {
+        padding: 12px 15px;
+      }
+      .mobile-col-lbl { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 56px; max-width: 100%; }
+      .hero-card, .sec-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+      .hero-card h1 {
+        font-size: 1.42rem;
+        line-height: 1.38;
+      }
+      .tool-btn#printBtn {
+        display: none;
+      }
+      .grid-2, .product-caption { grid-template-columns: 1fr; }
+      .sub-card, .compare-row, .tl-item, .glp-step { min-width: 0; max-width: 100%; }
+      .tl-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .tl-badge { text-align: left; display: flex; justify-content: space-between; align-items: center; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .sig-right { text-align: left; }
+    }
+
+    @media print {
+      .sticky-header { display: none !important; }
+      body { background: #FFFFFF; }
+      .hero-card, .sec-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"></div>
+
+  <header class="sticky-header">
+    <div class="header-row">
+      <div class="brand-mini">
+        <span class="brand-dots" aria-hidden="true"><span class="dot-bls"></span><span class="dot-uni"></span></span>
+        <span class="brand-name">Feel Great Clinical Monograph · Unimate × Bios Life S</span>
+      </div>
+      <div class="header-tools">
+        <button class="tool-btn" type="button" id="fontDown" aria-label="ลดขนาดตัวอักษร">ก-</button>
+        <button class="tool-btn" type="button" id="fontUp" aria-label="เพิ่มขนาดตัวอักษร">ก+</button>
+        <button class="tool-btn" type="button" id="printBtn">พิมพ์ / PDF</button>
+      </div>
+    </div>
+    <nav class="nav-pills" aria-label="สารบัญด่วน">
+      <a class="nav-pill" href="#overview">ภาพรวม</a>
+      <a class="nav-pill" href="#unimate">Unimate เชิงลึก</a>
+      <a class="nav-pill" href="#bioslife">Bios Life S &amp; Gel Matrix</a>
+      <a class="nav-pill" href="#oem">เทียบ OEM</a>
+      <a class="nav-pill" href="#glp1">กลไก GLP-1</a>
+      <a class="nav-pill" href="#loop24">วงจร 24 ชม.</a>
+      <a class="nav-pill" href="#glp1ra">เทียบ GLP-1 RA</a>
+      <a class="nav-pill" href="#pilot">Pilot &amp; ความปลอดภัย</a>
+      <a class="nav-pill" href="#references">งานวิจัย 11 ฉบับ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero-card" id="overview">
+      <div class="kicker">Clinical &amp; Scientific Monograph · Feel Great Program</div>
+      <h1>เจาะลึกกลไกโปรแกรม Feel Great:<br /><span class="c-uni">Unimate (Yerba Mate)</span> × <span class="c-bls">Bios Life S</span><br />ต่อระบบเมตาบอลิกและ Endogenous GLP-1</h1>
+      <p class="hero-sub">
+        คู่มืออ้างอิงเชิงลึกฉบับรวมเล่มเดียวสำหรับแพทย์เวชศาสตร์ฟื้นฟูและบุคลากรทางการแพทย์ทุกสถาบัน ครอบคลุมชีวเคมีของ Unimate · ฟิสิกส์ของ 3D Fiber Matrix Gel ใน Bios Life S · กลไก Endogenous GLP-1 แบบประสานสองวิถี · และบทบาทเสริมควบคู่ยากลุ่ม GLP-1 RA
+      </p>
+      <div class="hero-meta-strip">
+        <span><strong>กลุ่มเป้าหมาย:</strong> แพทย์เวชศาสตร์ฟื้นฟูและแพทย์ดูแลสุขภาพเชิงป้องกัน (ฉบับกลางไม่ระบุสถานพยาบาล)</span>
+        <span><strong>เรียบเรียงโดย:</strong> ดาว ชลธิรศม์ · Becoming Health Coach (BHC)</span>
+      </div>
+
+      <div class="product-showcase">
+        <img src="data:image/jpeg;base64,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08bdMtB6QJ/KvOPFvg+KS/8A7Z0yMJMTm4iUcP8A7Q9/516RasqWFqGYL+5Xqfaujh7DPDVKt9tP1M88xCxFOm1vqTUVA91Cv8RP0FRPe/3U/OvoZ4yhDeR4McNVlsi5SEgdaznupW/ix9KiZ2b7zE/U1yzzSC+FXOmOXyfxM0nniXq4/DmomvUH3VY/XiqNFck8zrS+GyOiOBprfUsPeSH7oC1E00jdXNMorkniKs/ikzojRpw2QZooorE1CiiigAooooAKKKKACiiigAph60+mtXNiYXjfsCG05FLuFHUnFNq5pke6UyHov864oR5pJCnLlVzRRQiBR0AxTqKK9M816hRRRQAUUUUAFFFFABRRRQAUyONIydg2564p9FVCcoO8XZiavoxCM9aWiilKUpatgtAooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKnsk3TZ7LzUFaFmmyEE9W5rpwlPnqLyIqO0SaiiivcOUKr1YqvXRQ6kTCiiiugzCiiigCxRRRXnm4UdeDRRQBy+p2/wBmu2THynlfpVauj1m18+23qPnTke4rnK8TE0vZzt0PZw9X2kPMKKKKwNwooooAKKKKACiiigAooooAKCSepJoooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKQjIpaKTSaswGAZOO9bFpF5MKr36n61UsLcu/nEfIp/WtGualRcG2zlxE7+6gooorc5gooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCS3j8yUL26mtKoLOPZHuPVqnr2sJS9nC73ZzVJXYUUUV1mYVXqxVeuih1ImFFFFdBmFFFFAFiiiivPNwooooAK53WbT7PcGRB+7fkex9K6Ko7qFLiFon6H9Kwr0fawt1NqFX2Ur9DkqKkuYHt5micYI/Wo68Vpp2Z7KaaugooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAp8ETzTLEgyzHFMFdBotl5EXnSD944/IVtQourK3QxrVVSjctQ20cdqIB0A6+/rVF1KMVbqK1agvId67lHzD9a7sXh1KF47o8uFR316lCiiivINwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACp7SLzJNx+6P1qKNDI4VeprSiQRoFFdmEoe0lzPZGdSfKh1FFFeycwUUUUAFV6sVXroodSJhRRRXQZhRRRQBYooorzzcKKKKACiiigDO16FHtDKR86dDXPmuk1v/AJB7/hXNnrXkY1JVD1cG70wooorkOsKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAL+hwxy3nzjO0ZA966KsHw7/x9v/uVvV6+CS9meVjH+8Ciiius5Cheoqy/KMZGTUFWNQ/1q/Sq9eBiUlVlY64/CgooorEoKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAL1iiiLcByetWKhsv9QKmr38OkqcbHJU+JhRRRWxIUUUUAFV6sVXroodSJhRRRXQZn//2Q==" alt="Unicity Bios Life S และ Unimate" />
+        <div class="product-caption">
+          <div><span class="cap-bls">Bios Life S (Balance):</span> Pre-Meal Viscous Fiber Matrix (7 แหล่ง · 4 ก./ซอง)</div>
+          <div><span class="cap-uni">Unimate:</span> Concentrated Yerba Mate Extract (กระบวนการสกัด 5 ขั้นตอน)</div>
+        </div>
+      </div>
+
+      <div class="lead-box" style="margin-bottom: 0;">
+        <strong>ทำไมเอกสารฉบับนี้จึงออกแบบสำหรับแพทย์เวชศาสตร์ฟื้นฟู (PM&amp;R Clinical Lens):</strong><br />
+        ผู้ป่วยกลุ่มดื้ออินซูลิน ไขมันในเลือดสูง และโรคอ้วนที่เข้ารับการฟื้นฟูสมรรถภาพ ไม่ได้ต้องการเพียง “ตัวเลขน้ำหนักลดลง” แต่ต้องการ <strong>ความยืดหยุ่นทางเมตาบอลิก (Metabolic Flexibility) · การรักษามวลกล้ามเนื้อลาย (Skeletal Muscle Preservation) · พลังงานในการฝึกแรงต้าน · และระบบโภชนาการที่ปฏิบัติได้จริงต่อเนื่องในชีวิตประจำวัน</strong>
+      </div>
+    </section>
+
+    <!-- SECTION 1: UNIMATE -->
+    <section class="sec-card" id="unimate">
+      <div class="sec-eyebrow uni-eye">Section I · Unimate (Yerba Mate) Deep Dive</div>
+      <div class="sec-head">
+        <span class="sec-num uni-num">1</span>
+        <h2>เจาะลึก Unimate: กระบวนการสกัด 5 ขั้นตอน 4 สารออกฤทธิ์ และไมโทคอนเดรียกล้ามเนื้อ</h2>
+      </div>
+
+      <p>
+        <strong>Unimate</strong> คือสารสกัดเข้มข้นจากใบชาเยอร์บามาเต้ (<em>Ilex paraguariensis</em>) ที่ผ่านกระบวนการมาตรฐานเฉพาะ <strong>5 ขั้นตอน</strong> (PDR <code>druglabelid=24170</code>) เพื่อให้ได้ความเข้มข้นของสารพฤกษเคมีสำคัญสม่ำเสมอต่างจากใบชาชงทั่วไป:
+      </p>
+
+      <div class="process-grid">
+        <div class="step-box"><div class="step-no">STEP 01</div><div class="step-en">Handpicking</div><div class="step-th">คัดเก็บยอดใบ</div></div>
+        <div class="step-box"><div class="step-no">STEP 02</div><div class="step-en">Fire Roasting</div><div class="step-th">คั่วคุมอุณหภูมิ</div></div>
+        <div class="step-box"><div class="step-no">STEP 03</div><div class="step-en">Extracting</div><div class="step-th">สกัดสารสำคัญ</div></div>
+        <div class="step-box"><div class="step-no">STEP 04</div><div class="step-en">Concentrating</div><div class="step-th">ทำให้เข้มข้นสูง</div></div>
+        <div class="step-box"><div class="step-no">STEP 05</div><div class="step-en">Purifying</div><div class="step-th">กรองบริสุทธิ์</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Bioactive 01 · Polyphenols</div>
+          <h3>Chlorogenic Acids (เข้มข้นสูงสุด ~10×)</h3>
+          <p>สูงกว่ากาแฟพรีเมียมได้ถึง ~10 เท่า (PDR 24170) งานวิจัย RCT ยืนยันบทบาทต่อความตื่นตัวและสภาวะอารมณ์ที่ดีขึ้น <a class="pmid uni" href="https://doi.org/10.1371/journal.pone.0082897" target="_blank" rel="noopener">DOI: 10.1371/journal.pone.0082897</a></p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Bioactive 02 · Saponins</div>
+          <h3>Triterpenoid Mate Saponins</h3>
+          <p>สารกลุ่มซาโปนินเฉพาะของเยอร์บามาเต้ มีการศึกษาด้านการสนับสนุนการแสดงออกของยีนเมตาบอลิซึมไขมัน และกลไกความอิ่มในระดับพรีคลินิก <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/22130241/" target="_blank" rel="noopener">PMID: 22130241</a></p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Bioactive 03 · Methylxanthines</div>
+          <h3>Theobromine &amp; Natural Caffeine</h3>
+          <p>ให้พลังงานที่นุ่มนวลและต่อเนื่องกว่าคาเฟอีนเดี่ยว สนับสนุนสมาธิและการไหลเวียนเลือดโดยไม่เพิ่มน้ำตาลหรือแคลอรี่</p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Bioactive 04 · Antioxidants</div>
+          <h3>Dicaffeoylquinic Acids &amp; Redox</h3>
+          <p>กลุ่มกรดฟีนอลิกต้านอนุมูลอิสระที่ช่วยปรับสมดุล Redox Status ในตับและลดภาวะเครียดออกซิเดชันระหว่างเผาผลาญไขมัน <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/37892529/" target="_blank" rel="noopener">PMID: 37892529</a></p>
+        </div>
+      </div>
+
+      <div class="lead-box uni-lead">
+        <strong>งานวิจัยไมโทคอนเดรียจำเพาะต่อเนื้อเยื่อ (มุมเวชศาสตร์ฟื้นฟู):</strong>
+        การศึกษาของ <em>Walton, Saito, ... &amp; Benjamin T. Bikman</em> (<em>Nutrients</em>, 2023 · <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/37892529/" target="_blank" rel="noopener">PMID: 37892529</a> · โมเดลพรีคลินิก 4 สัปดาห์) แสดงผลจำเพาะต่อ 3 เนื้อเยื่อหลัก:
+      </div>
+
+      <div class="grid-3">
+        <div class="sub-card navy-top">
+          <div class="sub-tag">Tissue 01 · Skeletal Muscle</div>
+          <h3>กล้ามเนื้อลาย (Gastrocnemius)</h3>
+          <p><strong>เพิ่ม Mitochondrial Respiration และ ATP</strong> ช่วยให้กล้ามเนื้อลายผลิตพลังงานอย่างมีประสิทธิภาพ สอดคล้องกับการฝึกแรงต้านในเวชศาสตร์ฟื้นฟู</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-tag">Tissue 02 · Adipose Tissue</div>
+          <h3>เนื้อเยื่อไขมัน (White Adipose)</h3>
+          <p><strong>เพิ่มการใช้ออกซิเจนแบบ Uncoupling</strong> ทำให้เซลล์ไขมันเผาผลาญพลังงานมากขึ้นในรูปความร้อน สนับสนุนการลดมวลไขมัน</p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Tissue 03 · Liver Redox</div>
+          <h3>ตับ (GSH/GSSG Balance)</h3>
+          <p><strong>ปรับสมดุล Redox Potential</strong> ให้ดีขึ้น ปกป้องเซลล์ตับจากภาวะเครียดออกซิเดชันโดยไม่กระทบการสร้าง ATP พื้นฐาน</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Human Trial · Exercise Metabolism</div>
+          <h3>เพิ่ม Fat Oxidation +24% ระหว่างออกกำลังกาย</h3>
+          <p>การรับประทาน Yerba Mate ก่อนออกกำลังกายระดับ Submaximal ช่วยเพิ่มการเผาผลาญไขมันและพลังงานจากไขมันขึ้น 24% <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/25342955/" target="_blank" rel="noopener">PMID: 25342955</a></p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Human RCT · 12 Weeks</div>
+          <h3>ลด Body Fat Mass &amp; Waist-Hip Ratio</h3>
+          <p>Double-Blind Placebo-Controlled RCT นาน 12 สัปดาห์ แสดงผลลดมวลไขมัน เปอร์เซ็นต์ไขมัน และสัดส่วนเอว-สะโพกอย่างมีนัยสำคัญ <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/26408319/" target="_blank" rel="noopener">PMID: 26408319</a></p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <strong>ข้อมูลการประเมินผลทางคลินิก 30 วันจากเอกสารผู้ผลิต (PDR Monograph: druglabelid=24170)</strong>
+        <div class="metric-grid">
+          <div class="m-item"><div class="m-val">+20%</div><div class="m-lbl">Oxford Happiness</div></div>
+          <div class="m-item"><div class="m-val">-12%</div><div class="m-lbl">Total Cholesterol</div></div>
+          <div class="m-item"><div class="m-val">-11%</div><div class="m-lbl">Triglycerides</div></div>
+          <div class="m-item"><div class="m-val">-5%</div><div class="m-lbl">LDL-C &amp; FBG</div></div>
+          <div class="m-item"><div class="m-val">-3%</div><div class="m-lbl">HbA1c (30 วัน)</div></div>
+        </div>
+        <div class="m-note">*หมายเหตุความโปร่งใส: ตัวเลขชุดนี้เป็นรายงานจากผู้ผลิตที่บันทึกในฐานข้อมูล PDR (1st-Party Data) ไม่ใช่การเคลมผลรักษาโรค</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BIOS LIFE S -->
+    <section class="sec-card" id="bioslife">
+      <div class="sec-eyebrow">Section II · Bios Life S (Unicity Balance) Deep Dive</div>
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <h2>เจาะลึก Bios Life S: กลไก 3D Fiber Matrix Gel และ 4 สารสำคัญ</h2>
+      </div>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 680 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="กลไก Fiber Matrix Gel จากกระเพาะอาหารสู่ลำไส้เล็ก">
+          <defs>
+            <linearGradient id="gelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6DC93" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#D1641B" stop-opacity="0.82" />
+            </linearGradient>
+            <linearGradient id="organBgL" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FDF5EC" />
+              <stop offset="100%" stop-color="#FCFAF6" />
+            </linearGradient>
+            <linearGradient id="organBgR" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FCF9EC" />
+              <stop offset="100%" stop-color="#FCFAF6" />
+            </linearGradient>
+            <marker id="arrowBrand" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#D1641B" />
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="322" height="154" rx="10" fill="url(#organBgL)" stroke="#EFD9C3" stroke-width="1.2" />
+          <text x="165" y="24" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#162232">PHASE 1 · STOMACH (กระเพาะอาหาร)</text>
+          <path d="M 48 44 C 26 72, 32 128, 98 136 C 168 144, 245 130, 286 100 C 304 86, 294 54, 260 46 C 228 38, 196 56, 152 52 C 110 48, 70 34, 48 44 Z" fill="#FFFFFF" stroke="#DF8B35" stroke-width="2" />
+          <path d="M 118 70 C 145 57, 212 60, 238 74 C 258 86, 250 114, 216 120 C 180 127, 130 122, 110 106 C 95 94, 100 78, 118 70 Z" fill="url(#gelGrad)" stroke="#D1641B" stroke-width="1.4" stroke-dasharray="3 2" />
+          <polygon points="150,84 157,88 157,96 150,100 143,96 143,88" fill="#FFFFFF" stroke="#162232" stroke-width="1.2" />
+          <polygon points="204,78 211,82 211,90 204,94 197,90 197,82" fill="#FFFFFF" stroke="#162232" stroke-width="1.2" />
+          <circle cx="176" cy="98" r="6.2" fill="#A64B0F" opacity="0.88" />
+          <circle cx="222" cy="100" r="5" fill="#162232" opacity="0.72" />
+          <circle cx="132" cy="98" r="4.6" fill="#162232" opacity="0.72" />
+          <rect x="14" y="42" width="84" height="19" rx="4" fill="#FFFFFF" stroke="#E8E4DC" stroke-width="1" />
+          <text x="56" y="55" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="8.8" font-weight="700" fill="#162232">Sugar &amp; Carbs</text>
+          <line x1="98" y1="52" x2="142" y2="84" stroke="#D1641B" stroke-width="1" />
+          <rect x="14" y="116" width="90" height="19" rx="4" fill="#FFFFFF" stroke="#E8E4DC" stroke-width="1" />
+          <text x="59" y="129" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="8.8" font-weight="700" fill="#162232">Cholesterol / Fat</text>
+          <line x1="104" y1="122" x2="169" y2="100" stroke="#D1641B" stroke-width="1" />
+          <rect x="202" y="124" width="112" height="20" rx="4" fill="#162232" />
+          <text x="258" y="137" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">3D Fiber Matrix Gel</text>
+
+          <line x1="330" y1="82" x2="348" y2="82" stroke="#D1641B" stroke-width="2.4" marker-end="url(#arrowBrand)" />
+
+          <rect x="354" y="4" width="322" height="154" rx="10" fill="url(#organBgR)" stroke="#ECE2B8" stroke-width="1.2" />
+          <text x="515" y="24" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#162232">PHASE 2 · SMALL INTESTINE (ลำไส้เล็ก)</text>
+          <path d="M 374 64 Q 445 56, 515 64 T 656 64 L 656 114 Q 585 106, 515 114 T 374 114 Z" fill="#FFFFFF" stroke="#C49D28" stroke-width="2" />
+          <ellipse cx="515" cy="89" rx="88" ry="20" fill="url(#gelGrad)" stroke="#D1641B" stroke-width="1.3" />
+          <line x1="460" y1="76" x2="435" y2="50" stroke="#D1641B" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#arrowBrand)" />
+          <line x1="570" y1="76" x2="595" y2="50" stroke="#D1641B" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#arrowBrand)" />
+          <line x1="515" y1="108" x2="515" y2="126" stroke="#967512" stroke-width="1.3" stroke-dasharray="2.5 2" marker-end="url(#arrowBrand)" />
+          <polygon points="480,84 486,87 486,93 480,96 474,93 474,87" fill="#FFFFFF" stroke="#162232" stroke-width="1.1" />
+          <polygon points="545,82 551,85 551,91 545,94 539,91 539,85" fill="#FFFFFF" stroke="#162232" stroke-width="1.1" />
+          <circle cx="512" cy="89" r="6" fill="#A64B0F" />
+          <circle cx="566" cy="93" r="4.8" fill="#162232" opacity="0.75" />
+          <rect x="436" y="34" width="158" height="19" rx="4" fill="#FFFFFF" stroke="#C49D28" stroke-width="1.1" />
+          <text x="515" y="47" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="9" font-weight="700" fill="#162232">Slow Release of Glucose</text>
+          <rect x="410" y="128" width="210" height="20" rx="4" fill="#162232" />
+          <text x="515" y="141" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif" font-size="8.9" font-weight="700" fill="#FFFFFF">จับกรดน้ำดี &amp; ลดการดูดซึมคอเลสเตอรอล</text>
+        </svg>
+
+        <div class="grid-2" style="margin: 14px 0 0;">
+          <div class="lead-box" style="margin: 0; font-size: 0.92rem;">
+            <strong>กระเพาะอาหาร (Stomach):</strong> ใยอาหารละลายน้ำฟอร์มตัวเป็น <em>Fiber Matrix Gel</em> โอบจับน้ำตาล คาร์โบไฮเดรต และไขมัน ทำให้อาหารอยู่ในกระเพาะนานขึ้น (Delayed Gastric Emptying)
+          </div>
+          <div class="lead-box uni-lead" style="margin: 0; font-size: 0.92rem;">
+            <strong>ลำไส้เล็ก (Small Intestine):</strong> โครงข่ายเจลสร้างชั้นหนืด (Unstirred Water Layer) ปลดปล่อยกลูโคสผ่านเยื่อบุลำไส้อย่างช้าๆ พร้อมจับกรดน้ำดีและลดการดูดซึมคอเลสเตอรอล
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div class="sub-card">
+          <div class="sub-tag">Component 01 · 7-Source Matrix</div>
+          <h3>Soluble &amp; Insoluble Fibers (4 ก./ซอง)</h3>
+          <p>Biosphere Fiber® + Unicity® 7× (Guar Gum, Locust Bean Gum, Gum Arabic, Citrus Pectin, Oat Fiber) สร้างเจลหนืดดักจับกรดน้ำดีและชะลอการดูดซึมกลูโคส</p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Component 02 · Intestinal Block</div>
+          <h3>Phytosterols (Plant Sterols)</h3>
+          <p>สเตอรอลจากพืชแย่งจับคอเลสเตอรอลในไมเซลล์ ลดการดูดซึมคอเลสเตอรอลบริเวณลำไส้เล็กโดยไม่กระทบ HDL <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/24780090/" target="_blank" rel="noopener">PMID: 24780090</a></p>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Component 03 · High Viscosity</div>
+          <h3>Oat Beta-Glucan</h3>
+          <p>ใยอาหารละลายน้ำความหนืดสูง ช่วยลด LDL-C ผ่านการจับกรดน้ำดี และสนับสนุนภูมิคุ้มกันลำไส้ <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/27863994/" target="_blank" rel="noopener">PMID: 27863994</a></p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-tag">Component 04 · Hepatic Pathway</div>
+          <h3>Policosanol &amp; Micronutrients</h3>
+          <p>สารสกัดจากอ้อยตามกรอบ 3 กลไกใน US Patent 6,933,291 ร่วมกับ Chromium และวิตามิน B-Complex เสริมเมตาบอลิซึมไขมันและกลูโคส (ไม่ใช่ยาสแตติน)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GEL MATRIX VS OEM -->
+    <section class="sec-card" id="oem">
+      <div class="sec-eyebrow">Section II (Cont.) · GI Fiber Rheology &amp; Patent Science</div>
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <h2>ทำไม “ไม่ใช่ไฟเบอร์อะไรก็ได้”: นวัตกรรม Gel Matrix vs ไฟเบอร์ทั่วไป / OEM</h2>
+      </div>
+
+      <div class="compare-head">
+        <div>ปัจจัยทางวิทยาศาสตร์</div>
+        <div>ไฟเบอร์ทั่วไป / จ้างผลิต OEM</div>
+        <div style="color: var(--bls-deep);">นวัตกรรม Gel Matrix (Bios Life S)</div>
+      </div>
+
+      <div class="compare-list">
+        <div class="compare-row">
+          <div class="c-dim">ฟิสิกส์ในลำไส้เล็ก<br />(GI Fiber Rheology)</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ไฟเบอร์ทั่วไป / OEM</span>
+            นิยมใช้ <strong>Inulin, FOS, Polydextrose หรือ Wheat Dextrin</strong> เพราะชงใส หวานอร่อย ต้นทุนต่ำ แต่เป็น <strong>Non-viscous Fiber</strong> เปเปอร์หลักชี้ว่า<strong>ไม่มีผลลด LDL หรือชะลอ Glucose Spike</strong> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/27863994/" target="_blank" rel="noopener">PMID: 27863994</a>
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Bios Life S (Gel Matrix)</span>
+            ผลลด LDL-C และ Postprandial Insulin เป็น <strong>Viscosity &amp; Gel-Forming Dependent</strong> เท่านั้น ต้องอาศัยน้ำหนักโมเลกุลและความหนืดที่คงรูปเป็น 3D Gel Matrix ได้จริง <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/30617143/" target="_blank" rel="noopener">PMID: 30617143</a>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">วิศวกรรมความหนืด<br />(Hydration Kinetics)</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ไฟเบอร์ทั่วไป / OEM</span>
+            หาก OEM ผสม Guar/Locust Bean เองโดยไม่มีสูตรควบคุมขนาดอนุภาค: พองเร็วไปจะจับเป็นก้อนแป้งดื่มไม่ได้ แต่ถ้าไฮโดรไลซ์ให้เหลวอร่อย <strong>ผลทางคลินิกจะหายไป</strong>
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Bios Life S (Gel Matrix)</span>
+            ออกแบบ <strong>Hydration Window</strong> เฉพาะ: ชงน้ำเย็นจัด (250–300 มล.) เขย่าแรงๆ 5 วินาทีดื่มได้ทันที แล้วค่อยฟอร์มโครงข่ายเจลเต็มที่ในกระเพาะและลำไส้เล็ก
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">กรอบสิทธิบัตร<br />(Patent Architecture)</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ไฟเบอร์ทั่วไป / OEM</span>
+            ใช้สูตรมาตรฐานของโรงงาน ไม่มีทรัพย์สินทางปัญญาด้านกลไกเมตาบอลิกร่วม
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Bios Life S (Gel Matrix)</span>
+            อ้างอิงกรอบ 3 กลไกใน <strong>US Patent 6,933,291</strong> (PDR 584) และคำขอสิทธิบัตร <strong>US20100074969A1</strong> (ในนาม <em>Unicity International Inc.</em>) สำหรับ Nutrient Fiber Matrix
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">การพิสูจน์บนสูตรสำเร็จ</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ไฟเบอร์ทั่วไป / OEM</span>
+            อ้างได้เพียงเปเปอร์ของวัตถุดิบแยกตัว ซึ่งกระบวนการผลิตจริงอาจทำลายความหนืดไปแล้ว
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Bios Life S (Gel Matrix)</span>
+            มีข้อมูลทดสอบบน <strong>สูตรสำเร็จ</strong> ทั้งรายงานบน <strong>unicityscience.org</strong> (Glucose -20–28% / Insulin -13–27%) และ Cleveland Clinic RCT <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/12200762/" target="_blank" rel="noopener">PMID: 12200762</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box bls-insight">
+        <strong>ข้อสังเกตเชิงคลินิกเรื่องรสสัมผัส:</strong> ความข้นหนืดของ Bios Life S ที่ต่างจากน้ำผลไม้คือตัวบ่งชี้ของ <strong>Predictable Clinical Viscosity</strong> ที่สูตรชงใสทั่วไปเลียนแบบไม่ได้ การชงด้วย <strong>น้ำเย็นจัด เขย่าแรงๆ 5 วินาทีแล้วดื่มทันที</strong> จะช่วยให้เนื้อสัมผัสลื่นคอและเพิ่มความร่วมมือของผู้ป่วย (Patient Compliance) ได้อย่างชัดเจน
+      </div>
+    </section>
+
+    <!-- SECTION 4: ENDOGENOUS GLP-1 -->
+    <section class="sec-card" id="glp1">
+      <div class="sec-eyebrow">Section III · Endogenous GLP-1 Physiology</div>
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <h2>กลไกการเกิด Endogenous GLP-1: มาจาก Unimate หรือ Bios Life S?</h2>
+      </div>
+
+      <div class="lead-box">
+        <strong>คำตอบทางสรีรวิทยาที่แม่นยำ:</strong> การสนับสนุนการหลั่ง <strong>Endogenous GLP-1</strong> ในโปรแกรม Feel Great
+        <strong>ไม่ได้มาจากผลิตภัณฑ์เพียงตัวเดียว แต่เกิดจากการทำงานประสานกัน 2 วิถีต่างช่วงเวลา (Complementary Dual-Pathway)</strong>
+        ระหว่างสารพฤกษเคมีใน <strong>Unimate</strong> (ช่วง Fasting) และโครงข่ายใยอาหารหนืดใน <strong>Bios Life S</strong> (ช่วงมื้ออาหารและลำไส้ใหญ่)
+      </div>
+
+      <div class="glp-flow">
+        <div class="glp-step p1">
+          <div class="sub-tag" style="color: var(--uni-deep);">Pathway 1 · Fasting Window</div>
+          <h3>Unimate (Yerba Mate)</h3>
+          <ul>
+            <li>Chlorogenic Acids &amp; Matesaponins</li>
+            <li>กระตุ้น Gut-Incretin &amp; Satiety Signaling (ระดับพรีคลินิก) <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/22130241/" target="_blank" rel="noopener">PMID: 22130241</a></li>
+            <li>ช่วยควบคุมความหิวเฉียบพลันช่วง Fasting (<em>unicityscience.org</em>)</li>
+          </ul>
+        </div>
+        <div class="glp-step p2">
+          <div class="sub-tag" style="color: var(--bls-deep);">Pathway 2 · Meal &amp; Gut Axis</div>
+          <h3>Bios Life S (Gel Matrix)</h3>
+          <ul>
+            <li>ชะลอ Gastric Emptying ส่งสารอาหารถึง <strong>Distal Ileum L-cells</strong> นานขึ้น</li>
+            <li>จุลินทรีย์หมักใยอาหารเป็น <strong>SCFAs</strong> จับตัวรับ <strong>FFAR2</strong> กระตุ้น L-cells หลั่ง GLP-1/PYY <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/22190648/" target="_blank" rel="noopener">PMID: 22190648</a></li>
+          </ul>
+        </div>
+        <div class="glp-step p3">
+          <div class="sub-tag" style="color: #F6DC93;">Synergy · Feel Great + 16:8</div>
+          <h3>ผลรวมทางเมตาบอลิก</h3>
+          <ul>
+            <li>Basal Insulin ต่ำในช่วงเช้า</li>
+            <li>ตัดยอด Insulin Spike ในมื้อหลัก</li>
+            <li>เสริม Endogenous Satiety ตลอดวัน</li>
+            <li><strong>→ คืน Metabolic Flexibility ยั่งยืน</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box" style="margin-top: 0;">
+        <strong>ข้อเท็จจริงทางเภสัชวิทยา (Physiological vs. Pharmacological GLP-1):</strong>
+        Endogenous GLP-1 ที่ร่างกายหลั่งเองมีระดับสรีรวิทยา (Half-life ~1–2 นาที) <strong>ไม่มีความแรงหรือความเข้มข้นเทียบเท่ายาฉีด GLP-1 RA</strong> แต่มีความปลอดภัยสูงและยั่งยืนสำหรับการปรับพฤติกรรมระยะยาวหรือเป็นสะพานลงจอดหลังหยุดยา
+      </div>
+    </section>
+
+    <!-- SECTION 5: 24-HOUR METABOLIC LOOP -->
+    <section class="sec-card" id="loop24">
+      <div class="sec-eyebrow uni-eye">Section III (Cont.) · Integrated Feel Great Protocol</div>
+      <div class="sec-head">
+        <span class="sec-num uni-num">5</span>
+        <h2>ทำไม Feel Great Program จึงฟื้นฟูระบบเมตาบอลิกได้ครบวงจร (24-Hour Loop)</h2>
+      </div>
+
+      <p>
+        การทานเพียงตัวใดตัวหนึ่งอาจยังมีช่องโหว่ (เช่น ดื่ม Unimate ตอนเช้าแต่ปล่อยให้น้ำตาลพุ่งสูงในมื้อเที่ยง หรือทานไฟเบอร์ก่อนมื้อแต่ไม่เคยเว้นช่วง Fasting ให้อินซูลินฐานลดลง) แต่เมื่อผสานเป็น <strong>วงจร 24 ชั่วโมงของ Feel Great</strong> ร่างกายจะกลับสู่ <strong>Metabolic Flexibility</strong> ได้อย่างเป็นธรรมชาติ:
+      </p>
+
+      <div class="tl-stack">
+        <div class="tl-item">
+          <div class="tl-badge t-uni">
+            <span class="tl-clock">07:00 – 12:00</span>
+            <span class="tl-sub">Fasting Window</span>
+          </div>
+          <div class="tl-text">
+            <h3>ดื่ม Unimate · ยืดช่วงอินซูลินต่ำ &amp; เติมพลังฝึกฟื้นฟู</h3>
+            <p>รักษาระดับ Basal Insulin ให้ต่ำต่อเนื่องเพื่อเปิดสวิตช์ Lipolysis และ Ketogenesis ขณะที่ Chlorogenic Acid และ Theobromine ช่วยให้สมองตื่นตัว อารมณ์ดี และเพิ่ม Fat Oxidation +24% ระหว่างออกกำลังกายช่วงเช้า</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-badge t-bls">
+            <span class="tl-clock">12:00 &amp; 18:00</span>
+            <span class="tl-sub">Fed Window (2 มื้อ)</span>
+          </div>
+          <div class="tl-text">
+            <h3>ดื่ม Bios Life S ก่อนมื้ออาหาร 10 นาที · ตัดยอด Insulin Spike</h3>
+            <p>ชงน้ำเย็นจัดเขย่าดื่ม 5 วินาทีก่อนรับประทานอาหารจริง (เน้นโปรตีนเพียงพอ 1.2–1.6 ก./กก. ตามแผนแพทย์เพื่อรักษากล้ามเนื้อ) โครงข่าย 3D Gel Matrix ช่วยชะลอการดูดซึมกลูโคส ลดการพุ่งของอินซูลิน และดักจับกรดน้ำดี/คอเลสเตอรอล</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-badge t-night">
+            <span class="tl-clock">20:00 – 07:00</span>
+            <span class="tl-sub">Metabolic Reset</span>
+          </div>
+          <div class="tl-text">
+            <h3>พักระบบย่อย · จุลินทรีย์หมัก SCFA &amp; ซ่อมแซมกล้ามเนื้อ</h3>
+            <p>ใยอาหารละลายน้ำและโพลีฟีนอลที่ผ่านถึงลำไส้ใหญ่ถูกหมักเป็น SCFAs (Butyrate/Propionate) ช่วยสนับสนุน L-cells หลั่งฮอร์โมนอิ่ม (GLP-1/PYY) ลดการอักเสบระดับต่ำ และเปิดโอกาสให้ระดับอินซูลินกลับสู่ฐานก่อนเริ่มวันใหม่</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <strong>ข้อได้เปรียบเหนือโปรแกรมทดแทนมื้ออาหาร (No Meal Replacement):</strong> ผู้ป่วยยังคงรับประทานอาหารจริงร่วมกับครอบครัวได้ตามปกติ ได้รับโปรตีนครบถ้วนเพื่อป้องกันภาวะมวลกล้ามเนื้อน้อย (Sarcopenia) และไม่เกิดอาการตบะแตก (Rebound)
+      </div>
+    </section>
+
+    <!-- SECTION 6: GLP-1 RA COMPARISON -->
+    <section class="sec-card" id="glp1ra">
+      <div class="sec-eyebrow">Section IV · Clinical Application in Rehabilitation Medicine</div>
+      <div class="sec-head">
+        <span class="sec-num">6</span>
+        <h2>การประยุกต์ใช้ในเวชศาสตร์ฟื้นฟู: เทียบและเสริมการทำงานกับ GLP-1 RA</h2>
+      </div>
+
+      <div class="lead-box">
+        <strong>จุดยืนทางคลินิก:</strong> <em>Feel Great ไม่ใช่ยาและไม่ได้ทดแทน GLP-1 RA ในผู้ป่วยที่มีข้อบ่งชี้ทางการแพทย์</em>
+        แต่ทำหน้าที่เป็น <strong>① Lifestyle-First Pathway</strong> สำหรับผู้ป่วยดื้ออินซูลิน/ไขมันเกินที่ยังไม่อยากฉีดยา และ <strong>② Co-Therapy Shield &amp; Off-Ramp Bridge</strong> เพื่อช่วยปิดช่องว่างเรื่อง <strong>Lean Mass Loss</strong> และ <strong>Weight Regain หลังหยุดยา</strong>
+      </div>
+
+      <div class="compare-head">
+        <div>มิติทางคลินิก (PM&amp;R)</div>
+        <div>ยากลุ่ม GLP-1 Receptor Agonists</div>
+        <div style="color: var(--bls-deep);">Feel Great (Unimate + Bios Life S) + BHC</div>
+      </div>
+
+      <div class="compare-list">
+        <div class="compare-row">
+          <div class="c-dim">บทบาทและข้อบ่งชี้</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ยากลุ่ม GLP-1 RA</span>
+            ยาตามใบสั่งแพทย์ กดความอยากอาหารและชะลอ Gastric Emptying โดยตรง ลดน้ำหนักรวมได้สูงในผู้ป่วยที่มีข้อบ่งชี้
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Feel Great + BHC</span>
+            โภชนาการเชิงฟังก์ชันร่วมกับ 16:8 TRE และโค้ชสุขภาพ เพื่อคืน Metabolic Flexibility และสร้างนิสัยระยะยาว
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">มวลกล้ามเนื้อและ<br />Sarcopenia Risk</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ยากลุ่ม GLP-1 RA</span>
+            น้ำหนักที่ลดลงราว <strong>20–40%</strong> อาจมาจาก <strong>Lean Body Mass</strong> หากรับโปรตีนไม่พอและไม่ฝึก Resistance Exercise <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/38937282/" target="_blank" rel="noopener">PMID: 38937282</a>
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Feel Great + BHC</span>
+            ไม่คลื่นไส้จนกินโปรตีนไม่ได้ + Unimate สนับสนุน Fat Oxidation ระหว่างออกกำลังกาย <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/25342955/" target="_blank" rel="noopener">PMID: 25342955</a> และไมโทคอนเดรียกล้ามเนื้อลาย <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/37892529/" target="_blank" rel="noopener">PMID: 37892529</a>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">ความยั่งยืนหลังหยุดยา<br />(Off-Ramp)</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ยากลุ่ม GLP-1 RA</span>
+            <strong>STEP 1 Extension</strong> พบว่าหลังหยุด Semaglutide 1 ปี น้ำหนักกลับคืนราว <strong>2 ใน 3</strong> และค่าเมตาบอลิกกลับสู่ฐานเดิม <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/35441470/" target="_blank" rel="noopener">PMID: 35441470</a>
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Feel Great + BHC</span>
+            ทำหน้าที่เป็น <strong>สะพานลงจอด (Off-Ramp Bridge)</strong> ช่วงแพทย์ทยอยลดหรือหยุดยา ช่วยคุม Postprandial Glucose และรักษาผลลัพธ์ต่อเนื่อง
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">ลำไส้และไมโครไบโอม</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ยากลุ่ม GLP-1 RA</span>
+            พบอาการข้างเคียงทางเดินอาหารได้บ่อย เช่น ท้องผูก แน่นท้อง คลื่นไส้
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Feel Great + BHC</span>
+            เสริมใยอาหาร 7 แหล่ง ช่วยเป็น Prebiotic สร้าง SCFA <em>(กรณีใช้ร่วมกับ GLP-1 ควรเริ่มครึ่งซองและดื่มน้ำให้เพียงพอ)</em>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="c-dim">การติดตามผู้ป่วย</div>
+          <div class="c-other">
+            <span class="mobile-col-lbl lbl-other">ยากลุ่ม GLP-1 RA</span>
+            ค่าใช้จ่ายสูงระยะยาว และแพทย์มีเวลาจำกัดในการติดตามพฤติกรรมมื้ออาหารรายวัน
+          </div>
+          <div class="c-ours">
+            <span class="mobile-col-lbl lbl-ours">Feel Great + BHC</span>
+            ทีม <strong>Becoming Health Coach</strong> ช่วยติดตามวิธีชงและพฤติกรรมภายใน 24–72 ชม. ลดภาระการติดตามรายวันของแพทย์
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PILOT & SAFETY -->
+    <section class="sec-card" id="pilot">
+      <div class="sec-eyebrow">Section IV (Cont.) · Implementation &amp; Governance</div>
+      <div class="sec-head">
+        <span class="sec-num">7</span>
+        <h2>แนวทางโครงการนำร่อง (Clinical Pilot: 5 เคส) &amp; มาตรฐานความปลอดภัย</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="sub-card">
+          <div class="sub-tag">Step 01 · แพทย์ผู้ดูแล</div>
+          <h3>คัดกรองและประเมินคลินิก</h3>
+          <ul>
+            <li>คัดเลือก <strong>5 เคส</strong> กลุ่มดื้ออินซูลิน/ไขมันเกิน หรือกลุ่ม <strong>Off-Ramp</strong> หลังหยุดปากกา</li>
+            <li>ประเมินผลแล็บตั้งต้น (FBS, HbA1c, HOMA-IR, Lipid) และ Body Composition (BIA/DXA)</li>
+            <li>กำกับดูแลยาและข้อห้ามทางคลินิกทั้งหมด</li>
+          </ul>
+        </div>
+        <div class="sub-card gold-top">
+          <div class="sub-tag">Step 02 · ทีมโค้ช BHC</div>
+          <h3>ดูแลพฤติกรรม 24–72 ชม.</h3>
+          <ul>
+            <li>สอนเทคนิคชง <strong>น้ำเย็นจัด เขย่า 5 วิ ดื่มทันที</strong> เพื่อ Compliance สูงสุด</li>
+            <li>ติดตามผลภายใน 24–48–72 ชม. และดูแลต่อเนื่องทุกสัปดาห์</li>
+            <li>โค้ชโปรตีนและมื้ออาหารควบคู่โปรแกรม Resistance Exercise ของแพทย์</li>
+          </ul>
+        </div>
+        <div class="sub-card navy-top">
+          <div class="sub-tag">Step 03 · ประเมินร่วมกัน</div>
+          <h3>รีวิวผลจริงที่ 30 &amp; 90 วัน</h3>
+          <ul>
+            <li>เทียบผลตรวจเลือดและองค์ประกอบร่างกาย (Fat Mass vs Lean Mass)</li>
+            <li>ประเมินสมรรถภาพการออกกำลังกาย อาการทางเดินอาหาร และความต่อเนื่อง</li>
+            <li>ใช้ข้อมูลจริงประกอบการพิจารณาต่อยอดในสถาบัน</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div class="sub-card navy-top">
+          <div class="sub-tag">Safety 01 · Drug Spacing</div>
+          <h3>เว้นระยะห่างจากยาประจำตัว 1–2 ชม.</h3>
+          <p>เนื่องจาก Bios Life S เป็นใยอาหารหนืด อาจรบกวนการดูดซึมยารับประทานบางชนิด แนะนำให้ทานห่างจากยาประจำตัว (ยาเบาหวาน ยาลดไขมัน ยาไทรอยด์) อย่างน้อย 1–2 ชั่วโมง</p>
+        </div>
+        <div class="sub-card navy-top">
+          <div class="sub-tag">Safety 02 · GLP-1 Co-Use</div>
+          <h3>เริ่มครึ่งซองเมื่อใช้ร่วมกับ GLP-1 RA</h3>
+          <p>ยากลุ่ม GLP-1 ชะลอการบีบตัวของกระเพาะอยู่แล้ว แนะนำให้เริ่มใยอาหารจากครึ่งซองก่อนในช่วง 1–2 สัปดาห์แรก พร้อมดื่มน้ำเปล่าให้เพียงพอและสังเกตอาการแน่นท้อง</p>
+        </div>
+        <div class="sub-card navy-top">
+          <div class="sub-tag">Safety 03 · Caffeine Caution</div>
+          <h3>ข้อควรระวังคาเฟอีนใน Unimate</h3>
+          <p>สารสกัด Yerba Mate มีคาเฟอีนตามธรรมชาติ ควรระมัดระวังในผู้ป่วยที่ไวต่อคาเฟอีน มีภาวะหัวใจเต้นผิดจังหวะ ความดันโลหิตสูงที่ยังคุมไม่ได้ รวมถึงสตรีมีครรภ์และให้นมบุตร</p>
+        </div>
+        <div class="sub-card navy-top">
+          <div class="sub-tag">Safety 04 · Governance &amp; PDPA</div>
+          <h3>เคารพขอบเขตการรักษาและ PDPA ม.26</h3>
+          <p>ทีมโค้ชสุขภาพไม่แนะนำให้ผู้ป่วยหยุดหรือปรับลดยาเองทุกกรณี และการเก็บ/รายงานข้อมูลสุขภาพอยู่ภายใต้ความยินยอมชัดแจ้งตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA มาตรา 26)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: REFERENCES -->
+    <section class="sec-card" id="references">
+      <div class="sec-eyebrow">Section V · Verified Scientific References</div>
+      <div class="sec-head">
+        <span class="sec-num">8</span>
+        <h2>ทะเบียนเอกสารอ้างอิงงานวิจัยและสิทธิบัตร (แตะ PMID เพื่อเปิด PubMed)</h2>
+      </div>
+
+      <div class="ref-group-title gold-ref">A. งานวิจัยอิสระ PubMed — Yerba Mate (Unimate), ไมโทคอนเดรีย, Fat Oxidation และ Satiety</div>
+      <ol class="ref-list">
+        <li><span class="ref-title">Walton C.M., Saito E.R., ... &amp; Bikman B.T. (2023).</span> <em>Yerba Maté (Ilex paraguariensis) Supplement Exerts Beneficial, Tissue-Specific Effects on Mitochondrial Efficiency and Redox Status in Healthy Adult Mice.</em> Nutrients. <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/37892529/" target="_blank" rel="noopener">PMID: 37892529</a> — ↑ Mitochondrial respiration/ATP ในกล้ามเนื้อลาย; Uncoupling ในไขมัน; ปรับ Redox ตับ (พรีคลินิก)</li>
+        <li><span class="ref-title">Hussein G.M., Matsuda H., Nakamura S., et al. (2011).</span> <em>Mate tea (Ilex paraguariensis) promotes satiety and body weight lowering in mice: involvement of glucagon-like peptide-1.</em> Biol Pharm Bull, 34(12):1849–1855. <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/22130241/" target="_blank" rel="noopener">PMID: 22130241</a> — กลไกกระตุ้น Endogenous GLP-1 และความอิ่ม (พรีคลินิก)</li>
+        <li><span class="ref-title">Alkhatib A. (2014).</span> <em>Yerba Maté ingestion augments fat oxidation (+24%) and energy expenditure during submaximal exercise.</em> Nutr Metab, 11:42. <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/25342955/" target="_blank" rel="noopener">PMID: 25342955</a> (Human Trial)</li>
+        <li><span class="ref-title">Kim S.Y. et al. (2015) &amp; Camfield D.A. et al. (2013).</span> <em>Anti-obesity effects of Yerba Mate: 12-wk RCT</em> <a class="pmid uni" href="https://pubmed.ncbi.nlm.nih.gov/26408319/" target="_blank" rel="noopener">PMID: 26408319</a> และ <em>Chlorogenic Acid Acute Cognitive &amp; Mood RCT</em> <a class="pmid uni" href="https://doi.org/10.1371/journal.pone.0082897" target="_blank" rel="noopener">DOI: 10.1371/journal.pone.0082897</a></li>
+      </ol>
+
+      <div class="ref-group-title">B. งานวิจัยอิสระ PubMed — ใยอาหารหนืด (Bios Life S), Phytosterols, SCFA–GLP-1 และ GLP-1 RA</div>
+      <ol class="ref-list" start="5">
+        <li><span class="ref-title">McRorie J.W. Jr., McKeown N.M. (2017).</span> <em>Understanding the Physics of Functional Fibers in the Gastrointestinal Tract.</em> J Acad Nutr Diet, 117(2):251–264. <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/27863994/" target="_blank" rel="noopener">PMID: 27863994</a> — พิสูจน์ว่าผลลด LDL และคุมกลูโคสขึ้นกับความหนืดและการสร้างเจล (Inulin/Wheat Dextrin ไม่ให้ผลนี้)</li>
+        <li><span class="ref-title">Jovanovski E. et al. (2019).</span> <em>Viscous Fiber Supplements in Diabetes Control: Meta-analysis of 28 RCTs (n=1,394).</em> Diabetes Care, 42(5):755–766. <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/30617143/" target="_blank" rel="noopener">PMID: 30617143</a> — ลด HbA1c, FBG และ HOMA-IR</li>
+        <li><span class="ref-title">Sprecher D.L., Pearce G.L. (2002).</span> <em>Fiber-multivitamin combination therapy (Cleveland Clinic RCT, 8 wks, Bios Life).</em> Metabolism, 51(9):1166–1170. <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/12200762/" target="_blank" rel="noopener">PMID: 12200762</a> — ลด LDL-C, ApoB และ Homocysteine</li>
+        <li><span class="ref-title">Ras R.T. et al. (2014) &amp; 2023 Meta-analyses.</span> <em>Plant sterols/phytosterols and LDL-C.</em> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/24780090/" target="_blank" rel="noopener">PMID: 24780090</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/37225641/" target="_blank" rel="noopener">PMID: 37225641</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/36891733/" target="_blank" rel="noopener">PMID: 36891733</a> — ลด LDL-C โดยไม่กระทบ HDL</li>
+        <li><span class="ref-title">Tolhurst G. et al. (2012).</span> <em>SCFAs stimulate GLP-1 secretion via FFAR2.</em> Diabetes, 61(2):364–371. <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/22190648/" target="_blank" rel="noopener">PMID: 22190648</a> — กลไก L-cells/สัตว์ทดลอง</li>
+        <li><span class="ref-title">Wilding J.P.H. et al. (2022) &amp; Neeland I.J. et al. (2024).</span> <em>STEP 1 Extension: Weight regain (~2/3 at 1 yr)</em> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/35441470/" target="_blank" rel="noopener">PMID: 35441470</a> และ <em>Lean body mass changes (20–40%) with GLP-1 therapies</em> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/38937282/" target="_blank" rel="noopener">PMID: 38937282</a></li>
+      </ol>
+
+      <div class="ref-group-title" style="border-left-color: var(--ink-navy);">C. สิทธิบัตร (Google Patents) และเอกสารข้อมูลผู้ผลิต (1st-Party Sources)</div>
+      <ul style="font-size: 0.92rem; padding-left: 20px; margin: 0;">
+        <li style="margin-bottom: 6px;"><strong>US Patent 6,933,291</strong> (PDR <code>584</code> · N.V. Nutricia): กรอบ 3 กลไกร่วมลดคอเลสเตอรอล · <strong>US20100074969A1</strong> (<em>Unicity International Inc.</em>): <em>Nutrient fiber matrix</em> (Guar Gum, Gum Arabic, Locust Bean Gum)</li>
+        <li><strong>Unicity Science (<a href="https://www.unicityscience.org" target="_blank" rel="noopener" style="color: var(--bls-deep);">www.unicityscience.org</a>) &amp; PDR Monographs:</strong> <em>Unicity Balance™ / Bios Life® S</em> (<code>druglabelid=584</code>: Postprandial Glucose -20–28%, Insulin -13–27%) และ <em>Unicity Unimate™</em> (<code>druglabelid=24170</code>: 5-step process, ~10× chlorogenic acid, 30-day metabolic &amp; mood data)</li>
+      </ul>
+
+      <div class="disclaimer">
+        <strong>หมายเหตุทางคลินิก:</strong> เอกสารฉบับนี้จัดทำเพื่อการแลกเปลี่ยนข้อมูลทางวิชาการกับแพทย์และบุคลากรทางการแพทย์ในโรงพยาบาลและคลินิกทุกสถาบัน ผลิตภัณฑ์ Unimate และ Bios Life S (Balance) เป็นผลิตภัณฑ์เสริมอาหารเพื่อสนับสนุนการปรับพฤติกรรมโภชนาการและการออกกำลังกาย <strong>ไม่มีผลในการวินิจฉัย ป้องกัน บำบัด หรือรักษาโรค</strong> (ตามประกาศ PDR และ พ.ร.บ.อาหาร พ.ศ. 2522) การประเมินและปรับแผนการรักษาหรือยาอยู่ภายใต้ดุลยพินิจของแพทย์ผู้ดูแลแต่เพียงผู้เดียว
+      </div>
+
+      <div class="sig-card">
+        <div>
+          <div class="sig-name">ดาว ชลธิรศม์</div>
+          <div class="sig-role">Becoming Health Coach (BHC) · Metabolic &amp; Lifestyle Coach</div>
+        </div>
+        <div class="sig-right">
+          แหล่งข้อมูลวิชาการเพิ่มเติม: <a href="https://www.unicityscience.org" target="_blank" rel="noopener">www.unicityscience.org</a><br />
+          ยินดีประสานงานทีม Health Coach ร่วมดูแลผู้ป่วยในทุกสถาบัน
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Feel Great Clinical Monograph · Unimate × Bios Life S · สำหรับบุคลากรทางการแพทย์
+    </footer>
+  </main>
+
+  <script>
+    let scale = 1;
+    const root = document.documentElement;
+    document.getElementById("fontUp").addEventListener("click", () => {
+      scale = Math.min(1.25, +(scale + 0.08).toFixed(2));
+      root.style.setProperty("--font-scale", String(scale));
+    });
+    document.getElementById("fontDown").addEventListener("click", () => {
+      scale = Math.max(0.88, +(scale - 0.08).toFixed(2));
+      root.style.setProperty("--font-scale", String(scale));
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // Highlight active section pill on scroll
+    const pills = Array.from(document.querySelectorAll(".nav-pill"));
+    const sections = pills.map((p) => document.querySelector(p.getAttribute("href"))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = "#" + entry.target.id;
+          pills.forEach((p) => p.classList.toggle("active", p.getAttribute("href") === id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>
