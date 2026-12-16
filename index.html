@@ -650,6 +650,32 @@
       flex-wrap: wrap;
     }
 
+    .plat-switch {
+      display: inline-flex;
+      background: #E8F1ED;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .plat-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .plat-btn.active {
+      background: #FFF;
+      color: var(--sage-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -736,7 +762,7 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261216-4"></script>
+  <script src="knowledge-data.js?v=20261216-5"></script>
   <script src="healthdb-44.js?v=20261216-3"></script>
   <script>
     function forceRefresh() {
@@ -752,7 +778,8 @@
       productFilter: 'all',
       healthFilter: 'all',
       fbFilter: 'all',
-      hdbFilter: 'all'
+      hdbFilter: 'all',
+      fbPlat: {} // postId -> 'fb' | 'tt' | 'ig'
     };
 
     const TABS = [
@@ -760,7 +787,7 @@
       { id: 'products', label: '💊 ผลิตภัณฑ์ (แยกตามชื่อ)', count: () => D.products.length },
       { id: 'health', label: '💚 กลุ่มดูแลสุขภาพ & ส่งลูกค้า', count: () => D.healthGuides.length },
       { id: 'brochures', label: '🖼️ โบรชัวร์ & เอกสาร', count: () => D.brochures.length + D.documents.length },
-      { id: 'facebook', label: '📣 คลังโพสต์ Facebook', count: () => D.fbPosts.length },
+      { id: 'facebook', label: '📣 คลังโพสต์ (FB · TikTok · IG)', count: () => D.fbPosts.length },
       { id: 'business', label: '💼 ความรู้ธุรกิจ & ผู้นำ', count: () => D.businessChapters.length },
       { id: 'healthdb', label: '🩺 ห้องสมุด HealthDB', count: () => HDB.length }
     ];
@@ -969,21 +996,49 @@
         </article>`;
     }
 
+    function switchFbPlat(postId, plat) {
+      state.fbPlat[postId] = plat;
+      const post = D.fbPosts.find(x => x.id === postId);
+      if (!post) return;
+      const pre = document.getElementById('fb-pre-' + postId);
+      const copyBtn = document.getElementById('fb-copybtn-' + postId);
+      const text = plat === 'tt' ? (post.tiktokCaption || post.content) : plat === 'ig' ? (post.igCaption || post.content) : post.content;
+      const lbl = plat === 'tt' ? 'TikTok' : plat === 'ig' ? 'Instagram' : 'Facebook';
+      if (pre) pre.textContent = text;
+      if (copyBtn) {
+        const key = postId + '_' + plat;
+        copyBtn.setAttribute('onclick', `doCopy('${key}', 'คัดลอกแคปชัน ${lbl} (เสียงพี่ดาว) แล้ว!')`);
+        copyBtn.textContent = `📋 Copy ${lbl}`;
+      }
+      ['fb', 'tt', 'ig'].forEach(p => {
+        document.getElementById(`plat-${postId}-${p}`)?.classList.toggle('active', p === plat);
+      });
+    }
+
     function renderFBCard(f) {
-      const kPost = regCopy(f.id + '_fb', f.content);
+      const plat = state.fbPlat[f.id] || 'fb';
+      const kFb = regCopy(f.id + '_fb', f.content);
+      const kTt = regCopy(f.id + '_tt', f.tiktokCaption || f.content);
+      const kIg = regCopy(f.id + '_ig', f.igCaption || f.content);
       const kComment = f.firstComment ? regCopy(f.id + '_cmt', f.firstComment) : null;
       const kVideo = f.videoScript ? regCopy(f.id + '_vid', f.videoScript) : null;
       const kSrc = f.sources ? regCopy(f.id + '_src', f.sources) : null;
+      const activeText = plat === 'tt' ? (f.tiktokCaption || f.content) : plat === 'ig' ? (f.igCaption || f.content) : f.content;
+      const activeKey = plat === 'tt' ? kTt : plat === 'ig' ? kIg : kFb;
+      const activeLbl = plat === 'tt' ? 'TikTok' : plat === 'ig' ? 'Instagram' : 'Facebook';
+
       const fullPayload = [
         `# ${f.title}`,
         `ซีรีส์: ${f.series || f.category} | วันที่: ${f.postedDate}`,
         `รูปปก: ${f.image}`,
         ``,
-        `## ข้อความโพสต์ Facebook`,
+        `## 📘 Facebook (สำเนียงพี่ดาว)`,
         f.content,
-        f.firstComment ? `\n## คอมเมนต์เปิดฟลอร์\n${f.firstComment}` : '',
-        f.videoScript ? `\n## บทพูดคลิปสั้น 45 วิ (Reels / TikTok)\n${f.videoScript}` : '',
-        f.sources ? `\n## แหล่งอ้างอิง PubMed\n${f.sources}` : ''
+        f.tiktokCaption ? `\n## 🎵 TikTok (สำเนียงพี่ดาว)\n${f.tiktokCaption}` : '',
+        f.igCaption ? `\n## 📷 Instagram (สำเนียงพี่ดาว)\n${f.igCaption}` : '',
+        f.firstComment ? `\n## 💬 คอมเมนต์เปิดฟลอร์\n${f.firstComment}` : '',
+        f.videoScript ? `\n## 🎬 บทพูดคลิปสั้น 45 วิ (Reels / TikTok)\n${f.videoScript}` : '',
+        f.sources ? `\n## 🔬 แหล่งอ้างอิง PubMed\n${f.sources}` : ''
       ].filter(Boolean).join('\n');
       const kAll = regCopy(f.id + '_all', fullPayload);
       const isPortrait = f.image && f.image.includes('fb-10days/');
@@ -1005,10 +1060,14 @@
           ${f.imageNote ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:-4px;">💡 ${esc(f.imageNote)}</div>` : ''}
           <div class="copy-box customer">
             <div class="copy-box-head">
-              <span class="copy-box-label">📣 แคปชัน Facebook (ก๊อปวางได้ทันที)</span>
-              <button class="btn sm primary" onclick="doCopy('${kPost}', 'คัดลอกแคปชัน Facebook แล้ว!')">📋 Copy แคปชัน FB</button>
+              <div class="plat-switch">
+                <button id="plat-${esc(f.id)}-fb" class="plat-btn ${plat === 'fb' ? 'active' : ''}" onclick="switchFbPlat('${esc(f.id)}','fb')">📘 Facebook</button>
+                <button id="plat-${esc(f.id)}-tt" class="plat-btn ${plat === 'tt' ? 'active' : ''}" onclick="switchFbPlat('${esc(f.id)}','tt')">🎵 TikTok</button>
+                <button id="plat-${esc(f.id)}-ig" class="plat-btn ${plat === 'ig' ? 'active' : ''}" onclick="switchFbPlat('${esc(f.id)}','ig')">📷 IG</button>
+              </div>
+              <button id="fb-copybtn-${esc(f.id)}" class="btn sm primary" onclick="doCopy('${activeKey}', 'คัดลอกแคปชัน ${activeLbl} (เสียงพี่ดาว) แล้ว!')">📋 Copy ${activeLbl}</button>
             </div>
-            <pre>${esc(f.content)}</pre>
+            <pre id="fb-pre-${esc(f.id)}">${esc(activeText)}</pre>
           </div>
           ${kComment ? `
             <details>
@@ -1023,7 +1082,7 @@
             </details>` : ''}
           ${kVideo ? `
             <details>
-              <summary>🎬 บทพูดคลิปสั้น 45 วิ (Reels / TikTok เทคเดียวจบ) <span>▾</span></summary>
+              <summary>🎬 บทพูดคลิปสั้น 45 วิ (Reels / TikTok เทคเดียวจบ · เสียงพี่ดาว) <span>▾</span></summary>
               <div class="copy-box science">
                 <div class="copy-box-head">
                   <span class="copy-box-label">สคริปต์พูดหน้ากล้อง</span>
@@ -1045,7 +1104,7 @@
             </details>` : ''}
           <div class="card-actions">
             <a class="btn sm gold" href="${esc(f.image)}" download>⬇️ โหลดรูปปก</a>
-            <button class="btn sm" onclick="doCopy('${kAll}', 'คัดลอกโพสต์ชุดเต็มลง Database แล้ว!')">📋 Copy ทั้งชุด (.md)</button>
+            <button class="btn sm" onclick="doCopy('${kAll}', 'คัดลอกครบ 3 แพลตฟอร์ม + คลิปลง Database แล้ว!')">📋 Copy ครบ 3 แพลตฟอร์ม (.md)</button>
           </div>
           <div class="tags">${f.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
         </article>`;
@@ -1249,7 +1308,7 @@
         const items = state.fbFilter === 'all' ? D.fbPosts : D.fbPosts.filter(f => (f.series || f.category) === state.fbFilter);
         app.innerHTML = `
           <div class="section-head">
-            <div><h3>📣 แคตตาล็อกโพสต์ Facebook (ข้อความ + รูปปก 4:5 + คลิป 45 วิ + PMID)</h3><p>รวมซีรีส์ปั้นช่อง 10 วัน The Root of Health ครบทุกตอน พร้อมปุ่ม Copy ส่งต่อและ Export ทำ Database</p></div>
+            <div><h3>📣 คลังโพสต์ครบ 3 แพลตฟอร์ม (Facebook · TikTok · Instagram · คลิป 45 วิ)</h3><p>ปรับเป็นสำเนียงเสียงพี่ดาวครบทุกตอนแล้ว! แตะสลับปุ่ม 📘 Facebook / 🎵 TikTok / 📷 IG แล้วกด Copy ได้ทันที</p></div>
           </div>
           <div class="filter-pills">
             ${seriesList.map(s => `<button class="pill ${state.fbFilter === s ? 'active' : ''}" onclick="state.fbFilter='${esc(s)}';render()">${s === 'all' ? 'ทั้งหมด (' + D.fbPosts.length + ')' : esc(s)}</button>`).join('')}
@@ -1313,9 +1372,11 @@
       D.healthGuides.forEach(h => {
         md += `### [${h.group}] ${h.question}\n#### Level 1 (ส่งลูกค้า)\n${h.level1Customer}\n\n#### Level 2 (เชิงลึก)\n${h.level2Science}\n\n---\n\n`;
       });
-      md += `## 3. คลังโพสต์ Facebook\n\n`;
+      md += `## 3. คลังโพสต์ (Facebook · TikTok · Instagram · สำเนียงพี่ดาว)\n\n`;
       D.fbPosts.forEach(f => {
-        md += `### ${f.title} (${f.series || f.category})\n- **รูปประกอบ:** ${f.image}\n\n${f.content}\n`;
+        md += `### ${f.title} (${f.series || f.category})\n- **รูปประกอบ:** ${f.image}\n\n#### Facebook\n${f.content}\n`;
+        if (f.tiktokCaption) md += `\n#### TikTok\n${f.tiktokCaption}\n`;
+        if (f.igCaption) md += `\n#### Instagram\n${f.igCaption}\n`;
         if (f.firstComment) md += `\n#### คอมเมนต์เปิดฟลอร์\n${f.firstComment}\n`;
         if (f.videoScript) md += `\n#### บทพูดคลิปสั้น 45 วิ\n${f.videoScript}\n`;
         if (f.sources) md += `\n#### แหล่งอ้างอิง PubMed\n${f.sources}\n`;
