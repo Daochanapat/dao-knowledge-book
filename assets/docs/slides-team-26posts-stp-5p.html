@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>สไลด์สอนทีม · คลัง 26 โพสต์ → Inbox → STP 10 นาที (5 หน้า)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EEF3F0;
+      --paper: #FFFFFF;
+      --ink: #17342E;
+      --ink-dark: #1E293B;
+      --muted: #526661;
+      --sage: #265E52;
+      --sage-dark: #1A463C;
+      --sage-soft: #E9F2EE;
+      --sage-border: #C5DCD4;
+      --champ: #9C7C46;
+      --champ-soft: #F8F3E8;
+      --champ-border: #E2D5BE;
+      --border: #DCE5E1;
+      --shadow: 0 18px 48px rgba(23, 52, 46, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-dark);
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--sage); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+    }
+    .brand-t { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .brand-s { font-size: 11.5px; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 7px 12px; border-radius: 10px; font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .btn:hover { opacity: 0.92; }
+    .stage {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 20px 14px 36px;
+    }
+    .slide {
+      display: none; width: 100%; max-width: 980px;
+      background: var(--paper); border-radius: 22px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .slide.active { display: block; }
+    .accent-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--sage) 0%, #3E8272 58%, var(--champ) 100%);
+    }
+    .slide-body { padding: 30px 32px 26px; }
+    .meta-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: var(--sage-soft); color: var(--sage-dark);
+      border: 1px solid var(--sage-border);
+    }
+    .pill.gold {
+      background: var(--champ-soft); color: #75592B;
+      border-color: var(--champ-border);
+    }
+    .page-no { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    h1 {
+      margin: 0 0 8px; font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      color: var(--ink); line-height: 1.28;
+    }
+    .lead {
+      margin: 0 0 20px; font-size: 0.98rem; color: var(--muted); line-height: 1.6;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .box {
+      background: #FAFDFC; border: 1px solid var(--border);
+      border-radius: 15px; padding: 15px 16px;
+    }
+    .box.gold { background: var(--champ-soft); border-color: var(--champ-border); }
+    .box.sage { background: var(--sage-soft); border-color: var(--sage-border); }
+    .box h3 {
+      margin: 0 0 7px; font-size: 0.98rem; color: var(--ink);
+    }
+    .box p, .box li {
+      margin: 0; font-size: 0.89rem; color: var(--ink-dark); line-height: 1.55;
+    }
+    .box ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .quote {
+      margin-top: 16px; padding: 14px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+      color: #fff; font-size: 0.95rem; line-height: 1.6;
+    }
+    .quote strong { color: #F5E1B8; }
+    .slide-foot {
+      padding: 12px 32px; background: #F8FBF9; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 8px;
+    }
+    .dots { display: flex; gap: 8px; margin-top: 16px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 999px; border: none;
+      background: #C4D4CE; cursor: pointer; padding: 0;
+    }
+    .dot.active { width: 28px; background: var(--sage); }
+    @media (max-width: 760px) {
+      .slide-body { padding: 20px 18px 18px; }
+      .slide-foot { padding: 10px 18px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .dots { display: none !important; }
+      body { background: #fff; }
+      .stage { padding: 0; gap: 18px; }
+      .slide { display: block !important; box-shadow: none; page-break-after: always; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="mark">🌳</div>
+        <div>
+          <div class="brand-t">สไลด์สอนทีม · คลัง 26 โพสต์ → Inbox → STP 10 นาที</div>
+          <div class="brand-s">ระบบส่งต่อที่ Simple และลอกเลียนแบบได้ทันที · ดาว ชลธิรศม์ × Pepsi Mindset</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="go(-1)">← ก่อนหน้า</button>
+        <button class="btn primary" onclick="go(1)">ถัดไป →</button>
+        <button class="btn" onclick="window.print()">🖨️ พิมพ์ / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="accent-bar"></div>
+      <div class="slide-body">
+        <div class="meta-row">
+          <span class="pill">หน้า 1 / 5 · Same Page (ติดกระดุมเม็ดแรก)</span>
+          <span class="page-no">The Root of Health · Leader Playbook</span>
+        </div>
+        <h1>ทำไมคนใหม่ถึงเริ่มง่ายขึ้น 10 เท่า ด้วย “ระบบคลังความรู้ในมือถือ”</h1>
+        <p class="lead">ปัญหาของคนใหม่ไม่ได้อยู่ที่ขาดความตั้งใจ แต่อยู่ที่ 2 จุดคือ “ไม่รู้จะโพสต์อะไรทุกวัน” และ “พอลูกค้าทักแล้วไม่รู้จะตอบยังไงให้ไม่ดูยัดเยียด”</p>
+        <div class="grid-3">
+          <div class="box sage">
+            <h3>1. คลัง 26 โพสต์พร้อมยิง</h3>
+            <p>ครบทั้ง FB · TikTok · IG · สคริปต์คลิปสั้น + ภาพปก Quiet Luxury ก๊อปปี้และดาวน์โหลดจากมือถือได้ใน 1 นาที</p>
+          </div>
+          <div class="box gold">
+            <h3>2. การ์ดตอบ Inbox 15 ข้อ</h3>
+            <p>รวมคำถามจริงทุกข้อโต้แย้ง (ราคา · ยาประจำตัว · ปากกา GLP-1 · ท้องอืด · โยโย่ · Bios Life E vs Unimate)</p>
+          </div>
+          <div class="box">
+            <h3>3. หลักฐานกลางพูดแทนเรา</h3>
+            <p>ให้ pdr.net และฉลาก อย. ไทยพูดแทนปากเรา ลดคอขวด ไม่ต้องจำวิชาการหนักๆ ก็ส่งต่อความน่าเชื่อถือได้เท่ากัน</p>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>แก่นคิดพี่ดาว × เป๊ปซี่:</strong> เปลี่ยนจากการต้องเก่งคนเดียว มาใช้ <strong>“เครื่องมือทุ่นแรงที่ทีมลอกเลียนแบบได้ใน 1 วัน”</strong> — Simple · สั้น · ได้ผล · สะอาด อย. 100%
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>หนังสือคลังความรู้พี่ดาว · Dao AI 2</span>
+        <span>ใช้ลูกศรซ้าย/ขวา หรือกดปุ่มด้านบนเพื่อเปลี่ยนหน้า</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="accent-bar"></div>
+      <div class="slide-body">
+        <div class="meta-row">
+          <span class="pill">หน้า 2 / 5 · โครงสร้างคลัง 26 โพสต์</span>
+          <span class="page-no">วันละ 1 โพสต์ · แค่ 10 นาทีต่อวัน</span>
+        </div>
+        <h1>เส้นทาง 26 วัน พาคนอ่านจาก “สนใจสุขภาพ” สู่ “อยากลอง Product Intervention”</h1>
+        <p class="lead">ไม่ต้องคิดคอนเทนต์เองจากศูนย์ แค่โพสต์เรียงตาม 3 ซีรีส์ที่วางจิตวิทยาไว้ครบแล้วค่ะ</p>
+        <div class="grid-3">
+          <div class="box">
+            <h3>ชุดที่ 1 · ตอนที่ 1–11</h3>
+            <p><strong>ปั้นช่องสร้างความไว้ใจ</strong></p>
+            <ul>
+              <li>ตื่นตี 2 · มื้อเย็น · เขย่งส้นเท้า · ล้างสมอง</li>
+              <li>ลำไส้-สมอง · ผลเลือด · ท้องผูกเรื้อรัง</li>
+              <li><em>เป้าหมาย: ให้คนรู้สึก “คนนี้รู้จริงและห่วงใยจริง”</em></li>
+            </ul>
+          </div>
+          <div class="box gold">
+            <h3>ชุดที่ 2 · ตอนที่ 12–21</h3>
+            <p><strong>เข้าสู่ Unimate × Bios Life S</strong></p>
+            <ul>
+              <li>Product Intervention · ช่วงเช้า 3 ชม. · ใยอาหารหนืด</li>
+              <li>3 No กินข้าวกับครอบครัวได้ · เช็ก PDR.net เอง</li>
+              <li><em>เป้าหมาย: เปิดใจอยากทัก Inbox ให้ช่วยวางตาราง</em></li>
+            </ul>
+          </div>
+          <div class="box sage">
+            <h3>ชุดที่ 3 · ตอนที่ 22–26</h3>
+            <p><strong>พลังงานสะอาด Bios Life E</strong></p>
+            <ul>
+              <li>แก้ง่วงบ่ายไม่ตกวูบ · L-Theanine · เปิดฉลาก อย.</li>
+              <li>เทียบชัด Unimate vs Bios Life E · ดื่มก่อนออกกำลังกาย</li>
+              <li><em>เป้าหมาย: ขยายกลุ่มคนทำงานหนักและสาย Active</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>SOP รายวัน 10 นาที:</strong> ก๊อปปี้โพสต์ → เปลี่ยนชื่อท้ายโพสต์เป็นชื่อเรา → โหลดภาพปก Quiet Luxury → หย่อนคอมเมนต์ปักหมุด → ตอบทุกคอมเมนต์ด้วยความอบอุ่นค่ะ
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>หนังสือคลังความรู้พี่ดาว · แท็บ 📣 คลังโพสต์ (FB · TikTok · IG)</span>
+        <span>หน้า 2 / 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="accent-bar"></div>
+      <div class="slide-body">
+        <div class="meta-row">
+          <span class="pill gold">หน้า 3 / 5 · รับลูก Inbox 3 จังหวะ (ห้ามโยนราคาก่อน!)</span>
+          <span class="page-no">อบอุ่น · มืออาชีพ · ปลอดภัย 100%</span>
+        </div>
+        <h1>เมื่อลูกค้าทัก Inbox เข้ามา ทำตามสูตร 3 จังหวะนี้เสมอ</h1>
+        <p class="lead">กฎเหล็ก: ห้ามรีบส่งราคาหรือชื่อสินค้าทันทีที่เขาทัก ให้ถามบริบทก่อน 2 ข้อเสมอ เพื่อเช็กความปลอดภัยและแสดงความใส่ใจจริง</p>
+        <div class="grid-3">
+          <div class="box sage">
+            <h3>จังหวะที่ 1 · ถามบริบท 2 ข้อ</h3>
+            <ul>
+              <li>1) ปกติตื่นนอน ทานมื้อแรก และมื้อเย็นกี่โมง? หิวโหยหรือง่วงบ่ายช่วงไหนสุด?</li>
+              <li>2) มีโรคประจำตัว หรือยาประจำตัวของคุณหมอไหม? (เบาหวาน ความดัน ไขมัน ไทรอยด์ ฯลฯ)</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>จังหวะที่ 2 · สะท้อน + 3 No + PDR</h3>
+            <ul>
+              <li>หยิบการ์ดคำตอบจากแท็บ 💚 ส่งให้ตรงคำถาม</li>
+              <li>ชูหลัก 3 No + Unimate เช้า / Bios Life S ก่อนมื้ออาหารทันที</li>
+              <li>ให้เข้า <strong>pdr.net</strong> พิมพ์ Unicity เช็กเอง + ย้ำเว้นยา 1–2 ชม.</li>
+            </ul>
+          </div>
+          <div class="box gold">
+            <h3>จังหวะที่ 3 · ปิดแบบอบอุ่น + SOP</h3>
+            <ul>
+              <li>รอบชัดเจน 60–90 วัน หรือเริ่ม <strong>ชุดทดลอง 1 เดือน</strong> ประกบ 14 วันแรก</li>
+              <li>เจอสัญญาณซื้อ → หยุดเล่าแล้วปิดให้จบใน 5 นาที</li>
+              <li>ถ้ายังลังเล → นัดติดตามใน 24–48 ชม. เสมอ</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>มาตรฐาน Activate 1 (รักสินค้า):</strong> ดูแล 24–72 ชม. แรก ดักบอกทริกชง Bios Life S (น้ำเย็นจัด เขย่า 5 วิ ดื่มก่อนมื้ออาหารทันที · 3–5 วันแรกเริ่มครึ่งซอง + จิบน้ำเพิ่ม) และเก็บมุม 3 ระดับ: ความรู้สึก → ร่างกาย → ผลตรวจกับแพทย์
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>หนังสือคลังความรู้พี่ดาว · แท็บ 💚 กลุ่มดูแลสุขภาพ &amp; ส่งลูกค้า (15 การ์ด)</span>
+        <span>หน้า 3 / 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="accent-bar"></div>
+      <div class="slide-body">
+        <div class="meta-row">
+          <span class="pill">หน้า 4 / 5 · ต่อยอดจากลูกค้ากินดี สู่ STP 10 นาที (Activate 2)</span>
+          <span class="page-no">Create Possibility · ครบสุด เร็วสุด</span>
+        </div>
+        <h1>แย็บเปิดช่องอย่างสง่างาม แล้วเล่า STP 10 นาที 4 จังหวะ</h1>
+        <p class="lead">เมื่อลูกค้าทานดีแล้ว โยนประโยคแย็บเบาๆ: <em>“ถ้าพี่ทานดีแล้วมีคนทัก ฝากรีวิวบอกต่อหรือมาคุยโมเดลสร้างรายได้จากการช่วยคนดูแลสุขภาพด้วยกันได้นะคะ”</em></p>
+        <div class="grid-4">
+          <div class="box">
+            <h3>1. Problem</h3>
+            <p>ชี้ 4 ปัญหาใหญ่ (ไขมัน ความดัน น้ำตาล น้ำหนัก) ให้เขากด Google ดูตลาดจริง “เป็นตลาดที่เป็นไปแล้ว ไม่ใช่แค่ความน่าจะเป็น”</p>
+          </div>
+          <div class="box sage">
+            <h3>2. Solution</h3>
+            <p>ให้กด <strong>pdr.net</strong> ค้น Unicity ด้วยมือเขาเอง + ชูจุดชนะ <strong>3 No</strong> กินอาหารจริงได้ ไม่ต้องกินเชคแทนข้าว</p>
+          </div>
+          <div class="box gold">
+            <h3>3. Opportunity</h3>
+            <p>เล่าโมเดลขยาย <strong>10 เท่า (10×3)</strong> + Double Lock (สินค้าจำเป็นต่อชีวิต + ผลประโยชน์ต่างตอบแทน) ครบเงิน-เวลา-สุขภาพ</p>
+          </div>
+          <div class="box">
+            <h3>4. Action + SOP</h3>
+            <p>เปิดภาพ/คลิปทำจริง (Visual Portfolio) → ลง Concept Expense → Investment → นัดหมายก้าวถัดไปใน 24–72 ชม.</p>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>สมการคำว่า “เพื่อ” (A + เพื่อ + R):</strong> ทุกนัดหมายต้องระบุชัดว่า <strong>มาคุย/ลอง/เรียนรู้ “เพื่ออะไร” + กรอบเวลาชัดเจน + นัดถัดไปใน 24–72 ชม.</strong> ห้ามจบการคุยแบบลอยๆ เด็ดขาดค่ะ
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>อ้างอิงโครงคิด Pepsi Communication Architect × Dao Voice</span>
+        <span>หน้า 4 / 5</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="accent-bar"></div>
+      <div class="slide-body">
+        <div class="meta-row">
+          <span class="pill gold">หน้า 5 / 5 · เส้นแดงความสะอาด อย. &amp; แผนลุย 7 วันแรก</span>
+          <span class="page-no">Clean Guardrails 100%</span>
+        </div>
+        <h1>รั้วความปลอดภัย 4 ข้อ + แผนปฏิบัติการ 7 วันแรกสำหรับทีมทุกคน</h1>
+        <p class="lead">ธุรกิจที่โตยาวและส่งต่อได้จริง ต้องยืนอยู่บนความซื่อสัตย์ ความปลอดภัย และความสม่ำเสมอค่ะ</p>
+        <div class="grid-2">
+          <div class="box">
+            <h3>🛡️ 4 เส้นแดงห้ามฝ่าฝืนเด็ดขาด</h3>
+            <ul>
+              <li><strong>ซื่อสัตย์ อย. 100%:</strong> ใช้คำว่า “แทรกตรงพฤติกรรมและดูแลไลฟ์สไตล์” เท่านั้น ห้ามเคลมรักษาหรือป้องกันโรค</li>
+              <li><strong>ให้เกียรติแพทย์:</strong> ห้ามหยุด/ลดยาประจำตัวเอง · เว้นใยอาหารห่างยา 1–2 ชม. · ย้ำ PDR เป็นแหล่งอ้างอิงไม่ใช่การรับรอง</li>
+              <li><strong>ไม่ขายด้วยความกลัวเกินขอบเขต</strong> และไม่การันตีตัวเลขลดน้ำหนักหรือรายได้ถาวรเกินจริง</li>
+              <li><strong>เคารพ PDPA:</strong> ไม่นำชื่อลูกค้าหรือผลเลือดไปโพสต์โดยไม่ได้รับอนุญาต</li>
+            </ul>
+          </div>
+          <div class="box sage">
+            <h3>🚀 แผนลุย 7 วันแรก (เริ่มพรุ่งนี้เลย!)</h3>
+            <ul>
+              <li><strong>วันที่ 1:</strong> เปิดคลังความรู้บนมือถือ บุ๊กมาร์กหน้าจอหลัก แล้วโพสต์ตอนแรก + คอมเมนต์ปักหมุด</li>
+              <li><strong>วันที่ 2–5:</strong> โพสต์ต่อเนื่องวันละ 1 ตอน + ซ้อมอ่านการ์ดตอบ Inbox 15 ข้อให้คล่องปาก</li>
+              <li><strong>วันที่ 6:</strong> ฝึกอัดคลิปสั้น 45–55 วินาทีจากสคริปต์ในคลัง 1 คลิปด้วยเสียงตัวเอง</li>
+              <li><strong>วันที่ 7:</strong> ทบทวนผลลัพธ์กับอัปไลน์ (ใครทักมาบ้าง · เคสไหนพร้อมนัด STP 10 นาที)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote">
+          <strong>หัวใจของทีมเรา:</strong> “ถ้าจะหลุด ขอให้หลุดที่เขา อย่าหลุดที่เรา” — ทำเรื่องง่ายๆ ให้สม่ำเสมอทุกวัน เพื่อสร้างทั้ง <strong>คุณค่า (ช่วยคนดูแลสุขภาพ)</strong> และ <strong>มูลค่า (สินทรัพย์ระยะยาว)</strong> ไปด้วยกันค่ะ 🌳✨
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>หนังสือคลังความรู้พี่ดาว · https://daochanapat.github.io/dao-knowledge-book/</span>
+        <span>หน้า 5 / 5</span>
+      </div>
+    </section>
+
+    <div class="dots" id="dots"></div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsEl = document.getElementById('dots');
+    let idx = 0;
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dotsEl.innerHTML = slides.map((_, i) =>
+        `<button class="dot ${i===idx?'active':''}" onclick="jump(${i})" aria-label="หน้า ${i+1}"></button>`
+      ).join('');
+    }
+    function go(d) { idx = (idx + d + slides.length) % slides.length; render(); }
+    function jump(i) { idx = i; render(); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+    render();
+  </script>
+</body>
+</html>
