@@ -7,7 +7,7 @@ window.DAO_BOOK_DATA = {
     title: "หนังสือคลังความรู้พี่ดาว",
     subtitle: "Living Knowledge Book & Copy-Ready Database สำหรับพี่ดาวและผู้นำที่ไว้ใจ",
     owner: "พี่ดาว (ชลธิรศม์)",
-    version: "v1.2 · เพิ่ม OmegaLife-3 (PDR)",
+    version: "v1.3 · เพิ่มห้องสมุด HealthDB (44 เรื่องย่อ)",
     updatedAt: "16 ธันวาคม 2026",
     guardrailNote: "เนื้อหาทุกชิ้นผ่านมาตรฐาน Clean Guardrails 100% — แทรกตรงพฤติกรรมและดูแลไลฟ์สไตล์ ไม่เคลมรักษาโรค ไม่แทนยาแพทย์ ไม่การันตีรายได้ และปลอดข้อมูลส่วนบุคคล"
   },
