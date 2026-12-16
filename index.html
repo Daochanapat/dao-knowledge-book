@@ -477,6 +477,16 @@
       display: block;
       transition: transform 0.22s ease;
     }
+    .thumb-wrap.square {
+      aspect-ratio: 1 / 1;
+      max-height: 380px;
+      margin: 0 auto;
+      width: 100%;
+      background: #F6F5FA;
+    }
+    .thumb-wrap.square img {
+      object-fit: contain;
+    }
     .thumb-wrap.portrait {
       aspect-ratio: 4 / 5;
       max-height: 440px;
@@ -674,7 +684,7 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261216-1"></script>
+  <script src="knowledge-data.js?v=20261216-2"></script>
   <script>
     function forceRefresh() {
       const url = new URL(window.location.href);
@@ -811,6 +821,11 @@
           </div>
           <h4>${esc(p.name)}</h4>
           <div class="sub">${esc(p.enName)}</div>
+          ${p.image ? `
+            <div class="thumb-wrap square" onclick="openLightbox('${esc(p.image)}', '${esc(p.name)}')">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+              <span class="zoom-hint">🔍 กดดูภาพข้อมูล PDR</span>
+            </div>` : ''}
           <p style="margin:0;font-size:0.9rem;">${esc(p.summary)}</p>
           <div class="tags">
             ${p.healthGroups.map(g => `<span class="tag">💚 ${esc(g)}</span>`).join('')}
