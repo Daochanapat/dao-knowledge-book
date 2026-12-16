@@ -7,7 +7,7 @@ window.DAO_BOOK_DATA = {
     title: "หนังสือคลังความรู้พี่ดาว",
     subtitle: "Living Knowledge Book & Copy-Ready Database สำหรับพี่ดาวและผู้นำที่ไว้ใจ",
     owner: "พี่ดาว (ชลธิรศม์)",
-    version: "v1.6 · อัปเดตบทที่ 1 Passive Income (สไตล์พี่ดาว)",
+    version: "v1.7 · อัปเดตสไลด์ Passive Income 5 หน้า",
     updatedAt: "16 ธันวาคม 2026",
     guardrailNote: "เนื้อหาทุกชิ้นผ่านมาตรฐาน Clean Guardrails 100% — แทรกตรงพฤติกรรมและดูแลไลฟ์สไตล์ ไม่เคลมรักษาโรค ไม่แทนยาแพทย์ ไม่การันตีรายได้ และปลอดข้อมูลส่วนบุคคล"
   },
@@ -305,7 +305,7 @@ Feel Great ออกแบบมาให้ “แทรก” ตรงพฤ�
     {
       title: "สไลด์สอนผู้นำ: Passive Income (5 หน้า)",
       type: "HTML Slides · พิมพ์เป็น PDF ได้",
-      href: "assets/docs/slides-passive-income-5p.html"
+      href: "assets/docs/slides-passive-income-5p.html?v=20261216-7"
     },
     {
       title: "คู่มือ Pepsi Passing Skill ฉบับสมบูรณ์ (Mobile Web App)",
@@ -709,7 +709,7 @@ Feel Great ออกแบบมาให้ “แทรก” ตรงพฤ�
 • ขั้น 3 ชี้จุดแยกของจริง–ของปลอม: “ทีนี้วัดกันคำเดียวเลยค่ะ ถ้าวันนี้ไม่มีคนสมัครใหม่เลย ยังมีลูกค้าที่เต็มใจซื้อสินค้าใช้ซ้ำเองเพราะชีวิตเขาดีขึ้นจริงไหม?”
 • ขั้น 4 ปิดแบบให้เกียรติ ไม่ยัดเยียด: “เราเลยไม่ชอบขายคำว่า Passive ลอย ๆ กับใครเหมือนกันค่ะ ชอบคุยกันที่สินค้าจริง ผลลัพธ์จริง และความยั่งยืนมากกว่า เรื่องธุรกิจไม่ต้องรีบคิดเลยก็ได้ ดูแค่ว่ามันดีกับสุขภาพจริงไหมก็พอค่ะ”`,
       links: [
-        { label: "เปิดสไลด์สอนผู้นำ 5 หน้า", href: "assets/docs/slides-passive-income-5p.html" }
+        { label: "เปิดสไลด์สอนผู้นำ 5 หน้า", href: "assets/docs/slides-passive-income-5p.html?v=20261216-7" }
       ]
     },
     {
