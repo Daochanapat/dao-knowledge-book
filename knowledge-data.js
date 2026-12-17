@@ -423,7 +423,7 @@ Feel Great ออกแบบมาให้ “แทรก” ตรงพฤ�
       title: "🎬 ภาพซ้อนคลิป 9:16 (นาที 0:33) · จุดที่ 2 ไขมันในช่องท้อง (Visceral Fat)",
       category: "วัตถุดิบคลิป · อ่านผล InBody",
       tags: ["InBody", "Visceral Fat", "ไขมันช่องท้อง", "Overlay 9:16"],
-      image: "assets/inbody-clip/03-overlay-visceral-fat.png?v=20261217-8",
+      image: "assets/inbody-clip/03-overlay-visceral-fat.png?v=20261217-10",
       caption: "ภาพแนวตั้ง 9:16 (1080×1920) วางซ้อนในคลิปช่วงวินาที 0:33 เทียบ Visceral Fat ระดับ 1–9 / 10–14 / 15+",
       updatedAt: "17 ธ.ค. 2026"
     },
