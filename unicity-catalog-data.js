@@ -280,7 +280,7 @@ window.DAO_UNICITY_CATALOG = [
     pages: "หน้า 28",
     code: "30268",
     retailPrice: "1,763 บาท",
-    memberPrice: "1,410 บาท",
+    memberPrice: "1,480 บาท (ตาม Order Form Sep 2026 Rev 1 · แค็ตตาล็อกพิมพ์ 1,410 บาท)",
     pv: "18 PV",
     netWeight: "480 กรัม",
     fda: "10-3-03646-1-0013",

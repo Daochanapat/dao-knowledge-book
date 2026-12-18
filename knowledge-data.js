@@ -7,7 +7,7 @@ window.DAO_BOOK_DATA = {
     title: "หนังสือคลังความรู้พี่ดาว",
     subtitle: "Living Knowledge Book & Copy-Ready Database สำหรับพี่ดาวและผู้นำที่ไว้ใจ",
     owner: "พี่ดาว (ชลธิรศม์)",
-    version: "v2.8 · เพิ่มแค็ตตาล็อก Unicity Sep 2026 ครบ 19 สินค้า (รูปฉลาก HD + ตาราง Nutrition Facts + PDF 42 หน้า)",
+    version: "v2.9 · เพิ่มเครื่องคิดเลขแบ่งซอง & ราคากลาง Order Form Sep 2026 Rev 1 (21 รายการ + 8 ชุด Easy Ship + แค็ตตาล็อก 19 สินค้า)",
     updatedAt: "18 ธันวาคม 2026",
     guardrailNote: "เนื้อหาทุกชิ้นผ่านมาตรฐาน Clean Guardrails 100% — แทรกตรงพฤติกรรมและดูแลไลฟ์สไตล์ ไม่เคลมรักษาโรค ไม่แทนยาแพทย์ ไม่การันตีรายได้ และปลอดข้อมูลส่วนบุคคล"
   },

@@ -763,6 +763,198 @@
     .leader-cell span { display: block; font-size: 0.72rem; color: var(--muted); }
     .leader-cell strong { color: var(--ink); font-size: 0.9rem; }
 
+    /* Price & Split-Sachet Calculator */
+    .calc-panel {
+      background: #FFF;
+      border: 1.5px solid var(--sage-border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      border: 1px solid var(--champ-border);
+      background: var(--champ-soft);
+      color: #6B4F1F;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover { background: #EFE2CA; border-color: var(--champ); }
+    .calc-line {
+      background: #FAFDFB;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .calc-line-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .calc-select, .calc-input {
+      font-family: inherit;
+      font-size: 0.88rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #FFF;
+      color: var(--ink-dark);
+      outline: none;
+    }
+    .calc-select:focus, .calc-input:focus { border-color: var(--sage); }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .qty-stepper button {
+      border: none;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      width: 32px;
+      height: 36px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-stepper button:hover { background: #D7EAE2; }
+    .qty-stepper input {
+      width: 58px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      padding: 6px 2px;
+    }
+    .quick-qty {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .quick-qty button {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-qty button:hover { border-color: var(--sage); color: var(--sage-dark); background: var(--sage-soft); }
+    .calc-line-formula {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .calc-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sum-box {
+      border-radius: 13px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      background: #FAFDFB;
+    }
+    .sum-box.cost { background: #F0F8F5; border-color: var(--sage-border); }
+    .sum-box.retail { background: var(--champ-soft); border-color: var(--champ-border); }
+    .sum-box.profit { background: #FFF7ED; border-color: var(--orange-border); }
+    .sum-box.pv { background: #F5F7FA; border-color: #D8E0EA; }
+    .sum-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .sum-val { font-size: 1.32rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-top: 3px; }
+    .sum-sub { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+    .custom-sell-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: #FAF9F5;
+      border: 1px dashed var(--champ-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .custom-sell-bar label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .price-table-wrap {
+      overflow-x: auto;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 760px;
+    }
+    .price-table th {
+      background: var(--sage);
+      color: #FFF;
+      text-align: left;
+      padding: 10px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .price-table th.num, .price-table td.num { text-align: right; white-space: nowrap; }
+    .price-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #EAF0ED;
+      vertical-align: middle;
+    }
+    .price-table tr:nth-child(even) { background: #F9FCFA; }
+    .price-table tr:hover { background: var(--sage-soft); }
+    .unit-highlight {
+      font-weight: 700;
+      color: var(--sage-dark);
+      background: #E8F4EF;
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    @media (max-width: 900px) {
+      .calc-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calc-line-top { grid-template-columns: 1fr; }
+      .custom-sell-bar { grid-template-columns: 1fr; }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -849,8 +1041,9 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261218-2"></script>
-  <script src="unicity-catalog-data.js?v=20261218-2"></script>
+  <script src="knowledge-data.js?v=20261218-3"></script>
+  <script src="unicity-catalog-data.js?v=20261218-3"></script>
+  <script src="price-calculator-data.js?v=20261218-3"></script>
   <script src="healthdb-44.js?v=20261216-3"></script>
   <script>
     function forceRefresh() {
@@ -861,22 +1054,31 @@
     const D = window.DAO_BOOK_DATA;
     const CAT = window.DAO_UNICITY_CATALOG || [];
     const CAT_META = window.DAO_UNICITY_CATALOG_META || {};
+    const PRICE = window.DAO_PRICE_DATA || { meta: {}, presets: [], items: [], easyShipSets: [], easyShipNotes: [] };
     const HDB = window.DAO_HEALTHDB_44 || [];
     let state = {
       tab: 'home',
       query: '',
       productFilter: 'all',
       catalogFilter: 'all',
+      priceFilter: 'all',
       healthFilter: 'all',
       fbFilter: 'all',
       hdbFilter: 'all',
-      fbPlat: {} // postId -> 'fb' | 'tt' | 'ig'
+      fbPlat: {}, // postId -> 'fb' | 'tt' | 'ig'
+      calcLines: [
+        { code: '24288', qty: 5, mode: 'unit' },
+        { code: '34275', qty: 5, mode: 'unit' }
+      ],
+      calcShipping: 0,
+      calcCustomSell: ''
     };
 
     const TABS = [
       { id: 'home', label: '📖 สารบัญรวม' },
       { id: 'products', label: '💊 ผลิตภัณฑ์ (แยกตามชื่อ)', count: () => D.products.length },
       { id: 'catalog', label: '📋 แค็ตตาล็อก Unicity (ฉลาก & Nutrition)', count: () => CAT.length },
+      { id: 'pricing', label: '🧮 คำนวณราคา & แบ่งซอง', count: () => PRICE.items.length },
       { id: 'health', label: '💚 กลุ่มดูแลสุขภาพ & ส่งลูกค้า', count: () => D.healthGuides.length },
       { id: 'brochures', label: '🖼️ โบรชัวร์ & เอกสาร', count: () => D.brochures.length + D.documents.length },
       { id: 'facebook', label: '📣 คลังโพสต์ (FB · TikTok · IG)', count: () => D.fbPosts.length },
@@ -981,6 +1183,339 @@
         const cnt = t.count ? `<span class="count">${t.count()}</span>` : '';
         return `<button class="tab ${state.tab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label} ${cnt}</button>`;
       }).join('');
+    }
+
+    function fmtMoney(n) {
+      if (n === null || n === undefined || isNaN(n)) return '—';
+      return Number(n).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtInt(n) {
+      if (n === null || n === undefined || isNaN(n)) return '—';
+      return Number(n).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+    }
+    function getPriceItem(code) {
+      return (PRICE.items || []).find(x => x.code === code) || PRICE.items[0];
+    }
+    function calcLineMetrics(line) {
+      const item = getPriceItem(line.code);
+      if (!item) return null;
+      const qty = Math.max(0, Number(line.qty) || 0);
+      const isPack = line.mode === 'pack';
+      const totalUnits = isPack ? qty * item.unitsPerPack : qty;
+      const unitWholesale = item.wholesale / item.unitsPerPack;
+      const unitRetail = item.retail !== null ? (item.retail / item.unitsPerPack) : null;
+      const lineWholesale = isPack ? item.wholesale * qty : unitWholesale * qty;
+      const lineRetail = unitRetail !== null ? (isPack ? item.retail * qty : unitRetail * qty) : null;
+      const linePv = isPack ? item.pv * qty : (item.pv / item.unitsPerPack) * qty;
+      return { item, qty, isPack, totalUnits, unitWholesale, unitRetail, lineWholesale, lineRetail, linePv };
+    }
+    function applyCalcPreset(presetId) {
+      const p = (PRICE.presets || []).find(x => x.id === presetId);
+      if (!p) return;
+      state.calcLines = p.lines.map(l => Object.assign({}, l));
+      state.calcCustomSell = '';
+      render();
+      showToast('⚡ โหลดชุด “' + p.label + '” เรียบร้อย!');
+    }
+    function addCalcLine(code, qty = 5, mode = 'unit') {
+      const targetCode = code || '26250';
+      const existing = state.calcLines.find(l => l.code === targetCode && l.mode === mode);
+      if (existing && code) {
+        existing.qty = Number(existing.qty || 0) + qty;
+      } else {
+        state.calcLines.push({ code: targetCode, qty, mode });
+      }
+      if (state.tab !== 'pricing') state.tab = 'pricing';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const it = getPriceItem(targetCode);
+      if (code && it) showToast('➕ เพิ่ม ' + it.name + ' ลงเครื่องคิดเลขแล้ว!');
+    }
+    function removeCalcLine(idx) {
+      state.calcLines.splice(idx, 1);
+      if (state.calcLines.length === 0) state.calcLines.push({ code: '24288', qty: 5, mode: 'unit' });
+      render();
+    }
+    function clearCalcLines() {
+      state.calcLines = [{ code: '24288', qty: 5, mode: 'unit' }];
+      state.calcShipping = 0;
+      state.calcCustomSell = '';
+      render();
+    }
+    function setCalcLineCode(idx, code) {
+      state.calcLines[idx].code = code;
+      render();
+    }
+    function setCalcLineMode(idx, mode) {
+      state.calcLines[idx].mode = mode;
+      render();
+    }
+    function stepCalcQty(idx, delta) {
+      const cur = Number(state.calcLines[idx].qty) || 0;
+      state.calcLines[idx].qty = Math.max(0, cur + delta);
+      const inp = document.getElementById('calc-qty-' + idx);
+      if (inp) inp.value = state.calcLines[idx].qty;
+      updateCalcSummary();
+    }
+    function setCalcQtyDirect(idx, val) {
+      state.calcLines[idx].qty = Math.max(0, Number(val) || 0);
+      const inp = document.getElementById('calc-qty-' + idx);
+      if (inp && String(inp.value) !== String(state.calcLines[idx].qty)) inp.value = state.calcLines[idx].qty;
+      updateCalcSummary();
+    }
+    function setCalcShipping(val) {
+      state.calcShipping = Math.max(0, Number(val) || 0);
+      updateCalcSummary();
+    }
+    function setCalcCustomSell(val) {
+      state.calcCustomSell = val;
+      updateCalcSummary();
+    }
+    function updateCalcSummary() {
+      let totWholesale = 0, totRetail = 0, hasMissingRetail = false, totPv = 0;
+      const custRows = [];
+      const privRows = [];
+
+      state.calcLines.forEach((line, idx) => {
+        const m = calcLineMetrics(line);
+        if (!m) return;
+        totWholesale += m.lineWholesale;
+        if (m.lineRetail !== null) totRetail += m.lineRetail; else hasMissingRetail = true;
+        totPv += m.linePv;
+
+        const unitTxt = m.isPack ? `${m.qty} ${m.item.packName} (${m.totalUnits} ${m.item.unitName})` : `${m.qty} ${m.item.unitName}`;
+        const fEl = document.getElementById('calc-formula-' + idx);
+        if (fEl) {
+          const retailPart = m.unitRetail !== null
+            ? ` · ปลีก ${fmtMoney(m.unitRetail)} บ./${m.item.unitName} = <strong>${fmtMoney(m.lineRetail)} บ.</strong>`
+            : ' · (ไม่มีราคาปลีกในแค็ตตาล็อก)';
+          fEl.innerHTML = `
+            <span>สูตรส่ง: ${fmtInt(m.item.wholesale)} ÷ ${m.item.unitsPerPack} = <strong>${fmtMoney(m.unitWholesale)} บ./${esc(m.item.unitName)}</strong> × ${m.totalUnits} = <strong style="color:var(--sage-dark);">${fmtMoney(m.lineWholesale)} บ.</strong>${retailPart}</span>
+            <span>เฉลี่ย ${m.linePv.toFixed(2)} PV</span>`;
+        }
+        if (m.qty > 0) {
+          custRows.push(`• ${m.item.name} — ${unitTxt}${m.lineRetail !== null ? ` (มูลค่าราคาปลีก ${fmtMoney(m.lineRetail)} บาท)` : ''}`);
+          privRows.push(`• ${m.item.name} (${m.item.code}) — ${unitTxt} | ทุนส่ง ${fmtMoney(m.unitWholesale)} บ./${m.item.unitName} = ${fmtMoney(m.lineWholesale)} บ. | ปลีก ${m.lineRetail !== null ? fmtMoney(m.lineRetail) + ' บ.' : '—'} | ${m.linePv.toFixed(2)} PV`);
+        }
+      });
+
+      const ship = Number(state.calcShipping) || 0;
+      const totalCostWithShip = totWholesale + ship;
+      const customNum = state.calcCustomSell !== '' && !isNaN(Number(state.calcCustomSell)) ? Number(state.calcCustomSell) : null;
+      const effectiveSell = customNum !== null ? customNum : (hasMissingRetail ? totWholesale + ship : totRetail + ship);
+      const netProfit = effectiveSell - totalCostWithShip;
+      const marginGap = !hasMissingRetail ? (totRetail - totWholesale) : null;
+
+      const elCost = document.getElementById('sum-wholesale');
+      const elCostSub = document.getElementById('sum-wholesale-sub');
+      const elRet = document.getElementById('sum-retail');
+      const elRetSub = document.getElementById('sum-retail-sub');
+      const elProf = document.getElementById('sum-profit');
+      const elProfSub = document.getElementById('sum-profit-sub');
+      const elPv = document.getElementById('sum-pv');
+      if (elCost) elCost.textContent = fmtMoney(totWholesale) + ' บ.';
+      if (elCostSub) elCostSub.textContent = ship > 0 ? `รวมค่าส่ง ${fmtInt(ship)} บ. = ${fmtMoney(totalCostWithShip)} บ.` : 'คำนวณจากราคาส่ง Distributor (Order Form)';
+      if (elRet) elRet.textContent = hasMissingRetail ? 'บางรายการไม่มีปลีก' : fmtMoney(totRetail) + ' บ.';
+      if (elRetSub) elRetSub.textContent = marginGap !== null ? `ส่วนต่างปลีก–ส่ง = +${fmtMoney(marginGap)} บ.` : 'เทียบราคาปลีกจาก Catalog Sep 2026';
+      if (elProf) elProf.textContent = (netProfit >= 0 ? '+' : '') + fmtMoney(netProfit) + ' บ.';
+      if (elProfSub) elProfSub.textContent = customNum !== null ? `จากราคาเคาะขาย ${fmtMoney(customNum)} บ. (หักทุน+ส่ง)` : `หากขายตามราคาปลีก${ship > 0 ? '+ค่าส่ง' : ''}`;
+      if (elPv) elPv.textContent = totPv.toFixed(2) + ' PV';
+
+      const custPayload = [
+        `🌿 สรุปรายการชุดดูแลสุขภาพ (Unicity)`,
+        ...custRows,
+        ship > 0 ? `🚚 ค่าจัดส่ง: ${fmtInt(ship)} บาท` : '',
+        customNum !== null
+          ? `💛 ยอดรวมสุทธิ: ${fmtMoney(customNum)} บาท`
+          : (!hasMissingRetail ? `💛 ยอดรวมตามราคาปลีก${ship > 0 ? ' (รวมค่าส่ง)' : ''}: ${fmtMoney(totRetail + ship)} บาท` : ''),
+        ``,
+        `*(ยินดีดูแลวิธีชงและจังหวะการทานให้ตลอดช่วงเริ่มต้นเลยนะคะ 😊)*`
+      ].filter(Boolean).join('\n');
+
+      const privPayload = [
+        `🧮 บันทึกคำนวณต้นทุนแบ่งขาย (Order Form Sep 2026 Rev 1)`,
+        ...privRows,
+        `---`,
+        `• ต้นทุนส่ง Distributor รวม: ${fmtMoney(totWholesale)} บาท`,
+        ship > 0 ? `• ค่าจัดส่ง: ${fmtMoney(ship)} บาท (ทุนรวมค่าส่ง ${fmtMoney(totalCostWithShip)} บาท)` : '',
+        !hasMissingRetail ? `• มูลค่าราคาปลีก (Catalog): ${fmtMoney(totRetail)} บาท` : '',
+        customNum !== null ? `• ราคาเคาะขายจริงให้ลูกค้า: ${fmtMoney(customNum)} บาท` : '',
+        `• ส่วนต่าง/กำไรสุทธิ: ${netProfit >= 0 ? '+' : ''}${fmtMoney(netProfit)} บาท`,
+        `• สัดส่วน PV เฉลี่ย: ${totPv.toFixed(2)} PV`
+      ].filter(Boolean).join('\n');
+
+      regCopy('calc_copy_customer', custPayload);
+      regCopy('calc_copy_private', privPayload);
+    }
+
+    function renderPricingTab() {
+      const cats = ['all', ...new Set(PRICE.items.map(i => i.category))];
+      const tableItems = state.priceFilter === 'all' ? PRICE.items : PRICE.items.filter(i => i.category === state.priceFilter);
+
+      return `
+        <div class="catalog-banner">
+          <div>
+            <h4>🧮 ${esc(PRICE.meta.title || 'เครื่องคิดเลขต้นทุนแบ่งซอง & ราคากลาง Unicity')}</h4>
+            <p>อ้างอิงราคาส่ง Distributor &amp; PV จาก <strong>${esc(PRICE.meta.orderFormRef)}</strong> เทียบราคาเต็มปลีกจาก <strong>${esc(PRICE.meta.catalogRef)}</strong></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn gold" onclick="switchTab('catalog')">📋 ไปดูฉลาก Nutrition Facts</button>
+          </div>
+        </div>
+
+        <div class="guardrail-bar">
+          <span>⚠️ ${esc(PRICE.meta.priceAlert)}</span>
+        </div>
+
+        <section class="calc-panel">
+          <div class="card-top" style="align-items:center;">
+            <div>
+              <h4 style="margin:0;color:var(--ink);">⚡ เครื่องคิดเลขเคาะต้นทุนแบ่งซอง / เม็ด / ช้อน (หน้างาน)</h4>
+              <div style="font-size:0.8rem;color:var(--muted);">แตะชุดยอดฮิตด้านล่าง หรือเลือกสินค้าและคีย์จำนวนซอง/เม็ดได้เลย (รวมหลายตัวในชุดเดียวกันได้ทันที)</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn sm primary" onclick="addCalcLine()">➕ เพิ่มสินค้าอีกตัว</button>
+              <button class="btn sm" onclick="clearCalcLines()">🔄 รีเซ็ต</button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            ${(PRICE.presets || []).map(p => `<button class="preset-btn" onclick="applyCalcPreset('${esc(p.id)}')" title="${esc(p.desc)}">${esc(p.label)}</button>`).join('')}
+          </div>
+
+          <div class="stack" style="gap:10px;">
+            ${state.calcLines.map((line, idx) => {
+              const item = getPriceItem(line.code);
+              const unitCost = item.wholesale / item.unitsPerPack;
+              return `
+                <div class="calc-line">
+                  <div class="calc-line-top">
+                    <select class="calc-select" onchange="setCalcLineCode(${idx}, this.value)">
+                      ${PRICE.items.map(it => `<option value="${esc(it.code)}" ${it.code === line.code ? 'selected' : ''}>${esc(it.name)} (${esc(it.sizeLabel)} · ส่ง ${fmtInt(it.wholesale)} บ. · ทุน ${fmtMoney(it.wholesale / it.unitsPerPack)} บ./${esc(it.unitName)})</option>`).join('')}
+                    </select>
+                    <select class="calc-select" onchange="setCalcLineMode(${idx}, this.value)">
+                      <option value="unit" ${line.mode !== 'pack' ? 'selected' : ''}>นับเป็น ${esc(item.unitName)}</option>
+                      <option value="pack" ${line.mode === 'pack' ? 'selected' : ''}>นับเป็น ${esc(item.packName)} (${item.unitsPerPack} ${esc(item.unitName)})</option>
+                    </select>
+                    <div class="qty-stepper">
+                      <button type="button" onclick="stepCalcQty(${idx}, -1)">−</button>
+                      <input id="calc-qty-${idx}" type="number" min="0" step="1" value="${line.qty}" oninput="setCalcQtyDirect(${idx}, this.value)" />
+                      <button type="button" onclick="stepCalcQty(${idx}, 1)">+</button>
+                    </div>
+                    <button class="btn sm" type="button" onclick="removeCalcLine(${idx})" title="ลบแถวนี้">🗑️</button>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div class="quick-qty">
+                      <span style="font-size:0.72rem;color:var(--muted);">จำนวนลัด:</span>
+                      ${[1, 5, 7, 10, 14, 20, 30].map(q => `<button type="button" onclick="setCalcQtyDirect(${idx}, ${q})">${q}</button>`).join('')}
+                    </div>
+                    <span style="font-size:0.74rem;color:var(--muted);">รหัส ${esc(item.code)} · ${esc(item.note)}</span>
+                  </div>
+                  <div class="calc-line-formula" id="calc-formula-${idx}"></div>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div class="custom-sell-bar">
+            <label>
+              🎯 ราคาเคาะขายจริงให้ลูกค้า (บาท · เว้นว่าง = อ้างอิงราคาปลีก)
+              <input class="calc-input" type="number" min="0" placeholder="เช่น 990 หรือ 1100 (ไม่บังคับ)" value="${esc(state.calcCustomSell)}" oninput="setCalcCustomSell(this.value)" />
+            </label>
+            <label>
+              🚚 บวกค่าจัดส่งเพิ่มเติม (บาท · ถ้ามี)
+              <input class="calc-input" type="number" min="0" placeholder="เช่น 50" value="${state.calcShipping || ''}" oninput="setCalcShipping(this.value)" />
+            </label>
+          </div>
+
+          <div class="calc-summary-grid">
+            <div class="sum-box cost">
+              <div class="sum-label">💰 ต้นทุนส่ง Distributor รวม</div>
+              <div class="sum-val" id="sum-wholesale">—</div>
+              <div class="sum-sub" id="sum-wholesale-sub"></div>
+            </div>
+            <div class="sum-box retail">
+              <div class="sum-label">🏷️ มูลค่าราคาปลีก (Catalog)</div>
+              <div class="sum-val" id="sum-retail">—</div>
+              <div class="sum-sub" id="sum-retail-sub"></div>
+            </div>
+            <div class="sum-box profit">
+              <div class="sum-label">✨ ส่วนต่าง / กำไรสุทธิ</div>
+              <div class="sum-val" id="sum-profit">—</div>
+              <div class="sum-sub" id="sum-profit-sub"></div>
+            </div>
+            <div class="sum-box pv">
+              <div class="sum-label">📊 สัดส่วน PV เฉลี่ย</div>
+              <div class="sum-val" id="sum-pv">—</div>
+              <div class="sum-sub">คำนวณตามสัดส่วนหน่วยจาก Order Form</div>
+            </div>
+          </div>
+
+          <div class="card-actions" style="margin-top:0;">
+            <button class="btn primary" onclick="doCopy('calc_copy_customer', 'คัดลอกสรุปยอดแจ้งลูกค้า (ไม่แสดงราคาทุน) แล้ว!')">📋 Copy สรุปยอดแจ้งลูกค้า (สะอาด ไม่มีราคาทุน)</button>
+            <button class="btn gold" onclick="doCopy('calc_copy_private', 'คัดลอกบันทึกต้นทุนและสูตรคำนวณแล้ว!')">🧮 Copy บันทึกต้นทุนส่วนตัว</button>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <div><h3>📊 ตารางราคากลางครบทั้ง ${PRICE.items.length} รายการ (Order Form Sep 2026 Rev 1 × Catalog)</h3><p>เทียบราคาส่ง Distributor กับราคาปลีก และต้นทุนเฉลี่ยต่อ 1 ซอง/เม็ด/ช้อน — กดปุ่ม “+ คำนวณ” เพื่อโยนเข้าเครื่องคิดเลขทันที</p></div>
+        </div>
+        <div class="filter-pills">
+          ${cats.map(c => `<button class="pill ${state.priceFilter === c ? 'active' : ''}" onclick="state.priceFilter='${esc(c)}';render()">${c === 'all' ? 'ทั้งหมด (' + PRICE.items.length + ')' : esc(c) + ' (' + PRICE.items.filter(x => x.category === c).length + ')'}</button>`).join('')}
+        </div>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>รหัส</th>
+                <th>ผลิตภัณฑ์</th>
+                <th>Size / จำนวนหน่วย</th>
+                <th class="num">PV</th>
+                <th class="num">ราคาส่ง (Order Form)</th>
+                <th class="num">ต้นทุนส่ง / หน่วย</th>
+                <th class="num">ราคาปลีก (Catalog)</th>
+                <th class="num">ปลีก / หน่วย</th>
+                <th class="num">แบ่งคำนวณ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableItems.map(it => {
+                const uCost = it.wholesale / it.unitsPerPack;
+                const uRet = it.retail !== null ? (it.retail / it.unitsPerPack) : null;
+                return `
+                  <tr>
+                    <td><code>${esc(it.code)}</code></td>
+                    <td><strong>${esc(it.name)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(it.thName)}</div></td>
+                    <td><strong>${esc(it.sizeLabel)}</strong><div style="font-size:0.72rem;color:var(--muted);">${it.unitsPerPack} ${esc(it.unitName)}/${esc(it.packName)}</div></td>
+                    <td class="num">${it.pv}</td>
+                    <td class="num"><strong>${fmtInt(it.wholesale)} บ.</strong></td>
+                    <td class="num"><span class="unit-highlight">${fmtMoney(uCost)} บ./${esc(it.unitName)}</span></td>
+                    <td class="num">${it.retail !== null ? fmtInt(it.retail) + ' บ.' : '—'}</td>
+                    <td class="num">${uRet !== null ? fmtMoney(uRet) + ' บ.' : '—'}</td>
+                    <td class="num"><button class="btn sm primary" onclick="addCalcLine('${esc(it.code)}', ${it.unitsPerPack >= 5 ? 5 : 1}, 'unit')">+ คำนวณ</button></td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-head" style="margin-top:26px;">
+          <div><h3>📦 รายการชุด Easy Ship Set 100 (ครบ ${PRICE.easyShipSets.length} ชุด · Order Form หน้า 2)</h3><p>สั่งต่อเนื่อง 6 เดือน รับฟรีทันที 1 ชุด (มูลค่าน้อยที่สุด) — ซื้อได้ที่สำนักงานใหญ่และ USHOP.UNICITY.COM</p></div>
+        </div>
+        <div class="grid-2">
+          ${(PRICE.easyShipSets || []).map(s => `
+            <article class="card" style="padding:16px 18px;gap:10px;">
+              <div class="card-top">
+                <span class="badge gold">${esc(s.setName)} · CODE ${esc(s.code)}</span>
+                <span class="badge">${s.totalPv} PV</span>
+              </div>
+              <div style="font-size:1.18rem;font-weight:700;color:var(--sage-dark);">${fmtInt(s.totalPrice)} บาท <span style="font-size:0.78rem;font-weight:500;color:var(--muted);">(ราคาส่งรวมทั้งชุด)</span></div>
+              <table class="nf-table" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <tbody>
+                  ${s.contents.map(c => `<tr><td>${esc(c.name)} × ${c.qty}</td><td class="amt">${fmtInt(c.unitPrice * c.qty)} บ. (${c.pv} PV)</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </article>`).join('')}
+        </div>`;
     }
 
     function renderCatalogCard(c) {
@@ -1385,12 +1920,13 @@
       if (isSearching) {
         const mProd = D.products.filter(matchQuery);
         const mCat = CAT.filter(matchQuery);
+        const mPrice = (PRICE.items || []).filter(matchQuery);
         const mHealth = D.healthGuides.filter(matchQuery);
         const mBro = D.brochures.filter(matchQuery);
         const mFB = D.fbPosts.filter(matchQuery);
         const mBiz = D.businessChapters.filter(matchQuery);
         const mHdb = HDB.filter(matchQuery);
-        const total = mProd.length + mCat.length + mHealth.length + mBro.length + mFB.length + mBiz.length + mHdb.length;
+        const total = mProd.length + mCat.length + mPrice.length + mHealth.length + mBro.length + mFB.length + mBiz.length + mHdb.length;
 
         if (total === 0) {
           app.innerHTML = `<div class="empty-state"><h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(state.query)}”</h3><p>ลองค้นหาคำสั้นลง เช่น Bios Life S, Unimate, OmegaLife-3, Probionic, Colla Flex, แคลเซียม, Noni, Passive, ApoB หรือ อย.</p><button class="btn primary" onclick="clearSearch()">กลับสู่สารบัญทั้งหมด</button></div>`;
@@ -1398,6 +1934,12 @@
         }
 
         let html = `<div class="guardrail-bar"><span>🔎 ผลการค้นหา <strong>“${esc(state.query)}”</strong> พบทั้งหมด <strong>${total} รายการ</strong> จากทุกหมวดในหนังสือ</span><button class="btn sm" onclick="clearSearch()">ล้างการค้นหา</button></div>`;
+        if (mPrice.length) {
+          html += `<div class="section-head"><h3>🧮 ราคาส่ง–ปลีก &amp; ต้นทุนต่อหน่วย (${mPrice.length})</h3></div>
+            <div class="price-table-wrap" style="margin-bottom:16px;"><table class="price-table"><thead><tr><th>รหัส</th><th>ผลิตภัณฑ์</th><th>Size</th><th class="num">PV</th><th class="num">ราคาส่ง</th><th class="num">ทุนส่ง/หน่วย</th><th class="num">ราคาปลีก</th><th class="num">คำนวณ</th></tr></thead><tbody>
+            ${mPrice.map(it => `<tr><td><code>${esc(it.code)}</code></td><td><strong>${esc(it.name)}</strong> · ${esc(it.thName)}</td><td>${esc(it.sizeLabel)}</td><td class="num">${it.pv}</td><td class="num"><strong>${fmtInt(it.wholesale)} บ.</strong></td><td class="num"><span class="unit-highlight">${fmtMoney(it.wholesale / it.unitsPerPack)} บ./${esc(it.unitName)}</span></td><td class="num">${it.retail !== null ? fmtInt(it.retail) + ' บ.' : '—'}</td><td class="num"><button class="btn sm primary" onclick="clearSearch();addCalcLine('${esc(it.code)}', ${it.unitsPerPack >= 5 ? 5 : 1}, 'unit')">+ คำนวณ</button></td></tr>`).join('')}
+            </tbody></table></div>`;
+        }
         if (mCat.length) html += `<div class="section-head"><h3>📋 แค็ตตาล็อก Unicity · ฉลาก &amp; Nutrition Facts (${mCat.length})</h3></div><div class="grid-2">${mCat.map(renderCatalogCard).join('')}</div>`;
         if (mProd.length) html += `<div class="section-head"><h3>💊 ผลิตภัณฑ์เจาะลึก &amp; งานวิจัย (${mProd.length})</h3></div><div class="stack">${mProd.map(renderProductCard).join('')}</div>`;
         if (mHealth.length) html += `<div class="section-head"><h3>💚 กลุ่มดูแลสุขภาพ &amp; ส่งลูกค้า (${mHealth.length})</h3></div><div class="stack">${mHealth.map(renderHealthCard).join('')}</div>`;
@@ -1417,10 +1959,10 @@
             <h2>${esc(D.meta.title)}</h2>
             <p>รวมคลังผลิตภัณฑ์เจาะลึก · แค็ตตาล็อก Unicity ฉลาก Nutrition Facts &amp; รูป HD ครบ 19 สินค้า · การ์ดส่งลูกค้า · โบรชัวร์ · โพสต์โซเชียล · และบทเรียนผู้นำ — กด Copy 1 คลิก หรือโหลดรูปไปส่งลูกค้าและวิเคราะห์เคสได้ทันที</p>
             <div class="hero-stats">
+              <div class="stat-card" onclick="switchTab('pricing')"><div class="stat-num">${PRICE.items.length}</div><div class="stat-label">🧮 คำนวณราคา &amp; แบ่งซอง</div></div>
               <div class="stat-card" onclick="switchTab('catalog')"><div class="stat-num">${CAT.length}</div><div class="stat-label">📋 แค็ตตาล็อก Nutrition Facts</div></div>
               <div class="stat-card" onclick="switchTab('products')"><div class="stat-num">${D.products.length}</div><div class="stat-label">💊 ผลิตภัณฑ์เจาะลึก PDR</div></div>
               <div class="stat-card" onclick="switchTab('health')"><div class="stat-num">${D.healthGuides.length}</div><div class="stat-label">💚 การ์ดดูแลสุขภาพ</div></div>
-              <div class="stat-card" onclick="switchTab('brochures')"><div class="stat-num">${D.brochures.length + D.documents.length}</div><div class="stat-label">🖼️ โบรชัวร์ &amp; เอกสาร</div></div>
               <div class="stat-card" onclick="switchTab('facebook')"><div class="stat-num">${D.fbPosts.length}</div><div class="stat-label">📣 โพสต์โซเชียล</div></div>
               <div class="stat-card" onclick="switchTab('healthdb')"><div class="stat-num">${HDB.length}</div><div class="stat-label">🩺 ห้องสมุด HealthDB</div></div>
             </div>
@@ -1479,8 +2021,8 @@
               <p>${esc(CAT_META.note || '')}</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn gold" href="${esc(CAT_META.pdfHref || 'assets/docs/Unicity-Product-Catalog-Sep2026.pdf')}" target="_blank">📄 เปิดดู PDF ทั้งเล่ม (42 หน้า)</a>
-              <a class="btn" href="${esc(CAT_META.pdfHref || 'assets/docs/Unicity-Product-Catalog-Sep2026.pdf')}" download>⬇️ ดาวน์โหลด PDF</a>
+              <button class="btn gold" onclick="switchTab('pricing')">🧮 เปิดเครื่องคิดเลขแบ่งซอง</button>
+              <a class="btn" href="${esc(CAT_META.pdfHref || 'assets/docs/Unicity-Product-Catalog-Sep2026.pdf')}" target="_blank">📄 เปิด PDF 42 หน้า</a>
             </div>
           </div>
           <div class="section-head">
@@ -1490,6 +2032,12 @@
             ${groups.map(g => `<button class="pill ${state.catalogFilter === g ? 'active' : ''}" onclick="state.catalogFilter='${esc(g)}';render()">${g === 'all' ? 'ทั้งหมด (' + CAT.length + ')' : esc(g) + ' (' + CAT.filter(x => x.group === g).length + ')'}</button>`).join('')}
           </div>
           <div class="grid-2">${items.map(renderCatalogCard).join('')}</div>`;
+        return;
+      }
+
+      if (state.tab === 'pricing') {
+        app.innerHTML = renderPricingTab();
+        updateCalcSummary();
         return;
       }
 
@@ -1582,10 +2130,10 @@
     }
 
     function exportJSON() {
-      const payload = Object.assign({}, D, { unicityCatalogMeta: CAT_META, unicityCatalog: CAT, healthDB44: HDB });
+      const payload = Object.assign({}, D, { unicityCatalogMeta: CAT_META, unicityCatalog: CAT, orderFormPricing: PRICE, healthDB44: HDB });
       const json = JSON.stringify(payload, null, 2);
       downloadFile('dao-leader-knowledge-database.json', json, 'application/json;charset=utf-8');
-      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมแค็ตตาล็อก 19 สินค้า + HealthDB) แล้ว!');
+      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมตารางราคา + แค็ตตาล็อก 19 สินค้า + HealthDB) แล้ว!');
     }
 
     function exportMarkdown() {
@@ -1628,6 +2176,12 @@
         if (c.excipients) md += `\n**ส่วนประกอบเสริม:** ${c.excipients}\n`;
         if (c.allergen) md += `**ผู้แพ้อาหาร:** ${c.allergen}\n`;
         md += `\n**วิธีรับประทาน:** ${c.howToUse}\n\n**คำเตือน:**\n${c.warnings}\n\n---\n\n`;
+      });
+      md += `## 7. ตารางราคาส่ง–ปลีกและต้นทุนต่อหน่วย (Order Form Sep 2026 Rev 1)\n\n| รหัส | ผลิตภัณฑ์ | Size | PV | ราคาส่ง | ทุนส่ง/หน่วย | ราคาปลีก | ปลีก/หน่วย |\n|---|---|---|---:|---:|---:|---:|---:|\n`;
+      (PRICE.items || []).forEach(it => {
+        const uCost = fmtMoney(it.wholesale / it.unitsPerPack);
+        const uRet = it.retail !== null ? fmtMoney(it.retail / it.unitsPerPack) : '—';
+        md += `| ${it.code} | ${it.name} | ${it.sizeLabel} (${it.unitsPerPack} ${it.unitName}) | ${it.pv} | ${fmtInt(it.wholesale)} | ${uCost} | ${it.retail !== null ? fmtInt(it.retail) : '—'} | ${uRet} |\n`;
       });
       downloadFile('dao-leader-knowledge-book.md', md, 'text/markdown;charset=utf-8');
       showToast('📦 ดาวน์โหลดฐานข้อมูล Markdown (.md) ทั้งเล่มแล้ว!');
