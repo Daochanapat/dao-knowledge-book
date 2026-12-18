@@ -7,7 +7,7 @@ window.DAO_BOOK_DATA = {
     title: "หนังสือคลังความรู้พี่ดาว",
     subtitle: "Living Knowledge Book & Copy-Ready Database สำหรับพี่ดาวและผู้นำที่ไว้ใจ",
     owner: "พี่ดาว (ชลธิรศม์)",
-    version: "v2.7 · เพิ่มโพสต์ตอนที่ 27 ปรับพฤติกรรม 3 No (5 ผลิตภัณฑ์ · 15 การ์ด Inbox · 30 โพสต์)",
+    version: "v2.8 · เพิ่มแค็ตตาล็อก Unicity Sep 2026 ครบ 19 สินค้า (รูปฉลาก HD + ตาราง Nutrition Facts + PDF 42 หน้า)",
     updatedAt: "18 ธันวาคม 2026",
     guardrailNote: "เนื้อหาทุกชิ้นผ่านมาตรฐาน Clean Guardrails 100% — แทรกตรงพฤติกรรมและดูแลไลฟ์สไตล์ ไม่เคลมรักษาโรค ไม่แทนยาแพทย์ ไม่การันตีรายได้ และปลอดข้อมูลส่วนบุคคล"
   },
@@ -521,6 +521,11 @@ Feel Great ออกแบบมาให้ “แทรก” ตรงพฤ�
 
   // ไฟล์ PDF / สไลด์ดาวน์โหลดรวม
   documents: [
+    {
+      title: "Unicity Product Catalog ฉบับภาษาไทย (Sep 2026 · ครบ 42 หน้า · 19 ผลิตภัณฑ์)",
+      type: "PDF Catalog ฉบับเต็ม · เปิดดูและดาวน์โหลดได้ทันที",
+      href: "assets/docs/Unicity-Product-Catalog-Sep2026.pdf"
+    },
     {
       title: "สไลด์สอนทีมผู้นำ: ใช้คลัง 26 โพสต์ → Inbox → STP 10 นาที (5 หน้า)",
       type: "HTML Slides · พิมพ์เป็น PDF ได้",

@@ -676,6 +676,93 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
+    /* Unicity Catalog Nutrition Facts Table & Banner */
+    .catalog-banner {
+      background: linear-gradient(135deg, #1B463D 0%, #265E52 65%, #377869 100%);
+      color: #FFF;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .catalog-banner h4 { margin: 0 0 4px; font-size: 1.05rem; color: #FFF; }
+    .catalog-banner p { margin: 0; font-size: 0.83rem; opacity: 0.92; max-width: 680px; }
+    .thumb-wrap.catalog-img {
+      aspect-ratio: 3 / 4;
+      max-height: 460px;
+      margin: 0 auto;
+      width: 100%;
+      background: #F7F6F2;
+    }
+    .thumb-wrap.catalog-img.wide {
+      aspect-ratio: 16 / 11;
+      max-height: 360px;
+    }
+    .thumb-wrap.catalog-img img {
+      object-fit: contain;
+    }
+    .nf-box {
+      background: #FCFDFC;
+      border: 1px solid var(--sage-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .nf-head {
+      background: var(--sage-soft);
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px solid var(--sage-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .nf-table tr { border-bottom: 1px solid #E9F0EC; }
+    .nf-table tr:last-child { border-bottom: none; }
+    .nf-table tr:nth-child(even) { background: #F7FBF9; }
+    .nf-table td { padding: 6px 12px; vertical-align: top; }
+    .nf-table td.amt {
+      text-align: right;
+      font-weight: 600;
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+    .allergen-strip {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: #991B1B;
+    }
+    .leader-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+    .leader-cell {
+      background: #FAF9F5;
+      border: 1px solid var(--champ-border);
+      border-radius: 9px;
+      padding: 8px 11px;
+    }
+    .leader-cell span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .leader-cell strong { color: var(--ink); font-size: 0.9rem; }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -736,7 +823,7 @@
     <div class="search-nav-wrap">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="searchInput" type="search" placeholder="ค้นหาได้ทั้งเล่ม... เช่น Bios Life S, Unimate, Passive Income, ยาประจำตัว, PDR, Facebook, โบรชัวร์" oninput="handleSearch(this.value)" />
+        <input id="searchInput" type="search" placeholder="ค้นหาได้ทั้งเล่ม... เช่น Bios Life S, Unimate, Nutrition Facts, อย., Probionic, Colla Flex, แคลเซียม, Noni, Passive Income" oninput="handleSearch(this.value)" />
         <button id="searchClear" class="search-clear" onclick="clearSearch()" title="ล้างคำค้น">×</button>
       </div>
       <nav class="tabs" id="tabBar"></nav>
@@ -762,7 +849,8 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261218-1"></script>
+  <script src="knowledge-data.js?v=20261218-2"></script>
+  <script src="unicity-catalog-data.js?v=20261218-2"></script>
   <script src="healthdb-44.js?v=20261216-3"></script>
   <script>
     function forceRefresh() {
@@ -771,11 +859,14 @@
       window.location.replace(url.toString());
     }
     const D = window.DAO_BOOK_DATA;
+    const CAT = window.DAO_UNICITY_CATALOG || [];
+    const CAT_META = window.DAO_UNICITY_CATALOG_META || {};
     const HDB = window.DAO_HEALTHDB_44 || [];
     let state = {
       tab: 'home',
       query: '',
       productFilter: 'all',
+      catalogFilter: 'all',
       healthFilter: 'all',
       fbFilter: 'all',
       hdbFilter: 'all',
@@ -785,6 +876,7 @@
     const TABS = [
       { id: 'home', label: '📖 สารบัญรวม' },
       { id: 'products', label: '💊 ผลิตภัณฑ์ (แยกตามชื่อ)', count: () => D.products.length },
+      { id: 'catalog', label: '📋 แค็ตตาล็อก Unicity (ฉลาก & Nutrition)', count: () => CAT.length },
       { id: 'health', label: '💚 กลุ่มดูแลสุขภาพ & ส่งลูกค้า', count: () => D.healthGuides.length },
       { id: 'brochures', label: '🖼️ โบรชัวร์ & เอกสาร', count: () => D.brochures.length + D.documents.length },
       { id: 'facebook', label: '📣 คลังโพสต์ (FB · TikTok · IG)', count: () => D.fbPosts.length },
@@ -889,6 +981,104 @@
         const cnt = t.count ? `<span class="count">${t.count()}</span>` : '';
         return `<button class="tab ${state.tab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label} ${cnt}</button>`;
       }).join('');
+    }
+
+    function renderCatalogCard(c) {
+      const ingLines = (c.ingredients || []).map(i => `• ${i.name}: ${i.amount}`).join('\n');
+      const customerText = [
+        `📋 ข้อมูลฉลากและส่วนประกอบ · ${c.name}`,
+        `${c.thName}`,
+        `เลขสารบบอาหาร (อย.): ${c.fda}`,
+        `ขนาดบรรจุ/น้ำหนักสุทธิ: ${c.netWeight}`,
+        ``,
+        `🧪 ${c.servingLabel}:`,
+        ingLines,
+        c.originNote ? `\nℹ️ ข้อมูลเพิ่มเติมจากฉลาก: ${c.originNote}` : '',
+        c.allergen ? `\n⚠️ ข้อมูลสำหรับผู้แพ้อาหาร: ${c.allergen}` : '',
+        `\n🥤 วิธีรับประทาน:\n${c.howToUse}`,
+        `\n🛡️ คำเตือนตามฉลาก อย.:\n${c.warnings}`
+      ].filter(Boolean).join('\n');
+
+      const caseAnalysisText = [
+        `# ${c.name} — ${c.thName}`,
+        `- หมวดแค็ตตาล็อก: ${c.group} (${c.pages})`,
+        `- เลข อย.: ${c.fda} | รหัสสินค้า: ${c.code}`,
+        `- ขนาดบรรจุ: ${c.netWeight}`,
+        `- ราคาปลีก: ${c.retailPrice} | ราคาสมาชิก: ${c.memberPrice} | ${c.pv}`,
+        c.originNote ? `- หมายเหตุฉลาก: ${c.originNote}` : '',
+        ``,
+        `## ${c.servingLabel}`,
+        ingLines,
+        c.excipients ? `\n## ส่วนประกอบเสริม/สารปรุงแต่ง\n${c.excipients}` : '',
+        c.allergen ? `\n## ข้อมูลสำหรับผู้แพ้อาหาร\n${c.allergen}` : '',
+        `\n## วิธีรับประทาน\n${c.howToUse}`,
+        `\n## คำเตือนตามฉลาก\n${c.warnings}`
+      ].filter(Boolean).join('\n');
+
+      const kCust = regCopy(c.id + '_cust', customerText);
+      const kCase = regCopy(c.id + '_case', caseAnalysisText);
+      const isWideCrop = c.labelImage.includes('09-mannos') || c.labelImage.includes('10-chlorospirulina') || c.labelImage.includes('14-calcium-magnesium') || c.labelImage.includes('15-colla-flex');
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="badge">${esc(c.group)}</span>
+              <span class="badge gold">อย. ${esc(c.fda)}</span>
+            </div>
+            <span class="meta-date">${esc(c.pages)}</span>
+          </div>
+          <h4>${esc(c.name)}</h4>
+          <div class="sub">${esc(c.thName)} · ${esc(c.netWeight)}</div>
+
+          <div class="thumb-wrap catalog-img ${isWideCrop ? 'wide' : ''}" onclick="openLightbox('${esc(c.labelImage)}', '${esc(c.name)} · ฉลาก Nutrition Facts')">
+            <img src="${esc(c.labelImage)}" alt="${esc(c.name)} ฉลาก Nutrition Facts" loading="lazy" />
+            <span class="zoom-hint">🔍 กดซูมฉลาก HD</span>
+          </div>
+
+          <div class="card-actions" style="margin-top:0;padding-top:0;">
+            <a class="btn sm primary" href="${esc(c.labelImage)}" download>⬇️ โหลดรูปฉลาก HD</a>
+            ${c.photoImage ? `<button class="btn sm gold" onclick="openLightbox('${esc(c.photoImage)}', '${esc(c.name)} · ภาพผลิตภัณฑ์')">🖼️ ดู/โหลดภาพสินค้า</button>` : ''}
+            <button class="btn sm" onclick="doCopy('${kCust}', 'คัดลอกข้อมูลฉลากส่งลูกค้า (${esc(c.name)}) แล้ว!')">📋 Copy ส่งลูกค้า</button>
+            <button class="btn sm" onclick="doCopy('${kCase}', 'คัดลอกข้อมูล Nutrition Facts สำหรับวิเคราะห์เคสแล้ว!')">🔬 Copy วิเคราะห์เคส</button>
+          </div>
+
+          <div class="nf-box">
+            <div class="nf-head">
+              <span>🧪 ${esc(c.servingLabel)}</span>
+              <span style="font-size:0.72rem;font-weight:600;color:var(--muted);">${c.ingredients.length} รายการ</span>
+            </div>
+            <table class="nf-table">
+              <tbody>
+                ${c.ingredients.map(i => `<tr><td>${esc(i.name)}</td><td class="amt">${esc(i.amount)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          ${c.originNote ? `<div style="font-size:0.81rem;background:var(--sage-soft);padding:8px 12px;border-radius:10px;color:var(--ink);">ℹ️ ${esc(c.originNote)}</div>` : ''}
+          ${c.allergen ? `<div class="allergen-strip">⚠️ <strong>ข้อมูลสำหรับผู้แพ้อาหาร / ข้อควรระวัง:</strong> ${esc(c.allergen)}</div>` : ''}
+
+          <div style="font-size:0.84rem;color:var(--ink-dark);">
+            <strong>🥤 วิธีรับประทาน:</strong> ${esc(c.howToUse)}
+          </div>
+
+          <div class="safety-strip">🛡️ <strong>คำเตือนตามฉลาก:</strong> ${esc(c.warnings).replace(/\n/g, ' · ')}</div>
+
+          <details>
+            <summary>💼 ข้อมูลสำหรับผู้นำ (รหัสสินค้า · ราคาปลีก/สมาชิก · PV · สารปรุงแต่ง) <span>▾</span></summary>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="leader-grid">
+                <div class="leader-cell"><span>รหัสสินค้า</span><strong>${esc(c.code)}</strong></div>
+                <div class="leader-cell"><span>คะแนน PV</span><strong>${esc(c.pv)}</strong></div>
+                <div class="leader-cell"><span>ราคาขายปลีก</span><strong>${esc(c.retailPrice)}</strong></div>
+                <div class="leader-cell"><span>ราคาสมาชิก</span><strong>${esc(c.memberPrice)}</strong></div>
+              </div>
+              ${c.excipients ? `<div style="font-size:0.8rem;color:var(--muted);background:#FAFDFB;border:1px solid var(--border);border-radius:10px;padding:8px 11px;"><strong>ส่วนประกอบเสริม/สารปรุงแต่ง:</strong> ${esc(c.excipients)}</div>` : ''}
+            </div>
+          </details>
+
+          <div class="tags">${(c.tags || []).map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
+        </article>`;
     }
 
     function renderProductCard(p) {
@@ -1194,20 +1384,22 @@
       // Global Search Mode
       if (isSearching) {
         const mProd = D.products.filter(matchQuery);
+        const mCat = CAT.filter(matchQuery);
         const mHealth = D.healthGuides.filter(matchQuery);
         const mBro = D.brochures.filter(matchQuery);
         const mFB = D.fbPosts.filter(matchQuery);
         const mBiz = D.businessChapters.filter(matchQuery);
         const mHdb = HDB.filter(matchQuery);
-        const total = mProd.length + mHealth.length + mBro.length + mFB.length + mBiz.length + mHdb.length;
+        const total = mProd.length + mCat.length + mHealth.length + mBro.length + mFB.length + mBiz.length + mHdb.length;
 
         if (total === 0) {
-          app.innerHTML = `<div class="empty-state"><h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(state.query)}”</h3><p>ลองค้นหาคำสั้นลง เช่น Bios Life S, Unimate, OmegaLife-3, Passive, ApoB, ท้องผูก หรือ Facebook</p><button class="btn primary" onclick="clearSearch()">กลับสู่สารบัญทั้งหมด</button></div>`;
+          app.innerHTML = `<div class="empty-state"><h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(state.query)}”</h3><p>ลองค้นหาคำสั้นลง เช่น Bios Life S, Unimate, OmegaLife-3, Probionic, Colla Flex, แคลเซียม, Noni, Passive, ApoB หรือ อย.</p><button class="btn primary" onclick="clearSearch()">กลับสู่สารบัญทั้งหมด</button></div>`;
           return;
         }
 
         let html = `<div class="guardrail-bar"><span>🔎 ผลการค้นหา <strong>“${esc(state.query)}”</strong> พบทั้งหมด <strong>${total} รายการ</strong> จากทุกหมวดในหนังสือ</span><button class="btn sm" onclick="clearSearch()">ล้างการค้นหา</button></div>`;
-        if (mProd.length) html += `<div class="section-head"><h3>💊 ผลิตภัณฑ์ (${mProd.length})</h3></div><div class="stack">${mProd.map(renderProductCard).join('')}</div>`;
+        if (mCat.length) html += `<div class="section-head"><h3>📋 แค็ตตาล็อก Unicity · ฉลาก &amp; Nutrition Facts (${mCat.length})</h3></div><div class="grid-2">${mCat.map(renderCatalogCard).join('')}</div>`;
+        if (mProd.length) html += `<div class="section-head"><h3>💊 ผลิตภัณฑ์เจาะลึก &amp; งานวิจัย (${mProd.length})</h3></div><div class="stack">${mProd.map(renderProductCard).join('')}</div>`;
         if (mHealth.length) html += `<div class="section-head"><h3>💚 กลุ่มดูแลสุขภาพ &amp; ส่งลูกค้า (${mHealth.length})</h3></div><div class="stack">${mHealth.map(renderHealthCard).join('')}</div>`;
         if (mBiz.length) html += `<div class="section-head"><h3>💼 ความรู้ธุรกิจ &amp; ผู้นำ (${mBiz.length})</h3></div><div class="stack">${mBiz.map(renderBizCard).join('')}</div>`;
         if (mFB.length) html += `<div class="section-head"><h3>📣 คลังโพสต์ Facebook (${mFB.length})</h3></div><div class="grid-2">${mFB.map(renderFBCard).join('')}</div>`;
@@ -1223,13 +1415,13 @@
           <section class="hero">
             <span class="hero-eyebrow">📚 ${esc(D.meta.version)} · อัปเดตล่าสุด ${esc(D.meta.updatedAt)}</span>
             <h2>${esc(D.meta.title)}</h2>
-            <p>รวมคลังผลิตภัณฑ์แยกตามชื่อ · กลุ่มดูแลสุขภาพพร้อมส่งลูกค้า · โบรชัวร์/รูปภาพ · แคตตาล็อกโพสต์ Facebook · และบทเรียนธุรกิจสำหรับผู้นำ — กด Copy 1 คลิก หรือ Export ไปทำ Database ของทีมได้ทันที</p>
+            <p>รวมคลังผลิตภัณฑ์เจาะลึก · แค็ตตาล็อก Unicity ฉลาก Nutrition Facts &amp; รูป HD ครบ 19 สินค้า · การ์ดส่งลูกค้า · โบรชัวร์ · โพสต์โซเชียล · และบทเรียนผู้นำ — กด Copy 1 คลิก หรือโหลดรูปไปส่งลูกค้าและวิเคราะห์เคสได้ทันที</p>
             <div class="hero-stats">
-              <div class="stat-card" onclick="switchTab('products')"><div class="stat-num">${D.products.length}</div><div class="stat-label">💊 ผลิตภัณฑ์</div></div>
+              <div class="stat-card" onclick="switchTab('catalog')"><div class="stat-num">${CAT.length}</div><div class="stat-label">📋 แค็ตตาล็อก Nutrition Facts</div></div>
+              <div class="stat-card" onclick="switchTab('products')"><div class="stat-num">${D.products.length}</div><div class="stat-label">💊 ผลิตภัณฑ์เจาะลึก PDR</div></div>
               <div class="stat-card" onclick="switchTab('health')"><div class="stat-num">${D.healthGuides.length}</div><div class="stat-label">💚 การ์ดดูแลสุขภาพ</div></div>
               <div class="stat-card" onclick="switchTab('brochures')"><div class="stat-num">${D.brochures.length + D.documents.length}</div><div class="stat-label">🖼️ โบรชัวร์ &amp; เอกสาร</div></div>
-              <div class="stat-card" onclick="switchTab('facebook')"><div class="stat-num">${D.fbPosts.length}</div><div class="stat-label">📣 โพสต์ Facebook</div></div>
-              <div class="stat-card" onclick="switchTab('business')"><div class="stat-num">${D.businessChapters.length}</div><div class="stat-label">💼 บทความรู้ธุรกิจ</div></div>
+              <div class="stat-card" onclick="switchTab('facebook')"><div class="stat-num">${D.fbPosts.length}</div><div class="stat-label">📣 โพสต์โซเชียล</div></div>
               <div class="stat-card" onclick="switchTab('healthdb')"><div class="stat-num">${HDB.length}</div><div class="stat-label">🩺 ห้องสมุด HealthDB</div></div>
             </div>
           </section>
@@ -1257,13 +1449,47 @@
         const names = ['all', ...D.products.map(p => p.name)];
         const items = state.productFilter === 'all' ? D.products : D.products.filter(p => p.name === state.productFilter);
         app.innerHTML = `
+          <div class="catalog-banner">
+            <div>
+              <h4>📋 ต้องการดูตาราง Nutrition Facts &amp; โหลดรูปฉลาก HD ครบ 19 สินค้า?</h4>
+              <p>เปิดแท็บแค็ตตาล็อก Unicity (Sep 2026) เพื่อค้นหาสารอาหาร เลข อย. วิธีทาน โหลดรูปฉลาก HD ส่งลูกค้า หรือกด Copy วิเคราะห์เคสได้ทันที</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn gold" onclick="switchTab('catalog')">📋 เปิดแค็ตตาล็อก 19 สินค้า →</button>
+              <a class="btn" href="${esc(CAT_META.pdfHref || 'assets/docs/Unicity-Product-Catalog-Sep2026.pdf')}" target="_blank">📄 เปิด PDF 42 หน้า</a>
+            </div>
+          </div>
           <div class="section-head">
-            <div><h3>💊 ความรู้ผลิตภัณฑ์ (แยกตามชื่อผลิตภัณฑ์)</h3><p>แยกข้อความพร้อมส่งลูกค้า (Level 1) และข้อมูลวิทยาศาสตร์/PDR (Level 2) พร้อมปุ่ม Copy ลง Database</p></div>
+            <div><h3>💊 ความรู้ผลิตภัณฑ์เจาะลึก &amp; งานวิจัย PDR</h3><p>แยกข้อความพร้อมส่งลูกค้า (Level 1) และข้อมูลวิทยาศาสตร์/PDR (Level 2) พร้อมปุ่ม Copy ลง Database</p></div>
           </div>
           <div class="filter-pills">
             ${names.map(n => `<button class="pill ${state.productFilter === n ? 'active' : ''}" onclick="state.productFilter='${esc(n)}';render()">${n === 'all' ? 'ทั้งหมด (' + D.products.length + ')' : esc(n)}</button>`).join('')}
           </div>
           <div class="stack">${items.map(renderProductCard).join('')}</div>`;
+        return;
+      }
+
+      if (state.tab === 'catalog') {
+        const groups = ['all', ...new Set(CAT.map(c => c.group))];
+        const items = state.catalogFilter === 'all' ? CAT : CAT.filter(c => c.group === state.catalogFilter);
+        app.innerHTML = `
+          <div class="catalog-banner">
+            <div>
+              <h4>📋 ${esc(CAT_META.title || 'Unicity Product Catalog Sep 2026')}</h4>
+              <p>${esc(CAT_META.note || '')}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn gold" href="${esc(CAT_META.pdfHref || 'assets/docs/Unicity-Product-Catalog-Sep2026.pdf')}" target="_blank">📄 เปิดดู PDF ทั้งเล่ม (42 หน้า)</a>
+              <a class="btn" href="${esc(CAT_META.pdfHref || 'assets/docs/Unicity-Product-Catalog-Sep2026.pdf')}" download>⬇️ ดาวน์โหลด PDF</a>
+            </div>
+          </div>
+          <div class="section-head">
+            <div><h3>🧪 ฉลาก Nutrition Facts &amp; รูป HD รายผลิตภัณฑ์ (${CAT.length} รายการ)</h3><p>กดที่รูปเพื่อซูม HD หรือโหลดส่งลูกค้าใน LINE · กด “Copy ส่งลูกค้า” (ตัดราคาสมาชิกออกแล้ว) หรือ “Copy วิเคราะห์เคส” ได้ใน 1 คลิก</p></div>
+          </div>
+          <div class="filter-pills">
+            ${groups.map(g => `<button class="pill ${state.catalogFilter === g ? 'active' : ''}" onclick="state.catalogFilter='${esc(g)}';render()">${g === 'all' ? 'ทั้งหมด (' + CAT.length + ')' : esc(g) + ' (' + CAT.filter(x => x.group === g).length + ')'}</button>`).join('')}
+          </div>
+          <div class="grid-2">${items.map(renderCatalogCard).join('')}</div>`;
         return;
       }
 
@@ -1356,10 +1582,10 @@
     }
 
     function exportJSON() {
-      const payload = Object.assign({}, D, { healthDB44: HDB });
+      const payload = Object.assign({}, D, { unicityCatalogMeta: CAT_META, unicityCatalog: CAT, healthDB44: HDB });
       const json = JSON.stringify(payload, null, 2);
       downloadFile('dao-leader-knowledge-database.json', json, 'application/json;charset=utf-8');
-      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวม HealthDB 44 เรื่อง) แล้ว!');
+      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมแค็ตตาล็อก 19 สินค้า + HealthDB) แล้ว!');
     }
 
     function exportMarkdown() {
@@ -1393,6 +1619,15 @@
           md += `\n**แหล่งอ้างอิง:**\n` + item.references.map(r => `- ${r.label}: ${r.url}`).join('\n') + `\n`;
         }
         md += `\n---\n\n`;
+      });
+      md += `## 6. แค็ตตาล็อกผลิตภัณฑ์ Unicity Thailand Sep 2026 (${CAT.length} ผลิตภัณฑ์ · Nutrition Facts)\n\n`;
+      CAT.forEach(c => {
+        md += `### [${c.group}] ${c.name} — ${c.thName}\n- **อย.:** ${c.fda} | **รหัส:** ${c.code} | **ขนาด:** ${c.netWeight}\n- **ราคาปลีก:** ${c.retailPrice} | **ราคาสมาชิก:** ${c.memberPrice} | **${c.pv}**\n`;
+        if (c.originNote) md += `- **หมายเหตุฉลาก:** ${c.originNote}\n`;
+        md += `\n#### ${c.servingLabel}\n` + (c.ingredients || []).map(i => `- ${i.name}: ${i.amount}`).join('\n') + `\n`;
+        if (c.excipients) md += `\n**ส่วนประกอบเสริม:** ${c.excipients}\n`;
+        if (c.allergen) md += `**ผู้แพ้อาหาร:** ${c.allergen}\n`;
+        md += `\n**วิธีรับประทาน:** ${c.howToUse}\n\n**คำเตือน:**\n${c.warnings}\n\n---\n\n`;
       });
       downloadFile('dao-leader-knowledge-book.md', md, 'text/markdown;charset=utf-8');
       showToast('📦 ดาวน์โหลดฐานข้อมูล Markdown (.md) ทั้งเล่มแล้ว!');
