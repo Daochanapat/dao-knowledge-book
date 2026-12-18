@@ -955,6 +955,60 @@
       .custom-sell-bar { grid-template-columns: 1fr; }
     }
 
+    /* Brochure Series 4-Slide Showcase */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .series-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #E5DDD2;
+      background: #FBF8F2;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .series-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22, 49, 73, 0.14);
+      border-color: #A37B3E;
+    }
+    .series-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .series-tile .tile-cap {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(22, 49, 73, 0.88);
+      color: #FBF8F2;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .series-tile .tile-cap span { color: #EED7AC; font-weight: 700; }
+    .lb-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 720px) {
+      .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1030,7 +1084,10 @@
       <img id="lbImg" src="" alt="" />
       <div class="lightbox-bar">
         <strong id="lbTitle" style="font-size:0.9rem;color:var(--ink);"></strong>
-        <div style="display:flex;gap:8px;">
+        <div class="lb-nav-wrap">
+          <button id="lbPrev" class="btn sm" style="display:none;" onclick="stepLightbox(-1)">◀ ก่อนหน้า</button>
+          <span id="lbCounter" style="display:none;font-size:0.8rem;font-weight:700;color:var(--sage-dark);padding:0 4px;"></span>
+          <button id="lbNext" class="btn sm" style="display:none;" onclick="stepLightbox(1)">ถัดไป ▶</button>
           <a id="lbDownload" class="btn sm primary" href="" download>⬇️ ดาวน์โหลดรูปนี้</a>
           <button class="btn sm" onclick="closeLightbox()">ปิด</button>
         </div>
@@ -1041,9 +1098,10 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261218-3"></script>
-  <script src="unicity-catalog-data.js?v=20261218-3"></script>
-  <script src="price-calculator-data.js?v=20261218-3"></script>
+  <script src="knowledge-data.js?v=20261218-4"></script>
+  <script src="unicity-catalog-data.js?v=20261218-4"></script>
+  <script src="brochure-series-data.js?v=20261218-4"></script>
+  <script src="price-calculator-data.js?v=20261218-4"></script>
   <script src="healthdb-44.js?v=20261216-3"></script>
   <script>
     function forceRefresh() {
@@ -1054,6 +1112,7 @@
     const D = window.DAO_BOOK_DATA;
     const CAT = window.DAO_UNICITY_CATALOG || [];
     const CAT_META = window.DAO_UNICITY_CATALOG_META || {};
+    const BSER = window.DAO_BROCHURE_SERIES || [];
     const PRICE = window.DAO_PRICE_DATA || { meta: {}, presets: [], items: [], easyShipSets: [], easyShipNotes: [] };
     const HDB = window.DAO_HEALTHDB_44 || [];
     let state = {
@@ -1061,6 +1120,7 @@
       query: '',
       productFilter: 'all',
       catalogFilter: 'all',
+      bserFilter: 'all',
       priceFilter: 'all',
       healthFilter: 'all',
       fbFilter: 'all',
@@ -1076,11 +1136,11 @@
 
     const TABS = [
       { id: 'home', label: '📖 สารบัญรวม' },
+      { id: 'brochures', label: '🖼️ โบรชัวร์ซีรีส์ 19 สินค้า & เอกสาร', count: () => BSER.length + D.brochures.length + D.documents.length },
       { id: 'products', label: '💊 ผลิตภัณฑ์ (แยกตามชื่อ)', count: () => D.products.length },
       { id: 'catalog', label: '📋 แค็ตตาล็อก Unicity (ฉลาก & Nutrition)', count: () => CAT.length },
       { id: 'pricing', label: '🧮 คำนวณราคา & แบ่งซอง', count: () => PRICE.items.length },
       { id: 'health', label: '💚 กลุ่มดูแลสุขภาพ & ส่งลูกค้า', count: () => D.healthGuides.length },
-      { id: 'brochures', label: '🖼️ โบรชัวร์ & เอกสาร', count: () => D.brochures.length + D.documents.length },
       { id: 'facebook', label: '📣 คลังโพสต์ (FB · TikTok · IG)', count: () => D.fbPosts.length },
       { id: 'business', label: '💼 ความรู้ธุรกิจ & ผู้นำ', count: () => D.businessChapters.length },
       { id: 'healthdb', label: '🩺 ห้องสมุด HealthDB', count: () => HDB.length }
@@ -1166,16 +1226,54 @@
       render();
     }
 
+    let lbItems = [];
+    let lbIndex = 0;
+
+    function updateLightboxView() {
+      const cur = lbItems[lbIndex];
+      if (!cur) return;
+      document.getElementById('lbImg').src = cur.src;
+      document.getElementById('lbTitle').textContent = cur.title;
+      document.getElementById('lbDownload').href = cur.src;
+      const multi = lbItems.length > 1;
+      document.getElementById('lbPrev').style.display = multi ? 'inline-flex' : 'none';
+      document.getElementById('lbNext').style.display = multi ? 'inline-flex' : 'none';
+      const cnt = document.getElementById('lbCounter');
+      cnt.style.display = multi ? 'inline-block' : 'none';
+      cnt.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+    }
     function openLightbox(src, title) {
-      document.getElementById('lbImg').src = src;
-      document.getElementById('lbTitle').textContent = title;
-      document.getElementById('lbDownload').href = src;
+      lbItems = [{ src, title }];
+      lbIndex = 0;
+      updateLightboxView();
       document.getElementById('lightbox').classList.add('open');
+    }
+    function openSeriesLightbox(seriesId, startIdx = 0) {
+      const s = BSER.find(x => x.id === seriesId || x.catalogId === seriesId || x.slug === seriesId);
+      if (!s) return;
+      lbItems = s.slides.map(sl => ({
+        src: sl.src,
+        title: `${s.name} · ${sl.num} ${sl.label}`
+      }));
+      lbIndex = Math.max(0, Math.min(startIdx, lbItems.length - 1));
+      updateLightboxView();
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function stepLightbox(delta) {
+      if (lbItems.length <= 1) return;
+      lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+      updateLightboxView();
     }
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
     }
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (document.getElementById('lightbox').classList.contains('open')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+    });
 
     function renderTabs() {
       const bar = document.getElementById('tabBar');
@@ -1572,8 +1670,9 @@
           </div>
 
           <div class="card-actions" style="margin-top:0;padding-top:0;">
+            ${BSER.some(x => x.catalogId === c.id) ? `<button class="btn sm gold" onclick="openSeriesLightbox('${esc(c.id)}', 0)">✨ ดูชุดโบรชัวร์ 4 ภาพ (50+)</button>` : ''}
             <a class="btn sm primary" href="${esc(c.labelImage)}" download>⬇️ โหลดรูปฉลาก HD</a>
-            ${c.photoImage ? `<button class="btn sm gold" onclick="openLightbox('${esc(c.photoImage)}', '${esc(c.name)} · ภาพผลิตภัณฑ์')">🖼️ ดู/โหลดภาพสินค้า</button>` : ''}
+            ${c.photoImage ? `<button class="btn sm" onclick="openLightbox('${esc(c.photoImage)}', '${esc(c.name)} · ภาพผลิตภัณฑ์')">🖼️ ดูภาพกล่อง</button>` : ''}
             <button class="btn sm" onclick="doCopy('${kCust}', 'คัดลอกข้อมูลฉลากส่งลูกค้า (${esc(c.name)}) แล้ว!')">📋 Copy ส่งลูกค้า</button>
             <button class="btn sm" onclick="doCopy('${kCase}', 'คัดลอกข้อมูล Nutrition Facts สำหรับวิเคราะห์เคสแล้ว!')">🔬 Copy วิเคราะห์เคส</button>
           </div>
@@ -1698,6 +1797,58 @@
           <div class="card-actions">
             <button class="btn sm" onclick="doCopy('${kBoth}', 'คัดลอกการ์ดคำถามนี้ไปลง Database แล้ว!')">📋 Copy ทั้งการ์ดลง Database</button>
           </div>
+        </article>`;
+    }
+
+    function renderBrochureSeriesCard(s) {
+      const kFb = regCopy(s.id + '_fb', s.fbCaption);
+      const kLine = regCopy(s.id + '_line', s.lineCaption);
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="badge">${esc(s.group)}</span>
+              <span class="badge gold">${esc(s.fda)}</span>
+            </div>
+            <span class="meta-date">4 ภาพ 4:5 · วัย 50+</span>
+          </div>
+          <h4>${esc(s.name)} <span style="font-weight:500;color:var(--muted);font-size:0.88rem;">(${esc(s.thName)})</span></h4>
+          <div class="sub">🎯 Hook: ${esc(s.hook)}</div>
+
+          <div class="series-grid">
+            ${s.slides.map((sl, idx) => `
+              <div class="series-tile" onclick="openSeriesLightbox('${esc(s.id)}', ${idx})">
+                <img src="${esc(sl.src)}" alt="${esc(s.name)} ${esc(sl.label)}" loading="lazy" />
+                <div class="tile-cap"><span>${esc(sl.num)}</span> ${esc(sl.label)}</div>
+              </div>`).join('')}
+          </div>
+
+          <div class="card-actions" style="margin-top:0;padding-top:0;">
+            <button class="btn sm primary" onclick="doCopy('${kFb}', 'คัดลอกแคปชัน Facebook (${esc(s.name)} · เสียงพี่ดาว) แล้ว!')">📘 Copy แคปชัน Facebook</button>
+            <button class="btn sm gold" onclick="doCopy('${kLine}', 'คัดลอกข้อความส่ง LINE (${esc(s.name)}) แล้ว!')">💚 Copy ส่ง LINE / กลุ่ม</button>
+            <button class="btn sm" onclick="openSeriesLightbox('${esc(s.id)}', 0)">🔍 เปิดเลื่อนดู 4 ภาพ</button>
+            ${s.slides.map((sl, i) => `<a class="btn sm" href="${esc(sl.src)}" download="${esc(s.slug)}-0${i+1}.jpg">⬇️ ใบ ${i+1}</a>`).join('')}
+          </div>
+
+          <details>
+            <summary>💬 เปิดอ่านแคปชัน Facebook &amp; LINE (โครงคิดพี่ซี่ × เสียงพี่ดาว) <span>▾</span></summary>
+            <div class="stack" style="gap:10px;">
+              <div class="copy-box customer">
+                <div class="copy-box-head">
+                  <span class="copy-box-label">📘 แคปชัน Facebook (โพสต์คู่ 4 ภาพทันที)</span>
+                  <button class="btn sm primary" onclick="doCopy('${kFb}', 'คัดลอกแคปชัน Facebook แล้ว!')">📋 Copy FB</button>
+                </div>
+                <pre>${esc(s.fbCaption)}</pre>
+              </div>
+              <div class="copy-box">
+                <div class="copy-box-head">
+                  <span class="copy-box-label">💚 ข้อความส่ง LINE / LINE Group (สั้น อบอุ่น)</span>
+                  <button class="btn sm gold" onclick="doCopy('${kLine}', 'คัดลอกข้อความ LINE แล้ว!')">📋 Copy LINE</button>
+                </div>
+                <pre>${esc(s.lineCaption)}</pre>
+              </div>
+            </div>
+          </details>
         </article>`;
     }
 
@@ -1920,20 +2071,22 @@
       if (isSearching) {
         const mProd = D.products.filter(matchQuery);
         const mCat = CAT.filter(matchQuery);
+        const mBser = BSER.filter(matchQuery);
         const mPrice = (PRICE.items || []).filter(matchQuery);
         const mHealth = D.healthGuides.filter(matchQuery);
         const mBro = D.brochures.filter(matchQuery);
         const mFB = D.fbPosts.filter(matchQuery);
         const mBiz = D.businessChapters.filter(matchQuery);
         const mHdb = HDB.filter(matchQuery);
-        const total = mProd.length + mCat.length + mPrice.length + mHealth.length + mBro.length + mFB.length + mBiz.length + mHdb.length;
+        const total = mProd.length + mCat.length + mBser.length + mPrice.length + mHealth.length + mBro.length + mFB.length + mBiz.length + mHdb.length;
 
         if (total === 0) {
-          app.innerHTML = `<div class="empty-state"><h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(state.query)}”</h3><p>ลองค้นหาคำสั้นลง เช่น Bios Life S, Unimate, OmegaLife-3, Probionic, Colla Flex, แคลเซียม, Noni, Passive, ApoB หรือ อย.</p><button class="btn primary" onclick="clearSearch()">กลับสู่สารบัญทั้งหมด</button></div>`;
+          app.innerHTML = `<div class="empty-state"><h3>ไม่พบเนื้อหาที่ตรงกับ “${esc(state.query)}”</h3><p>ลองค้นหาคำสั้นลง เช่น Bios Life S, LC, Unimate, OmegaLife-3, Probionic, Colla Flex, แคลเซียม, Noni, Passive หรือ อย.</p><button class="btn primary" onclick="clearSearch()">กลับสู่สารบัญทั้งหมด</button></div>`;
           return;
         }
 
         let html = `<div class="guardrail-bar"><span>🔎 ผลการค้นหา <strong>“${esc(state.query)}”</strong> พบทั้งหมด <strong>${total} รายการ</strong> จากทุกหมวดในหนังสือ</span><button class="btn sm" onclick="clearSearch()">ล้างการค้นหา</button></div>`;
+        if (mBser.length) html += `<div class="section-head"><h3>🖼️ ซีรีส์โบรชัวร์การตลาด Warm-Bridge 50+ (${mBser.length} ชุด · ${mBser.length * 4} ภาพ)</h3></div><div class="stack">${mBser.map(renderBrochureSeriesCard).join('')}</div>`;
         if (mPrice.length) {
           html += `<div class="section-head"><h3>🧮 ราคาส่ง–ปลีก &amp; ต้นทุนต่อหน่วย (${mPrice.length})</h3></div>
             <div class="price-table-wrap" style="margin-bottom:16px;"><table class="price-table"><thead><tr><th>รหัส</th><th>ผลิตภัณฑ์</th><th>Size</th><th class="num">PV</th><th class="num">ราคาส่ง</th><th class="num">ทุนส่ง/หน่วย</th><th class="num">ราคาปลีก</th><th class="num">คำนวณ</th></tr></thead><tbody>
@@ -1959,12 +2112,12 @@
             <h2>${esc(D.meta.title)}</h2>
             <p>รวมคลังผลิตภัณฑ์เจาะลึก · แค็ตตาล็อก Unicity ฉลาก Nutrition Facts &amp; รูป HD ครบ 19 สินค้า · การ์ดส่งลูกค้า · โบรชัวร์ · โพสต์โซเชียล · และบทเรียนผู้นำ — กด Copy 1 คลิก หรือโหลดรูปไปส่งลูกค้าและวิเคราะห์เคสได้ทันที</p>
             <div class="hero-stats">
+              <div class="stat-card" onclick="switchTab('brochures')"><div class="stat-num">${BSER.length}</div><div class="stat-label">🖼️ โบรชัวร์ซีรีส์ (${BSER.length * 4} ภาพ)</div></div>
               <div class="stat-card" onclick="switchTab('pricing')"><div class="stat-num">${PRICE.items.length}</div><div class="stat-label">🧮 คำนวณราคา &amp; แบ่งซอง</div></div>
               <div class="stat-card" onclick="switchTab('catalog')"><div class="stat-num">${CAT.length}</div><div class="stat-label">📋 แค็ตตาล็อก Nutrition Facts</div></div>
               <div class="stat-card" onclick="switchTab('products')"><div class="stat-num">${D.products.length}</div><div class="stat-label">💊 ผลิตภัณฑ์เจาะลึก PDR</div></div>
               <div class="stat-card" onclick="switchTab('health')"><div class="stat-num">${D.healthGuides.length}</div><div class="stat-label">💚 การ์ดดูแลสุขภาพ</div></div>
               <div class="stat-card" onclick="switchTab('facebook')"><div class="stat-num">${D.fbPosts.length}</div><div class="stat-label">📣 โพสต์โซเชียล</div></div>
-              <div class="stat-card" onclick="switchTab('healthdb')"><div class="stat-num">${HDB.length}</div><div class="stat-label">🩺 ห้องสมุด HealthDB</div></div>
             </div>
           </section>
 
@@ -2056,13 +2209,29 @@
       }
 
       if (state.tab === 'brochures') {
+        const bGroups = ['all', ...new Set(BSER.map(x => x.group))];
+        const bItems = state.bserFilter === 'all' ? BSER : BSER.filter(x => x.group === state.bserFilter);
         app.innerHTML = `
-          <div class="section-head">
-            <div><h3>🖼️ คลังโบรชัวร์และรูปภาพพร้อมใช้</h3><p>กดที่รูปเพื่อขยายเต็มจอ หรือกด “โหลดรูปไปใช้” เพื่อนำไปส่งลูกค้า/โพสต์ต่อได้ทันที</p></div>
+          <div class="catalog-banner">
+            <div>
+              <h4>✨ ซีรีส์โบรชัวร์การตลาด Warm-Bridge Quiet Luxury 50+ (ครบ ${BSER.length} สินค้า · ${BSER.length * 4} ภาพ 4:5)</h4>
+              <p>โทนสีเดียวกันทั้งชุด (ครีมลินิน 60% · เนวี่เข้ม 30% · ทองแชมเปญ 10%) ฟอนต์ใหญ่พิเศษอ่านสบายตาวัย 50+ โพสต์ Facebook 4 ภาพเรียงสวยและส่ง LINE ได้ทันที พร้อมแคปชันเสียงพี่ดาว × โครงคิดพี่ซี่</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn gold" onclick="switchTab('catalog')">📋 ดูฉลากต้นฉบับ 19 สินค้า</button>
+            </div>
+          </div>
+          <div class="filter-pills">
+            ${bGroups.map(g => `<button class="pill ${state.bserFilter === g ? 'active' : ''}" onclick="state.bserFilter='${esc(g)}';render()">${g === 'all' ? 'ทั้งหมด (' + BSER.length + ' ชุด)' : esc(g) + ' (' + BSER.filter(x => x.group === g).length + ')'}</button>`).join('')}
+          </div>
+          <div class="stack">${bItems.map(renderBrochureSeriesCard).join('')}</div>
+
+          <div class="section-head" style="margin-top:32px;">
+            <div><h3>🖼️ คลังภาพและโบรชัวร์ประกอบอื่น ๆ (${D.brochures.length})</h3><p>กดที่รูปเพื่อขยายเต็มจอ หรือกด “โหลดรูปไปใช้” เพื่อนำไปส่งลูกค้า/โพสต์ต่อได้ทันที</p></div>
           </div>
           <div class="grid-3">${D.brochures.map(renderBrochureCard).join('')}</div>
           <div class="section-head" style="margin-top:28px;">
-            <div><h3>📄 คลังเอกสาร PDF &amp; สไลด์สอนผู้นำ</h3><p>เอกสารต้นฉบับและสไลด์ที่เปิดนำเสนอหรือเซฟเป็น PDF ได้ทันที</p></div>
+            <div><h3>📄 คลังเอกสาร PDF &amp; สไลด์สอนผู้นำ (${D.documents.length})</h3><p>เอกสารต้นฉบับและสไลด์ที่เปิดนำเสนอหรือเซฟเป็น PDF ได้ทันที</p></div>
           </div>
           <div class="stack">
             ${D.documents.map(d => `
@@ -2130,10 +2299,10 @@
     }
 
     function exportJSON() {
-      const payload = Object.assign({}, D, { unicityCatalogMeta: CAT_META, unicityCatalog: CAT, orderFormPricing: PRICE, healthDB44: HDB });
+      const payload = Object.assign({}, D, { brochureSeries19: BSER, unicityCatalogMeta: CAT_META, unicityCatalog: CAT, orderFormPricing: PRICE, healthDB44: HDB });
       const json = JSON.stringify(payload, null, 2);
       downloadFile('dao-leader-knowledge-database.json', json, 'application/json;charset=utf-8');
-      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมตารางราคา + แค็ตตาล็อก 19 สินค้า + HealthDB) แล้ว!');
+      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมซีรีส์โบรชัวร์ 19 สินค้า + ตารางราคา + แค็ตตาล็อก + HealthDB) แล้ว!');
     }
 
     function exportMarkdown() {
