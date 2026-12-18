@@ -1069,7 +1069,7 @@
     <div class="search-nav-wrap">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="searchInput" type="search" placeholder="ค้นหาได้ทั้งเล่ม... เช่น Bios Life S, Unimate, Nutrition Facts, อย., Probionic, Colla Flex, แคลเซียม, Noni, Passive Income" oninput="handleSearch(this.value)" />
+        <input id="searchInput" type="search" placeholder="ค้นหาได้ทั้งเล่ม... เช่น พาร์กินสัน, Bios Life S, Unimate, Nutrition Facts, อย., Probionic, Colla Flex, แคลเซียม, Passive Income" oninput="handleSearch(this.value)" />
         <button id="searchClear" class="search-clear" onclick="clearSearch()" title="ล้างคำค้น">×</button>
       </div>
       <nav class="tabs" id="tabBar"></nav>
@@ -1098,9 +1098,9 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261218-5"></script>
+  <script src="knowledge-data.js?v=20261218-8"></script>
   <script src="unicity-catalog-data.js?v=20261218-5"></script>
-  <script src="brochure-series-data.js?v=20261218-7"></script>
+  <script src="brochure-series-data.js?v=20261218-8"></script>
   <script src="price-calculator-data.js?v=20261218-5"></script>
   <script src="healthdb-44.js?v=20261216-3"></script>
   <script>
@@ -1136,7 +1136,7 @@
 
     const TABS = [
       { id: 'home', label: '📖 สารบัญรวม' },
-      { id: 'brochures', label: '🖼️ โบรชัวร์ซีรีส์ 19 สินค้า & เอกสาร', count: () => BSER.length + D.brochures.length + D.documents.length },
+      { id: 'brochures', label: '🖼️ โบรชัวร์ซีรีส์ & เอกสาร', count: () => BSER.length + D.brochures.length + D.documents.length },
       { id: 'products', label: '💊 ผลิตภัณฑ์ (แยกตามชื่อ)', count: () => D.products.length },
       { id: 'catalog', label: '📋 แค็ตตาล็อก Unicity (ฉลาก & Nutrition)', count: () => CAT.length },
       { id: 'pricing', label: '🧮 คำนวณราคา & แบ่งซอง', count: () => PRICE.items.length },
@@ -2214,7 +2214,7 @@
         app.innerHTML = `
           <div class="catalog-banner">
             <div>
-              <h4>✨ ซีรีส์โบรชัวร์การตลาด Warm-Bridge Quiet Luxury 50+ (ครบ ${BSER.length} สินค้า · ${BSER.length * 4} ภาพ 4:5)</h4>
+              <h4>✨ ซีรีส์โบรชัวร์การตลาด Warm-Bridge Quiet Luxury 50+ (ครบ ${BSER.length} ชุด · ${BSER.length * 4} ภาพ 4:5)</h4>
               <p>โทนสีเดียวกันทั้งชุด (ครีมลินิน 60% · เนวี่เข้ม 30% · ทองแชมเปญ 10%) ฟอนต์ใหญ่พิเศษอ่านสบายตาวัย 50+ โพสต์ Facebook 4 ภาพเรียงสวยและส่ง LINE ได้ทันที พร้อมแคปชันเสียงพี่ดาว × โครงคิดพี่ซี่</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2302,7 +2302,7 @@
       const payload = Object.assign({}, D, { brochureSeries19: BSER, unicityCatalogMeta: CAT_META, unicityCatalog: CAT, orderFormPricing: PRICE, healthDB44: HDB });
       const json = JSON.stringify(payload, null, 2);
       downloadFile('dao-leader-knowledge-database.json', json, 'application/json;charset=utf-8');
-      showToast('⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมซีรีส์โบรชัวร์ 19 สินค้า + ตารางราคา + แค็ตตาล็อก + HealthDB) แล้ว!');
+      showToast(`⬇️ ดาวน์โหลดฐานข้อมูล .json (รวมซีรีส์โบรชัวร์ ${BSER.length} ชุด + ตารางราคา + แค็ตตาล็อก + HealthDB) แล้ว!`);
     }
 
     function exportMarkdown() {
