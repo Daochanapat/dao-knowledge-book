@@ -1,7 +1,4 @@
-// ชุดโบรชัวร์การตลาด Warm-Bridge Quiet Luxury 50+ ครบ 31 ชุด (19 ผลิตภัณฑ์ + 12 คู่มือโภชนาการและความรู้สุขภาพ · 124 ภาพ 4:5)
-// อัปเดต: 25 ธันวาคม 2026 — ใช้ Skill longevity-wellness-marketer × pepsi-mindset-dao-voice × dao-voice-signature-vault
-// มาตรฐาน: ข้อมูลตรงฉลาก อย. ไทย Sep 2026 100% · Clean Guardrails 100%
-
+// Auto-generated Brochure 4-Slide Series (Warm-Bridge 50+ · 60-30-10 Dual-Register CI)
 window.DAO_BROCHURE_SERIES = [
   {
     "id": "bser-01-bios-life-c",
@@ -1381,6 +1378,97 @@ window.DAO_BROCHURE_SERIES = [
       "ไร้ชื่อสินค้า",
       "Warm-Bridge 50+",
       "โบรชัวร์ 4 ภาพ"
+    ]
+  },
+  {
+    "id": "bser-health-stress8-breath-yerbamate",
+    "slug": "health-stress8-breath-yerbamate",
+    "catalogId": "",
+    "group": "ความรู้สุขภาพโพสต์ Facebook · ไร้ชื่อสินค้า",
+    "name": "เครียดระดับ 8/10 ตั้งแต่เช้า: ฝืนนั่งนิ่ง 5 นาทีไม่ไหว vs จิบชาธรรมชาติ + หายใจออกยาว 5 นาที",
+    "thName": "Smart Dual-Intervention (Stanford Cyclic Sighing × 3 โมเลกุลใบชา Yerba Mate · 2 ภาพ CC0 Pure Education)",
+    "fda": "โพสต์ FB สาธารณะ / ส่ง LINE ได้ทันที",
+    "hook": "ฝืนนั่งนิ่ง 5 นาทีไม่ไหว… แต่แค่ “จิบชาธรรมชาติ 10–15 นาที” ทำไมหัวถึงโล่ง ใจถึงนิ่งขึ้นได้?",
+    "slides": [
+      {
+        "num": "01/02",
+        "label": "Hook & จังหวะ Smart Dual-Intervention ใน 15 นาที",
+        "src": "assets/brochure-series/health-stress8-breath-yerbamate/01-hook-pure-edu.jpg?v=20261225-16"
+      },
+      {
+        "num": "02/02",
+        "label": "เทียบกลไกวิทยาศาสตร์ & 3 โมเลกุลในใบชา Yerba Mate",
+        "src": "assets/brochure-series/health-stress8-breath-yerbamate/02-science-compare.jpg?v=20261225-16"
+      }
+    ],
+    "fbCaption": "หลายๆ คนค่ะ ตื่นเช้ามาก็เจอเรื่องงาน เรื่องคน เรื่องความสัมพันธ์รุมเร้าจนความเครียดพุ่งไประดับ 8 เต็ม 10 แล้ว จริงไหมคะ?\n\nเราก็รู้นะว่าการหยุดนั่งสมาธิหรือฝึกหายใจลึกๆ 5 นาทีมันดี แต่ปัญหาจริงของชีวิตคือตอนที่สมองมันยังล้าและใจมันกำลังวุ่นมากๆ เราฝืนนั่งนิ่งเองไม่ค่อยไหว สุดท้ายหลายคนก็พกความตึงเครียดไปคุยงานแล้วการสื่อสารก็พังไปด้วย หรือไม่ก็ซดกาแฟหวานเข้าไปจนน้ำตาลสวิง ใจสั่นกว่าเดิม\n\nตรงนี้แหละค่ะ ดาวเลยลองเปลี่ยนจากการ \"ฝืนใช้กำลังใจอย่างเดียว\" มาเป็นการจับคู่ 2 จังหวะในช่วงเช้า คือเริ่มจากจิบชาใบธรรมชาติอย่าง Yerba Mate ที่ไม่เติมน้ำตาล เพื่อเปิดความโปร่งให้สมองส่วนหน้า แล้วต่อด้วยหายใจออกยาว 5 นาทีตามงานวิจัย Stanford พอผ่านไปแค่ 10 ถึง 15 นาที ทั้งหัวใจและสมองส่วนหน้ามันนิ่งขึ้นและพร้อมสื่อสารงานได้คมกว่าการฝืนนั่งรอให้หายเครียดเองเยอะเลยนะ\n\nเลื่อนดูภาพที่ 2 ได้เลยค่ะ ดาวสรุปเทียบกลไกวิทยาศาสตร์ของ 3 โมเลกุลธรรมชาติในใบชา Yerba Mate กับงานวิจัย Stanford และ NIH ไว้ให้เห็นชัดๆ ว่าทำไมวิธีนี้ถึงน่าลอง\n\nใครอยากได้แนวทางจัดจังหวะเช้า 14 วันแรก (ลมหายใจ 5 นาที × วิธีเลือกชาธรรมชาติที่ไม่มีน้ำตาล) ให้เข้ากับไลฟ์สไตล์ของตัวเอง พิมพ์คำว่า \"14 วัน\" ไว้ใต้โพสต์ หรือทักแชทมาคุยกับดาวได้เลยนะคะ\n\n*(บทความความรู้ทางวิทยาศาสตร์เพื่อการดูแลไลฟ์สไตล์ ไม่ใช่การโฆษณาผลิตภัณฑ์หรือคำแนะนำทางการแพทย์ · ใช้เฉพาะช่วงเช้า–ก่อนบ่าย งดคาเฟอีนก่อนนอน · ชา Yerba Mate มีคาเฟอีนตามธรรมชาติ ไม่เหมาะสำหรับสตรีมีครรภ์ ให้นมบุตร และเด็ก · ผู้ไวต่อคาเฟอีน ใจสั่นง่าย หรือมีโรคประจำตัวปรึกษาแพทย์ก่อนเสมอ)*\n\n#TheRootOfHealth #ดาวชลธิรศม์ #ลมหายใจ5นาที #CyclicSighing #YerbaMate #ลดเครียดคนทำงาน #LongevityLifestyle",
+    "lineCaption": "ส่งชุดภาพความรู้ “เครียดระดับ 8/10 ตั้งแต่เช้า: ทำไมจับคู่ชาธรรมชาติช่วงเช้ากับลมหายใจ 5 นาที ถึงคุมเกมได้ไวกว่า?” (2 ภาพตัวหนังสือใหญ่อ่านง่ายสบายตา · Pure Education 100%) ไว้ให้พี่เก็บไว้อ่านหรือส่งต่อได้เลยนะคะ 💛\n\nสรุปสั้นๆ 2 จังหวะใน 15 นาทีแรก:\n1️⃣ หายใจออกยาว 5 นาที (Cyclic Sighing · Stanford): กดปุ่มเส้นประสาทวากัส คลายความตึงร่างกาย\n2️⃣ จิบชาใบ Yerba Mate 0% น้ำตาลช่วงเช้า: 3 โมเลกุล (Natural Caffeine · Theobromine · Chlorogenic Acids) ดูดซึมไวใน 10–15 นาที เปิดความโปร่งสมองส่วนหน้าให้พร้อมสื่อสารคมกว่าเดิมค่ะ\n\n*(ใช้เฉพาะช่วงเช้า–ก่อนบ่าย งดก่อนนอน · มีคาเฟอีนธรรมชาติ ไม่เหมาะกับสตรีมีครรภ์ ให้นมบุตร เด็ก · ผู้ไวต่อคาเฟอีนหรือมีโรคประจำตัวปรึกษาแพทย์ก่อนเสมอ)* ถ้าอยากวางจังหวะเช้า 14 วันแรกให้เข้ากับตารางชีวิตพี่ ทักมาคุยกับดาวได้เลยนะคะ 😊",
+    "tags": [
+      "เครียด 8/10",
+      "ลมหายใจ 5 นาที",
+      "Cyclic Sighing",
+      "Stanford",
+      "Vagus Nerve",
+      "Yerba Mate",
+      "Chlorogenic Acids",
+      "Theobromine",
+      "Presence",
+      "โพสต์ Facebook",
+      "ไร้ชื่อสินค้า",
+      "Pure Education",
+      "Warm-Bridge 50+"
+    ]
+  },
+  {
+    "id": "bser-clinical-unimate-4charts",
+    "slug": "clinical-unimate-4charts",
+    "catalogId": "cat-05-unimate",
+    "group": "คู่มือโภชนาการเฉพาะกลุ่ม · ปรึกษา 1-on-1",
+    "name": "Unimate (PDR #24170): ชุด 4 Chart กลไกชีววิทยา สมองส่วนกลาง & บทบาท Product Intervention",
+    "thName": "ฉบับสื่อสารกับแพทย์ · เภสัชกร · นักชีววิทยา · บุคลากรเฉพาะทาง (แยก Human vs Preclinical ครบ PMID/DOI)",
+    "fda": "ส่งแพทย์ / บุคลากรการแพทย์ / 1-on-1",
+    "hook": "สถาปัตยกรรมชีวเคมี Unimate: Bioactive Matrix · CNS · 2-Speed Kinetics · Clinical Safety",
+    "slides": [
+      {
+        "num": "01/04",
+        "label": "Chart 1 · สถาปัตยกรรมชีวเคมี 4 กลุ่ม & Whole-Extract Synergy",
+        "src": "assets/brochure-series/clinical-unimate-4charts/01-bioactive-matrix.jpg?v=20261225-16"
+      },
+      {
+        "num": "02/04",
+        "label": "Chart 2 · กลไกต่อสมองส่วนกลาง (BBB & สารสื่อประสาท)",
+        "src": "assets/brochure-series/clinical-unimate-4charts/02-cns-neurotransmitters.jpg?v=20261225-16"
+      },
+      {
+        "num": "03/04",
+        "label": "Chart 3 · กลไก 2 ความเร็ว: 10–15 นาที vs ระดับยีน (Nutrigenomics)",
+        "src": "assets/brochure-series/clinical-unimate-4charts/03-two-speed-kinetics.jpg?v=20261225-16"
+      },
+      {
+        "num": "04/04",
+        "label": "Chart 4 · บทบาท Product Intervention (Longevity 5 ลำดับ) & ความปลอดภัย",
+        "src": "assets/brochure-series/clinical-unimate-4charts/04-clinical-protocol-safety.jpg?v=20261225-16"
+      }
+    ],
+    "fbCaption": "ชุดแผนภาพกลไกชีววิทยา 4 Chart สำหรับสื่อสารแลกเปลี่ยนมุมมองกับบุคลากรเฉพาะทางด้านชีววิทยาและบุคลากรทางการแพทย์ (แนะนำใช้ส่ง 1-on-1 / งานวิชาการองค์กร ไม่ใช่โพสต์โฆษณาขายสาธารณะ)\n\n• Chart 1: สถาปัตยกรรมชีวเคมีของสารสกัดใบ Green Yerba Mate 5 ขั้นตอน (Chlorogenic Acids · Theobromine · Natural Caffeine · Matesaponins) + Whole-Extract Synergy\n• Chart 2: เส้นทางหลังผ่าน Blood-Brain Barrier สู่ระบบสารสื่อประสาท (Dopamine D2/D3 · Vasodilation · Prefrontal Executive Function · AChE)\n• Chart 3: กลไก 2 ความเร็ว — คลื่นเร็ว 0–15 นาทีแรก (Cyclic Sighing 5 นาที + Liquid Pharmacokinetics) vs คลื่นระยะยาวระดับเซลล์ (NF-κB ↓ · Nrf2 ↑ · BDNF ↑ · ระบุชัดเจนว่าเป็น Preclinical)\n• Chart 4: การวางตำแหน่ง Product Intervention ใน Longevity 5 ลำดับ (Behaviors > Molecules) + จังหวะเช้า–ก่อนบ่าย + ข้อควรระวังทางคลินิก และหมายเหตุซื่อสัตย์ว่า PDR.net เป็นฐานข้อมูลอ้างอิงไม่ใช่การรับรองผลรักษาจาก FDA",
+    "lineCaption": "สวัสดีค่ะคุณหมอ / พี่... ดาวสรุปชุดแผนภาพกลไกทางชีวเคมี 4 แผ่น (Unimate · PDR #24170) มาฝากไว้แลกเปลี่ยนมุมมองกันนะคะ\n\nชุดนี้ดาวตั้งใจเรียบเรียงเชื่อมโยงงานวิจัย PubMed ที่แยกน้ำหนักหลักฐานชัดเจนระหว่างผลในมนุษย์ (Human RCT / PET) กับกลไกระดับเซลล์ (Preclinical) เพื่อชวนดูบทบาทของ \"Product Intervention\" ในฐานะตัวช่วยลดแรงเสียดทานช่วงเช้า (ควบคู่กับการปรับพฤติกรรมพื้นฐานอย่างลมหายใจออกยาว 5 นาทีตามงานวิจัย Stanford และการดูแลตามแผนแพทย์เป็นหลัก) ค่ะ\n\nถ้าคุณหมอ / พี่... ดูแล้วมีมุมไหนทางคลินิกหรือชีววิทยาที่อยากชี้แนะเพิ่มเติม ดาวยินดีรับฟังมากเลยนะคะ ขอบคุณมากๆ ค่ะ 😊",
+    "tags": [
+      "Unimate",
+      "PDR 24170",
+      "Clinical Brief",
+      "4 Chart",
+      "แพทย์",
+      "บุคลากรการแพทย์",
+      "ชีววิทยา",
+      "Chlorogenic Acids",
+      "Theobromine",
+      "Dopamine",
+      "Nutrigenomics",
+      "NF-kB",
+      "Nrf2",
+      "BDNF",
+      "Product Intervention",
+      "ส่ง LINE 1-on-1"
     ]
   }
 ];
