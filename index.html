@@ -1098,9 +1098,9 @@
   <!-- Toast -->
   <div class="toast" id="toast">✅ คัดลอกลงคลิปบอร์ดแล้ว</div>
 
-  <script src="knowledge-data.js?v=20261225-16"></script>
+  <script src="knowledge-data.js?v=20261226-2"></script>
   <script src="unicity-catalog-data.js?v=20261218-5"></script>
-  <script src="brochure-series-data.js?v=20261226-1"></script>
+  <script src="brochure-series-data.js?v=20261226-2"></script>
   <script src="price-calculator-data.js?v=20261218-5"></script>
   <script src="healthdb-44.js?v=20261216-3"></script>
   <script>
@@ -1810,7 +1810,7 @@
               <span class="badge">${esc(s.group)}</span>
               <span class="badge gold">${esc(s.fda)}</span>
             </div>
-            <span class="meta-date">4 ภาพ 4:5 · วัย 50+</span>
+            <span class="meta-date">${s.slides.length} ภาพ 4:5 · วัย 50+</span>
           </div>
           <h4>${esc(s.name)} <span style="font-weight:500;color:var(--muted);font-size:0.88rem;">(${esc(s.thName)})</span></h4>
           <div class="sub">🎯 Hook: ${esc(s.hook)}</div>
@@ -1826,7 +1826,7 @@
           <div class="card-actions" style="margin-top:0;padding-top:0;">
             <button class="btn sm primary" onclick="doCopy('${kFb}', 'คัดลอกแคปชัน Facebook (${esc(s.name)} · เสียงพี่ดาว) แล้ว!')">📘 Copy แคปชัน Facebook</button>
             <button class="btn sm gold" onclick="doCopy('${kLine}', 'คัดลอกข้อความส่ง LINE (${esc(s.name)}) แล้ว!')">💚 Copy ส่ง LINE / กลุ่ม</button>
-            <button class="btn sm" onclick="openSeriesLightbox('${esc(s.id)}', 0)">🔍 เปิดเลื่อนดู 4 ภาพ</button>
+            <button class="btn sm" onclick="openSeriesLightbox('${esc(s.id)}', 0)">🔍 เปิดเลื่อนดู ${s.slides.length} ภาพ</button>
             ${s.slides.map((sl, i) => `<a class="btn sm" href="${esc(sl.src)}" download="${esc(s.slug)}-0${i+1}.jpg">⬇️ ใบ ${i+1}</a>`).join('')}
           </div>
 
